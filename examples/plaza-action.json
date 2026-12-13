@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "action": "edit",
+  "template": "plaza",
+  "set": {
+    "facade": "clay",
+    "canopy": 4.5,
+    "skylightBays": 6,
+    "parapet": 1.005,
+    "tables": 3
+  }
+}

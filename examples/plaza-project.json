@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "template": "plaza",
+  "params": {
+    "facade": "sand",
+    "parapet": 0.705,
+    "canopy": 3.32,
+    "skylightBays": 9,
+    "tables": 5
+  }
+}

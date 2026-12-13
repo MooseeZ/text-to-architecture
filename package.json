@@ -1,0 +1,35 @@
+{
+  "name": "text-to-architecture",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Editable architecture from Chinese design instructions. Local Sculta, GLB and Rhino workflow.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test tests/main.test.mjs",
+    "build": "node tools/bundle.mjs",
+    "viewer": "node tools/plaza-viewer.mjs",
+    "test:matrix": "node tests/matrix.mjs",
+    "test:browser": "node tests/browser.cjs",
+    "example": "node cli.mjs --action examples/grid-action.json",
+    "test:language": "node tools/evaluate.mjs"
+  },
+  "imports": {
+    "#parameters": "./src/parameters.mjs",
+    "#language": "./src/language.mjs",
+    "#geometry": "./src/geometry.mjs",
+    "#sculta": "./src/sculta.mjs",
+    "#engine": "./vendor/sculta/lib/edge.mjs",
+    "#viewer": "./src/viewer.mjs",
+    "#assistant": "./src/assistant.mjs",
+    "#three": "./vendor/three/build/three.module.min.js"
+  },
+  "license": "GPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MooseeZ/text-to-architecture.git"
+  },
+  "homepage": "https://github.com/MooseeZ/text-to-architecture#readme"
+}

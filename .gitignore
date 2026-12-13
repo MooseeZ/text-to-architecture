@@ -1,0 +1,14 @@
+runs/
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+node_modules/
+.DS_Store
+Thumbs.db
+release/
+dist/
+*.3dm
+*.3dmbak
+*.log

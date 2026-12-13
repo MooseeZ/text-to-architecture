@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>通勤广场 · 建筑剖切与分层浏览</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f1f2ee;--ink:#203532;--quiet:#5a7069;--line:#d8dfd9;--active:#19584e;--amber:#cc6a37;--pale:#e0ede7;--glass:rgba(255,255,252,.96);--sh:0 3px 15px #1d383410,0 1px 2px #1d38340c}
+body{margin:0;font:14px/1.5 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;color:var(--ink);background:var(--paper);overflow:hidden;user-select:none;-webkit-user-select:none}
+#page{width:100%;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+button,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button{border:0;background:transparent;white-space:nowrap;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;outline-offset:3px;line-height:1.35}
+button, .panel {border-radius:9px}
+button:focus-visible,input:focus-visible{outline:2px solid #de883c}
+button:disabled{opacity:.4;cursor:default}
+@media(hover:hover){button:not(:disabled):hover{background:#e8eeea;color:#143f38}}
+button[aria-pressed=true],button.sel{background:var(--active);color:#fff}
+button[aria-pressed=true]:hover:not(:disabled),button.sel:hover{background:#12483f;color:#fff}
+svg{width:19px;height:19px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.62;stroke-linecap:round;stroke-linejoin:round}
+header,footer{position:relative;display:flex;align-items:center;justify-content:space-between;background:#fffffc;z-index:5;gap:10px}
+header{border-bottom:1px solid var(--line);padding:13px 26px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:35px;height:40px;stroke-width:1.3}
+.brand h1{font-size:21px;letter-spacing:.095em;line-height:1.18;margin:0;font-weight:680}
+.brand span{color:var(--quiet);letter-spacing:.14em;font-size:10px;font-weight:550;display:block;margin-top:3px}
+#help,#save{padding:8px 10px;font-size:13px;font-weight:500}
+.hbtns{display:flex;gap:7px}
+nav{display:flex;gap:3px;background:#edf1ed;padding:4px;border-radius:12px}
+nav button{font-size:14px;font-weight:530;padding:8px 17px}
+main{position:relative;min-height:0;overflow:hidden}
+#screen{position:absolute;width:100%;height:100%;inset:0;display:block;touch-action:none;outline:0;cursor:grab}
+#screen:active{cursor:grabbing}
+.panel{background:var(--glass);border:1px solid #1e49301c;box-shadow:var(--sh);border-radius:13px}
+#levels{position:absolute;left:22px;top:49%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2px;padding:6px}
+#levels button{gap:14px;padding:0 11px;min-width:102px;height:clamp(30px,5.3vh,47px);justify-content:space-between;font-size:14px;font-weight:620}
+#levels em{font-weight:430;font-style:normal;font-size:12px;font-variant-numeric:tabular-nums;opacity:.77}
+#levels .sep,#tools .sep{margin:4px 7px;height:1px;background:var(--line)}
+#levels button[data-level="-1"]{font-size:13.5px;font-weight:560}
+#tools{position:absolute;right:22px;top:49%;transform:translateY(-50%);display:flex;flex-direction:column;gap:3px;padding:5px}
+#tools button{flex-direction:column;width:50px;height:clamp(42px,7.1vh,60px);gap:3px;font-size:11.5px}
+#tools button svg{width:20px;height:20px}
+#tools button.icon{height:37px}
+#layers{position:absolute;bottom:19px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:5px;padding:5px}
+#layers button{font-size:13px;line-height:1.5;gap:8px;padding:8px 14px}
+#layers button[aria-pressed=true]{color:#225348;background:#e5efe9}
+#layers button[aria-pressed=false]{color:#73807a}
+#layers button:disabled{opacity:.52}
+#layers button i{display:grid;place-items:center;border:1px solid #c6d1cb;width:15px;height:15px;border-radius:4px}
+#layers button[aria-pressed=true] i{background:var(--active);border-color:var(--active)}
+#layers button[aria-pressed=true] i::before{content:'';width:7px;height:3px;border:solid white;border-width:0 0 1.7px 1.7px;transform:translateY(-.7px) rotate(-48deg)}
+#sliderbox{position:absolute;left:50%;transform:translateX(-50%);top:14px;padding:10px 17px;display:flex;gap:15px;align-items:center;font-size:13px;white-space:nowrap}
+#sliderbox input{width:clamp(170px,25vw,385px);accent-color:var(--active)}
+output{color:var(--active);font-weight:600;min-width:53px;text-align:right;font-variant-numeric:tabular-nums}
+#picked{position:absolute;left:50%;bottom:85px;transform:translateX(-50%);display:flex;align-items:center;gap:13px;padding:10px 14px 10px 18px;max-width:95%}
+#picked div{display:flex;gap:11px;align-items:baseline;flex-wrap:wrap}
+#picked b{font-size:14px;font-weight:590}
+#picked code{font:12px/1.3 Consolas,monospace;color:var(--quiet);user-select:text}
+#picked button,.close{width:28px;height:28px}
+#picked button svg{width:16px;height:16px}
+footer{height:48px;border-top:1px solid var(--line);padding:0 25px;color:var(--quiet);font-size:12px;gap:14px}
+#caption{display:flex;align-items:center;gap:11px}
+#caption b{font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap}
+#caption b::before{content:'';display:inline-block;background:#bc7043;width:7px;height:7px;margin-right:9px;vertical-align:2px}
+#usage{display:flex;align-items:center;gap:13px;color:#6a7971;font-size:12px;white-space:nowrap}
+#usage span+span:before{content:'·';margin-right:13px}
+#axis{position:absolute;right:31px;bottom:16px;width:49px;height:59px;stroke-width:1.3;color:#38615a;overflow:visible}
+#axis text{stroke:none;fill:currentColor;font:600 10px 'Segoe UI';text-anchor:middle;letter-spacing:.05em}
+#scale{position:absolute;left:26px;bottom:18px;color:#46605b;font-size:11.5px;font-variant-numeric:tabular-nums;line-height:1.1}
+#scale div{display:flex;justify-content:space-between;gap:16px}
+#scale i{display:block;margin-top:4px;height:6px;border:1.5px solid currentColor;border-top:none;position:relative}
+#scale i::after{content:'';position:absolute;left:50%;bottom:0;width:1px;height:4px;background:currentColor}
+#loading{position:absolute;inset:0;background:var(--paper);display:grid;place-items:center;z-index:3}
+#notice{position:absolute;top:19px;left:50%;transform:translateX(-50%);padding:10px 16px;color:#732e0b;background:#fff9ee;max-width:90%;width:max-content;border:1px solid #dfc6b2;font-size:13px}
+#notice button{margin-left:12px;color:#993f15;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#fallback{position:absolute;width:100%;height:100%;object-fit:contain}
+[hidden]{display:none!important}
+dialog{background:#fffffc;color:var(--ink);padding:26px 29px 21px;max-width:min(92vw,480px);max-height:86dvh;border:1px solid var(--line);border-radius:19px;box-shadow:0 20px 70px #29473829;user-select:text}
+dialog::backdrop{background:rgba(25,45,40,.31)}
+dialog h2{font-size:21px;letter-spacing:.04em;margin:0 0 14px}
+dialog .close{position:absolute;top:20px;right:20px}
+dialog p{color:#475950;line-height:1.8;margin:8px 0}
+dialog h3{font-size:14px;margin:15px 0 2px}
+dialog small{color:var(--quiet);display:block;margin-top:16px;border-top:1px solid var(--line);padding-top:11px;line-height:1.65}
+#noGL{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:12px;border-radius:6px;background:#fffc;padding:4px 12px;width:max-content;max-width:92%}
+.nogl #levels,.nogl #layers,.nogl #tools,.nogl #save,.nogl #usage,.nogl #axis,.nogl #scale{display:none}
+@media(min-width:1080px){nav{position:absolute;left:50%;transform:translateX(-50%)}}
+@media(max-width:1050px){header{padding:11px 16px}nav button{padding:8px 12px}.hbtns span,#usage span:last-child{display:none}.hbtns{gap:0}#levels{left:12px}#tools{right:12px}}
+@media(max-width:850px){#usage{display:none}#levels button{min-width:53px;justify-content:center;font-size:13px}#levels em,#levels svg{display:none}#levels{padding:4px}#tools button{width:40px}nav button{font-size:13px;padding:8px 10px}.brand h1{font-size:18px}.brand svg{width:28px}.brand{gap:9px}}
+@media(max-width:720px){
+header{flex-wrap:wrap;gap:7px;padding:9px 13px}
+.brand>div{display:flex;align-items:baseline;gap:10px}
+.brand svg{height:26px;width:25px}
+.brand span{font-size:9px;letter-spacing:.08em}
+.hbtns span{display:inline;font-size:12px}
+#help,#save{padding:6px}
+nav{order:3;width:100%;padding:3px;gap:1px;justify-content:space-around}
+nav button{padding:8px 5px;flex:1}
+#levels{left:50%;transform:translateX(-50%);top:auto;bottom:11px;flex-direction:row;gap:1px;max-width:96%;width:420px;justify-content:space-between}
+#levels button,#levels button[data-level="-1"]{min-width:0;padding:0 5px;height:36px;flex:1;font-size:13px}
+#levels .sep,#scale,#axis{display:none}
+#layers{bottom:67px;max-width:94%;padding:3px;gap:3px}
+#layers button{font-size:12px;padding:6px 10px;gap:5px}
+#tools{right:10px;top:12px;transform:none;flex-direction:row;gap:1px;padding:4px}
+#tools button{flex-direction:row;width:auto;padding:4px 8px;gap:4px;font-size:12px}
+#tools button,#tools button.icon{height:31px}
+#tools .sep{margin:5px;width:1px;height:18px}
+#tools button svg{height:16px;width:16px}
+#sliderbox{top:59px;width:max-content;padding:7px 11px;gap:7px}
+#sliderbox input{width:42vw}
+#picked{bottom:113px;gap:2px;padding:6px 8px 6px 12px;min-width:max-content}
+#picked div{gap:6px}#picked code{font-size:10px}#picked b{font-size:12px}
+#notice{top:62px;font-size:12px;line-height:1.7;padding:7px 10px}
+footer{padding:7px 16px;height:auto;min-height:49px;font-size:11px}#caption{gap:8px}#caption b{font-size:12px}
+}
+@media(max-height:570px) and (min-width:721px){header{padding-block:6px}footer{height:35px}#levels button{height:24px;font-size:12px}#tools button{height:31px}#tools button span,#axis,#scale{display:none}#layers{bottom:7px}#layers button{padding-block:4px}#picked{bottom:55px}}
+@media(max-width:399px){.hbtns span{display:none}nav button{padding-inline:3px;font-size:12px}#picked code{display:none}}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="M12 2L22 7.5 12 13 2 7.5ZM2 7.5v9L12 22l10-5.5v-9M12 13v9"/></symbol>
+</defs></svg>
+<div id="page">
+<header>
+<div class="brand"><svg viewBox="0 0 36 40" aria-hidden="true" style="color:#19584e"><path d="M2 14L22 4 34 10 14 20Z" fill="#19584e"/><path d="M2 14v11l12 6 20-10V10M14 20v11M2 20l12 6 20-10M2 29l12 6 20-10"/><path d="M11 14l11-5.4 3.2 1.6-11 5.4z" fill="#f2f1e8" stroke="none"/></svg>
+<div><h1>通勤广场</h1><span>COMMUTER PLAZA</span></div></div>
+<nav aria-label="视图">
+<button data-mode="hero" aria-pressed="true">主楼</button><button data-mode="full">总图</button><button data-mode="west">西侧换乘</button><button data-mode="cut">中庭剖切</button><button data-mode="exp">楼层分解</button>
+</nav>
+<div class="hbtns">
+<button id="save" title="保存当前视角为 PNG" aria-label="保存图片"><svg viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v13m-5-5 5 5 5-5"/></svg><span>存图</span></button>
+<button id="help" title="模型说明与操作" aria-label="模型说明"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5" stroke-width="2.1"/></svg><span>说明</span></button>
+</div>
+</header>
+<main id="stage">
+<div id="loading">正在载入本地模型…</div>
+<canvas id="screen" tabindex="0" aria-label="通勤广场三维模型"></canvas>
+<img id="fallback" hidden alt="通勤广场模型预览">
+<div id="noGL" hidden>当前浏览器未启用 WebGL，现显示模型静态视图。</div>
+<div id="levels" class="panel" role="group" aria-label="单独显示楼层">
+<button data-level="-1" aria-pressed="true">全部<svg viewBox="0 0 24 24"><path d="M2 7L12 2l10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></button>
+<div class="sep"></div>
+<button data-level="6">RF<em>+20.00</em></button>
+<button data-level="5">4F<em>+16.80</em></button>
+<button data-level="4">3F<em>+11.40</em></button>
+<button data-level="3">2F<em>+6.00</em></button>
+<button data-level="2">1F<em>±0.00</em></button>
+<div class="sep"></div>
+<button data-level="1">B1<em>−5.00</em></button>
+<button data-level="0">B2<em>−10.00</em></button>
+</div>
+<div id="tools" class="panel" role="group" aria-label="相机">
+<button class="icon" id="plus" title="放大" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+<button class="icon" id="minus" title="缩小" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<div class="sep"></div>
+<button id="top" title="俯视当前楼层或场地"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM8 3v10h13M8 8h6v5M8 17h3"/></svg><span>俯视</span></button>
+<button id="iso" title="返回轴测视角"><svg viewBox="0 0 24 24"><use href="#cube"/></svg><span>轴测</span></button>
+<button id="reset" title="重置当前视图"><svg viewBox="0 0 24 24"><path d="M4 9A8.6 8.6 0 1 1 4 16M4 3v6h6"/></svg><span>复位</span></button>
+</div>
+<div id="layers" class="panel" role="group" aria-label="可见图层">
+<button id="plan" aria-pressed="false" hidden title="切换到俯视并叠加本层 1.2 米处的模型剖线"><i></i>剖线叠加</button>
+<button id="site" aria-pressed="true" title="场地、绿化和地铁示意"><i></i>场地</button>
+<button id="skin" aria-pressed="true" title="外墙、玻璃和幕墙龙骨"><i></i>围护</button>
+<button id="roof" aria-pressed="true" title="主楼与西侧玻璃厅的屋面"><i></i>屋盖</button>
+</div>
+<div id="sliderbox" class="panel" hidden><label for="param" id="paramlabel">剖切位置</label><input type="range" id="param"><output for="param" id="paramvalue"></output></div>
+<div id="notice" class="panel" hidden>橙框与东侧楼梯间门洞重叠，车位数待核。<button id="review">定位</button></div>
+<div id="picked" class="panel" hidden><div><b id="pickedname"></b><code id="code"></code></div><button aria-label="关闭构件信息" id="deselect"><svg viewBox="0 0 24 24"><use href="#close"/></svg></button></div>
+<div id="scale"><div><span>0</span><span id="scalen"></span></div><i></i></div>
+<svg id="axis" viewBox="-24 -31 48 60" aria-label="图纸北向"><g id="needle"><path d="M0-14L-5 10 0 6 5 10z"/><path d="M0-14L-5 10 0 6z" fill="currentColor"/></g><text id="north" x="0" y="-19">N</text></svg>
+</main>
+<footer><div id="caption" aria-live="polite"><b id="viewname">东南鸟瞰</b><span id="message">首层 ±0.00 m　·　柱网 8.40 m</span></div>
+<div id="usage"><span>拖动旋转</span><span>右键平移</span><span>滚轮缩放</span><span>单击构件查看编号</span></div></footer>
+</div>
+<dialog id="info"><button class="close" aria-label="关闭说明"><svg viewBox="0 0 24 24"><use href="#close"/></svg></button>
+<h2>通勤广场 · 模型说明</h2>
+<p>公共交通换乘与商业综合体的方案模型。单位为米。地上四层，地下两层，主柱网为 8.40 米。</p>
+<h3>怎么看</h3>
+<p>点楼层可单独查看，配合“俯视”核对平面。“中庭剖切”可沿南北移动剖面。“楼层分解”可调层间距。拖动旋转，右键或双指平移，滚轮或双指缩放。双击复位。</p>
+<p>单层视图保留从下层到达的梯段。点“剖线叠加”查看本层完成面上方 1.2 米处的模型剖线，此时拖动平移，点“轴测”恢复旋转。剖线依据本模型的实体截取，只供查看空间关系。</p>
+<p>单击构件会显示 Sculta 编号，与 Rhino 对象的自定义属性相对应。点击“存图”导出当前视角。</p>
+<h3>复原范围</h3>
+<p>西侧梯段、平台、侧墙和承托带共 33 个构件，均由断面重建。墙柱取自原模型轮廓，已按楼板与开口调整。板厚、立面分格、其他楼梯和扶梯、雨棚、景观及车站均按方案示意。</p>
+<p>B2 平面中有 74 个车位框，汇报稿标注 73 个。东侧有一个框与楼梯间门口重叠，已用橙色标出，需再核对。</p>
+<small>模型用于方案讨论。三维剖面可辅助检查空间关系，尺寸及构造以复核后的图纸为准。<br>离线浏览　·　Sculta 0.4.6　/　Three.js r160<br>GPL-3.0-or-later　<a href="https://github.com/MooseeZ/text-to-architecture" target="_blank" rel="noopener">项目源码</a></small>
+</dialog>
+<script type="text/plain">__LICENSE__</script>
+<script id="data" type="application/octet-stream">__BINARY__</script>
+<script type="module">
+import * as THREE from 'data:text/javascript;base64,__THREE__';
+const categories=__CATEGORIES__;
+const overlay=__OVERLAY__;
+const photos=__PHOTOS__;
+__JS__
+</script>
+</body></html>

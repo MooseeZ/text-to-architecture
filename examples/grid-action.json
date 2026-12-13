@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "action": "create",
+  "template": "grid",
+  "set": {
+    "floors": 5,
+    "baysX": 6, "baysY": 4,
+    "spacing": 8.4,
+    "ground": 6, "typical": 4.2,
+    "voidX": 2, "voidY": 2,
+    "facade": "clay"
+  }
+}

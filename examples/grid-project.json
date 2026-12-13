@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "template": "grid",
+  "params": {
+    "floors": 4,
+    "baysX": 6,
+    "baysY": 4,
+    "spacing": 8.4,
+    "ground": 6,
+    "typical": 4.2,
+    "voidX": 1,
+    "voidY": 1,
+    "facade": "sand",
+    "canopy": 3.2,
+    "parapet": 0.9
+  }
+}

@@ -1,0 +1,392 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Language Building v1 / action",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "template": {
+          "const": "plaza"
+        },
+        "action": {
+          "const": "create"
+        },
+        "set": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "facade": {
+              "title": "外墙面色",
+              "type": "string",
+              "enum": [
+                "sand",
+                "clay",
+                "white",
+                "slate",
+                "blue",
+                "sage"
+              ]
+            },
+            "parapet": {
+              "title": "女儿墙总高 (m)",
+              "type": "number",
+              "minimum": 0.4,
+              "maximum": 2,
+              "multipleOf": 0.001
+            },
+            "canopy": {
+              "title": "南入口雨棚出挑 (m)",
+              "type": "number",
+              "minimum": 1.2,
+              "maximum": 5,
+              "multipleOf": 0.001
+            },
+            "skylightBays": {
+              "title": "采光顶每向分格 (格)",
+              "type": "integer",
+              "minimum": 4,
+              "maximum": 16,
+              "multipleOf": 1
+            },
+            "tables": {
+              "title": "二层桌椅 (组)",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6,
+              "multipleOf": 1
+            }
+          },
+          "required": []
+        }
+      },
+      "required": [
+        "version",
+        "template",
+        "action",
+        "set"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "template": {
+          "const": "plaza"
+        },
+        "action": {
+          "const": "edit"
+        },
+        "set": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "facade": {
+              "title": "外墙面色",
+              "type": "string",
+              "enum": [
+                "sand",
+                "clay",
+                "white",
+                "slate",
+                "blue",
+                "sage"
+              ]
+            },
+            "parapet": {
+              "title": "女儿墙总高 (m)",
+              "type": "number",
+              "minimum": 0.4,
+              "maximum": 2,
+              "multipleOf": 0.001
+            },
+            "canopy": {
+              "title": "南入口雨棚出挑 (m)",
+              "type": "number",
+              "minimum": 1.2,
+              "maximum": 5,
+              "multipleOf": 0.001
+            },
+            "skylightBays": {
+              "title": "采光顶每向分格 (格)",
+              "type": "integer",
+              "minimum": 4,
+              "maximum": 16,
+              "multipleOf": 1
+            },
+            "tables": {
+              "title": "二层桌椅 (组)",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6,
+              "multipleOf": 1
+            }
+          },
+          "required": [],
+          "minProperties": 1
+        }
+      },
+      "required": [
+        "version",
+        "template",
+        "action",
+        "set"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "template": {
+          "const": "grid"
+        },
+        "action": {
+          "const": "create"
+        },
+        "set": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "floors": {
+              "title": "地上层数 (层)",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12,
+              "multipleOf": 1
+            },
+            "baysX": {
+              "title": "X 向柱跨 (跨)",
+              "type": "integer",
+              "minimum": 3,
+              "maximum": 10,
+              "multipleOf": 1
+            },
+            "baysY": {
+              "title": "Y 向柱跨 (跨)",
+              "type": "integer",
+              "minimum": 3,
+              "maximum": 8,
+              "multipleOf": 1
+            },
+            "spacing": {
+              "title": "柱距 (m)",
+              "type": "number",
+              "minimum": 4,
+              "maximum": 10,
+              "multipleOf": 0.001
+            },
+            "ground": {
+              "title": "首层层高 (m)",
+              "type": "number",
+              "minimum": 3.6,
+              "maximum": 8,
+              "multipleOf": 0.001
+            },
+            "typical": {
+              "title": "标准层高 (m)",
+              "type": "number",
+              "minimum": 3,
+              "maximum": 6,
+              "multipleOf": 0.001
+            },
+            "voidX": {
+              "title": "中庭 X 向 (跨)",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4,
+              "multipleOf": 1
+            },
+            "voidY": {
+              "title": "中庭 Y 向 (跨)",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4,
+              "multipleOf": 1
+            },
+            "facade": {
+              "title": "外墙面色",
+              "type": "string",
+              "enum": [
+                "sand",
+                "clay",
+                "white",
+                "slate",
+                "blue",
+                "sage"
+              ]
+            },
+            "canopy": {
+              "title": "南入口雨棚出挑 (m)",
+              "type": "number",
+              "minimum": 1.2,
+              "maximum": 5,
+              "multipleOf": 0.001
+            },
+            "parapet": {
+              "title": "女儿墙总高 (m)",
+              "type": "number",
+              "minimum": 0.4,
+              "maximum": 2,
+              "multipleOf": 0.001
+            }
+          },
+          "required": [],
+          "dependentRequired": {
+            "baysX": [
+              "baysY"
+            ],
+            "baysY": [
+              "baysX"
+            ],
+            "voidX": [
+              "voidY"
+            ],
+            "voidY": [
+              "voidX"
+            ]
+          }
+        }
+      },
+      "required": [
+        "version",
+        "template",
+        "action",
+        "set"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "template": {
+          "const": "grid"
+        },
+        "action": {
+          "const": "edit"
+        },
+        "set": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "floors": {
+              "title": "地上层数 (层)",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12,
+              "multipleOf": 1
+            },
+            "baysX": {
+              "title": "X 向柱跨 (跨)",
+              "type": "integer",
+              "minimum": 3,
+              "maximum": 10,
+              "multipleOf": 1
+            },
+            "baysY": {
+              "title": "Y 向柱跨 (跨)",
+              "type": "integer",
+              "minimum": 3,
+              "maximum": 8,
+              "multipleOf": 1
+            },
+            "spacing": {
+              "title": "柱距 (m)",
+              "type": "number",
+              "minimum": 4,
+              "maximum": 10,
+              "multipleOf": 0.001
+            },
+            "ground": {
+              "title": "首层层高 (m)",
+              "type": "number",
+              "minimum": 3.6,
+              "maximum": 8,
+              "multipleOf": 0.001
+            },
+            "typical": {
+              "title": "标准层高 (m)",
+              "type": "number",
+              "minimum": 3,
+              "maximum": 6,
+              "multipleOf": 0.001
+            },
+            "voidX": {
+              "title": "中庭 X 向 (跨)",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4,
+              "multipleOf": 1
+            },
+            "voidY": {
+              "title": "中庭 Y 向 (跨)",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4,
+              "multipleOf": 1
+            },
+            "facade": {
+              "title": "外墙面色",
+              "type": "string",
+              "enum": [
+                "sand",
+                "clay",
+                "white",
+                "slate",
+                "blue",
+                "sage"
+              ]
+            },
+            "canopy": {
+              "title": "南入口雨棚出挑 (m)",
+              "type": "number",
+              "minimum": 1.2,
+              "maximum": 5,
+              "multipleOf": 0.001
+            },
+            "parapet": {
+              "title": "女儿墙总高 (m)",
+              "type": "number",
+              "minimum": 0.4,
+              "maximum": 2,
+              "multipleOf": 0.001
+            }
+          },
+          "required": [],
+          "minProperties": 1,
+          "dependentRequired": {
+            "baysX": [
+              "baysY"
+            ],
+            "baysY": [
+              "baysX"
+            ],
+            "voidX": [
+              "voidY"
+            ],
+            "voidY": [
+              "voidX"
+            ]
+          }
+        }
+      },
+      "required": [
+        "version",
+        "template",
+        "action",
+        "set"
+      ]
+    }
+  ]
+}

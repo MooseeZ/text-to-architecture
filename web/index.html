@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' data:; img-src data: blob:; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>建筑模型工作台 · 语言控制原型</title>
+<style>/*%CSS%*/</style>
+</head>
+<body data-state="loading">
+<header>
+  <div class="brand">
+    <svg width="33" height="36" viewBox="0 0 36 36" aria-hidden="true" fill="none"><path d="M2 27V10L17 2l16 8v17l-16 8z" fill="#164a40"/><path d="m8 26 9-4.6 10 4.6M8 26V13l9-4.6L27 13v13M17 8.4v13M12.5 23.8V15l4.5-2.25 5 2.4v8.5" stroke="#e8f3df" stroke-width="1.35"/></svg>
+    <h1>建筑模型工作台</h1><span class="version">0.1</span>
+  </div>
+  <div class="history"><button id="undo" title="撤销上次应用  Ctrl + Z" aria-label="撤销" disabled><svg viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M4 9h10a6 6 0 0 1 0 12h-4"/></svg><span>撤销</span></button>
+  <button id="redo" title="重做  Ctrl + Shift + Z" aria-label="重做" disabled><svg viewBox="0 0 24 24"><path d="m16 4 5 5-5 5m4-5H10a6 6 0 0 0 0 12h4"/></svg><span>重做</span></button></div>
+  <div class="files">
+    <button id="openBtn" disabled>打开项目</button>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+    <button id="saveBtn" class="border" disabled>保存项目</button>
+    <div class="popup"><button class="primary" id="exportBtn" aria-expanded="false" disabled>导出模型 <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div id="fileMenu" hidden><button id="glb">三维模型 <small>.glb</small></button><button id="dsl">Sculta 源码 <small>.sculta</small></button><button id="action">本次动作 <small>.json</small></button><button id="rhino">导出到 Rhino <small>说明</small></button></div>
+    </div>
+  </div>
+</header>
+<main>
+  <section id="stage" aria-label="模型视图">
+    <canvas id="screen" tabindex="0" aria-label="三维模型，拖动旋转，按住 Shift 拖动平移，滚轮缩放"></canvas>
+    <img id="flat" alt="当前模型的静态轴测图" hidden>
+    <div id="viewbar" class="viewtools">
+      <div class="group" id="modes"><button data-view="iso" aria-pressed="true">轴测</button><button data-view="entry">南入口</button><button data-view="plan">俯视</button><button data-view="south">南立面</button></div>
+      <div class="group" id="layers">
+        <select id="floor" aria-label="单独显示楼层"><option value="">全部楼层</option></select>
+        <button id="skin" aria-pressed="true" title="显示或隐藏外围护">表皮</button><button id="context" aria-pressed="true" title="显示或隐藏场地与站台">场地</button>
+      </div>
+    </div>
+    <div id="loader" role="status"><i></i><span id="loadingText">正在加载离线模型</span></div>
+    <div id="picked" hidden></div>
+    <div id="zoom" class="group viewtools"><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="缩小">−</button><button id="reset" aria-label="复位视角" title="复位视角"><svg viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg></button></div>
+    <div class="foot">
+      <div class="signature"><div><h2 id="title">通勤广场</h2><span id="tag">原方案</span></div><p id="metrics"></p></div>
+      <div class="viewtools" id="scale"><small id="scaleValue"></small><span></span></div>
+    </div>
+    <span id="flatLabel" hidden>当前环境使用静态轴测图</span>
+  </section>
+  <aside>
+    <div id="form">
+      <div class="row"><h2>设计指令</h2><button id="help" class="link">用法与范围 ↗</button></div>
+      <div class="tabs" role="group" aria-label="目标模板">
+        <button id="plazaTab" aria-pressed="true">通勤广场</button><button id="gridTab" aria-pressed="false">规则柱网</button>
+      </div>
+      <div class="field">
+        <textarea maxlength="300" id="input" aria-label="中文设计指令" placeholder="输入指令，多项用逗号分隔" rows="3" spellcheck="false"></textarea>
+        <div class="row"><span id="target"></span><kbd>Ctrl + Enter</kbd></div>
+      </div>
+      <div id="error" role="alert" hidden></div>
+      <button id="preview" class="primary full" disabled>预览变更 <span>→</span></button>
+      <button id="assist" class="link" disabled>用对话模型解析指令 ↗</button>
+    </div>
+    <div class="scroll">
+      <section id="draftBox" hidden>
+        <div class="row"><h3 id="draftTitle">预览待确认</h3><button class="link" id="compare" aria-pressed="false">查看修改前</button></div>
+        <div id="diff"></div><p id="affected"></p>
+      </section>
+      <section id="ideas"><h3>试试这些指令</h3><div id="examples"></div></section>
+      <section id="details">
+        <div class="row"><h3>当前参数</h3><span class="hint" id="count"></span></div>
+        <div id="params"></div>
+      </section>
+    </div>
+    <div class="choices" id="choices" hidden><button class="border" id="cancel">取消</button><button id="apply" class="primary">确认应用</button></div>
+    <div class="status"><i></i><span id="status" role="status">本地运行，无需联网</span></div>
+  </aside>
+</main>
+<dialog id="guide">
+  <div class="row"><h2>工作台使用说明</h2><button id="close" aria-label="关闭">×</button></div>
+  <h3>从一句话开始</h3>
+  <p>选一条示例，调整参数，点“预览变更”。检查模型和差异，确认后再应用。“新建”会使用模板默认值，未指定的字段会标注出来。修改已有项目时请省略“新建”。</p>
+  <p>通勤广场保留示例方案的层高与柱网。可修改 124 件外墙石材的颜色、主楼女儿墙总高、南入口雨棚出挑、采光顶分格和二层休憩桌椅数量。B2 橙色车位仍待核对。</p>
+  <p>规则柱网适合体量推敲。可改层数、柱跨、统一柱距、首层和标准层层高、中庭、外墙色、南入口雨棚、女儿墙。尚未生成交通核、房间和设备。长度请带单位，支持米、厘米和毫米。</p>
+  <h3>视图与文件</h3>
+  <p>拖动旋转，右键或 Shift 拖动平移，滚轮缩放，双击复位。点构件查看组名。默认视图隐藏地下层，用楼层菜单单独查看。显示选项不会删掉导出的构件。</p>
+  <p>本页使用本地中文规则和 Sculta。历史仅保存在当前标签页内。点“保存项目”下载参数 JSON，下次用“打开项目”载入。确认应用后可导出完整 GLB 或 Sculta 文件。</p>
+  <h3 id="rhinoTitle">在 Rhino 中继续设计</h3>
+  <p>先保存项目 JSON，按开源项目 README 安装 Python 依赖。在项目根目录执行下方命令，将文件名换成你的项目名。</p>
+  <pre>python tools/export_rhino.py --project my.json --out my.3dm</pre>
+  <p class="hint">生成结果用于方案研究。几何检查只针对构件拓扑，不覆盖施工、结构、消防或无障碍要求。本项目采用 GPL-3.0-or-later，第三方许可见 THIRD_PARTY.md。</p>
+<p class="hint">项目源码与示例　<a href="https://github.com/MooseeZ/text-to-architecture" target="_blank" rel="noopener">MooseeZ/text-to-architecture</a><br>Sculta 0.4.6　<a href="https://github.com/wrong-nebula/sculta/tree/c2d1aa94b5be42c4445678d0114efd30eaaed51a" target="_blank" rel="noopener">对应源代码</a></p>
+</dialog>
+<dialog id="bridge">
+  <div class="row"><h2>用对话模型解析指令</h2><button id="dismiss" aria-label="关闭">×</button></div>
+  <p>把下方提示词复制到你选择的对话模型，再将返回的 JSON 粘贴到这里。此页面不会联网。提示词含你的指令、当前参数和模板规则，复制前请核对。</p>
+  <div class="row"><h3>1　提示词</h3><button class="border" id="copy">复制提示词</button></div>
+  <textarea id="prompt" rows="6" readonly spellcheck="false" aria-label="提示词"></textarea>
+  <div class="row"><h3>2　回复 JSON</h3><button class="link" id="sample">填入演示回复</button></div>
+  <textarea id="reply" rows="4" spellcheck="false" aria-label="回复 JSON" maxlength="8192" placeholder="只接受参数动作或澄清问题"></textarea>
+  <p role="status" id="bridgeMessage"></p>
+  <button id="accept" class="primary full">校验并预览动作 <span>→</span></button>
+</dialog>
+<script id="seed" type="application/json">%SEED%</script>
+<script id="binary" type="application/octet-stream">%WASM%</script>
+<script id="license" type="text/plain">%LICENSE%</script>
+<script type="importmap">%IMPORTS%</script>
+<script type="module">/*%APP%*/</script>
+</body>
+</html>

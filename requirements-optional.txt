@@ -1,0 +1,5 @@
+-r requirements.txt
+# Rebuild the plaza seed, render the five views, or sample circulation paths.
+shapely==2.2.0
+Pillow==13.0.0
+embreex==4.4.0.post1
