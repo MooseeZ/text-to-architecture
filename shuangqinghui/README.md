@@ -1,0 +1,50 @@
+# 双清汇 · 从二草到交互式建筑评图
+
+[通勤广场原型](../case/) · [语言建模工作台](../README.md) · [图模网站](viewer/) · [文档与测试](#复现与测试)
+
+设计从一座有地下两层、地上四层的商业综合体开始。我用原有 Rhino、CAD 平面、总平与汇报资料确定约束，和 Codex 一起编写几何脚本和展示网站。早期原型用 Sculta 生成实体，后续把平面、剖面和第一人称漫游放在一起，方便用红笔圈出问题，再回到设计中修改。
+
+![双清汇 01AK 离线查看器](docs/viewer.jpg)
+
+## 先走一遍
+
+在仓库根目录运行 `python shuangqinghui/viewer/build.py`，然后在近期的 Chrome 或 Edge 中打开 `shuangqinghui/viewer/build/index.html`。该步骤只用 Python 标准库与仓库内的 Three.js，生成的网页可离线运行。
+
+1. 选「楼层分解」，拖开各层，辨认西侧换乘厅、连桥和中庭。
+2. 选「图纸批注」和「三维对照」，切到 P05，点「定位」再点中庭东侧。切到 S03，沿扶梯纵剖检查上下层。用「红笔」圈画后导出 SVG。
+3. 返回模型，进入「漫游」，选「中庭扶梯」和「上行」。在乘梯途中转向中庭，观察扶梯移位后能看到哪些楼层。
+
+![P05 与三层模型对照](docs/compare.jpg)
+
+## 代码如何对应设计过程
+
+| 设计问题 | 代码入口 | 可以验证的结果 |
+| --- | --- | --- |
+| 怎么读出已有 Rhino 几何？ | [轮廓提取示例](ingest/) | 用虚拟文件验证图层筛选、单位、轴网旋转与曲线采样。 |
+| 怎么生成整栋通勤广场？ | [案例生成器](../case/) | 从 1,128 条局部几何记录和场地输入生成 4,909 件构件、3,823 个 Sculta 组及 119 个 Rhino 图层。 |
+| 能否用中文修改已有模型？ | [指令协议](../docs/protocol.zh-CN.md) · [工作台](../studio.html) | 指定外墙陶土红、南雨棚出挑 4.5 m，预览 132 件构件的变化。工作台内置规则，未接入在线模型。 |
+| 扶梯贴近中庭后会牵动什么？ | [扶梯局部实验](sculta/) | 从两个位置生成 Sculta 和 GLB，核对开洞、梯位与栏板。 |
+| 多张图怎样共用模型视角？ | [查看器源码](viewer/src/) · [构建说明](viewer/) | 9 张平面、5 张剖面和 2 张详图。页面间传递图号、剖切信息或定位点，批注单独保存。 |
+| 修改一个参数会改变哪些图形？ | [屋面、楼梯和坡道](docs/geometry.md) | 用同一组屋面参数输出 SVG 与 OBJ，独立复查西厅梯段和车道的标高。 |
+
+## 复现与测试
+
+在仓库根目录执行。原型完整建模的依赖见 [case](../case/README.md)，Python 局部样例分别使用 rhino3dm 和 Shapely。
+
+```sh
+node --test tests/main.test.mjs
+node tools/evaluate.mjs
+python shuangqinghui/ingest/test_extract.py -v
+python case/reproduce.py --out runs/plaza-rebuild
+node shuangqinghui/sculta/build.mjs --check
+python -m unittest discover -s shuangqinghui/geometry -v
+python shuangqinghui/viewer/build.py
+```
+
+## 版本范围
+
+通勤广场是可从局部数据完整重建的早期案例。双清汇 01AK 包括后续设计的查看器源码、导出模型、图纸和可独立运行的局部生成示例。工作台编辑早期模板，重新构建查看器只会组装已有模型和图纸。修改几何后，需要重新生成受影响的图纸。批注可以交回设计者和 Codex，不会自动更改模型。
+
+公开数据使用局部坐标，省略原始底图、完整街区及线路。P01 现有 61 位，三维仍为 62 位。部分剖面与详图早于屋面调整。车库下穿净空、支承和疏散等仍需专业复核，模型只用于方案讨论。
+
+[项目许可](../LICENSE) · [Sculta 和 Three.js 来源](../THIRD_PARTY.md)

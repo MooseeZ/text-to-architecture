@@ -10,6 +10,14 @@
 
 这句话改变了通勤广场的 **124 件外墙石材和 8 件南入口雨棚构件**。东侧雨棚、楼层标高和柱网保持原样。
 
+## 双清汇 · 从设计资料到图模联动
+
+[打开案例与源码](shuangqinghui/) · [读取 Rhino 轮廓](shuangqinghui/ingest/) · [用 Sculta 移动扶梯](shuangqinghui/sculta/) · [构建离线网站](shuangqinghui/viewer/)
+
+在通勤广场的基础上继续深化，用 Codex 编写建模和看图工具。把模型分层、沿中庭剖切，或进入一层搭乘扶梯。在同一个网页里切换 16 张图纸，点选平面位置并导出批注。
+
+![双清汇三层平面与可旋转的三维楼层](shuangqinghui/docs/compare.jpg)
+
 ## 直接体验
 
 1. 下载 [studio.html](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.1.0/studio.html)，或解压[源码包](https://github.com/MooseeZ/text-to-architecture/archive/refs/heads/main.zip)，用近期版本的 Chrome 或 Edge 打开根目录的 `studio.html`。

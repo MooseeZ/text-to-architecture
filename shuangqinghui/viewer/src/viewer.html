@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>双清汇 SHUANGQINGHUI · 01AK 顶层花园与屋顶平面</title>
+<style>
+@@CSS@@
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="M12 2L22 7.5 12 13 2 7.5ZM2 7.5v9L12 22l10-5.5v-9M12 13v9"/></symbol>
+</defs></svg>
+<div id="page">
+<header>
+<div class="brand"><svg viewBox="0 0 470 480" style="stroke:none" aria-hidden="true"><path d="M0 40C265 40 175 323 450 323L400 382C148 382 185 107 0 107Z" fill="#183e43"/><path d="M20 393C220 379 210 12 447 12L391 88C250 93 224 450 20 450Z" fill="#b4763e"/></svg>
+<div><h1>双清汇 <small>SHUANGQINGHUI</small></h1><span>01AK　/　顶层与屋顶花园</span></div></div>
+<nav aria-label="视图">
+<button data-mode="hero" aria-pressed="true">主楼</button><button data-mode="south">南广场</button><button title="俯视主楼和连桥" data-mode="full">总图</button><button data-mode="west">西侧换乘</button><button data-mode="cut">中庭剖切</button><button data-mode="exp">楼层分解</button>
+</nav>
+<nav id="walkStops" class="walkOnly" aria-label="漫游起点">
+<button data-stop="ribs" title="三层望南 · 西厅主梁与钢柱">钢肋</button><button data-stop="lobby">首层门厅</button><button data-stop="atrium" title="从当前楼层的中庭扶梯口出发">中庭扶梯</button><button data-stop="se">东南口</button><button data-stop="entry">南入口</button><button data-stop="stairs">西侧楼梯</button><button data-stop="bridge">三层连桥</button><button data-stop="hall" title="三层西厅，回看楼梯与玻璃角部">西厅</button>
+</nav>
+<div class="hbtns">
+<button id="openSheets" aria-expanded="false" aria-controls="deskPane" aria-label="图纸批注" title="查看当前楼层平面、剖面与三维对照"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M10 3v10H3m7-5h5m0 13v-6h6"/></svg><span>图纸批注</span></button>
+<button id="walk" aria-pressed="false" title="进入第一人称漫游"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="14.5" cy="4" r="2"/><path d="M4 13l2-4 6-2 3 5 5 1M12 7l-2 7 5 3 1 5M10 14l-2 4-5 3"/></svg><span>漫游</span></button>
+<button id="save" title="保存当前视角为 PNG" aria-label="保存图片"><svg viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v13m-5-5 5 5 5-5"/></svg><span>存图</span></button>
+<button id="help" title="模型说明与操作" aria-label="模型说明"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5" stroke-width="2.1"/></svg><span>说明</span></button>
+</div>
+</header>
+<main id="stage">
+<div id="loading">正在载入本地模型…</div>
+<canvas id="screen" tabindex="0" aria-label="双清汇 SHUANGQINGHUI 三维模型"></canvas>
+<div id="noGL" hidden>未能启动三维视图，请启用 WebGL。仍可使用图纸批注。</div>
+<div id="stick" class="walkOnly" title="拖动摇杆行走，松开停止" aria-label="移动摇杆">
+<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="32" opacity=".18"/><path d="M44 13l6-5 6 5M44 87l6 5 6-5M13 44l-5 6 5 6M87 44l5 6-5 6"/></svg><i></i></div>
+<div id="walkTools" class="walkOnly panel" role="group" aria-label="漫游设置">
+ <label for="walkSpeed">移速</label>
+ <select id="walkSpeed" title="漫游速度 · 数字键 1、2、5、0 可换档">
+  <option value="1">1×</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option>
+ </select>
+ <button id="follow" aria-pressed="false" aria-keyshortcuts="M" title="按 M 开启鼠标跟随，按 Esc 退出跟随">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="2" width="13" height="20" rx="6.5"/><path d="M12 6v4"/></svg><span>鼠标跟随</span>
+ </button>
+</div>
+<button class="walkOnly" id="jump" title="跳跃（空格）" aria-keyshortcuts="Space">
+ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17V3M5 10l7-7 7 7M5 21h14"/></svg>跳跃
+</button>
+
+<div id="belts" class="walkOnly panel" role="group" aria-label="乘坐扶梯">
+<strong>扶梯</strong>
+<button id="beltUp" title="乘坐本层最近的上行扶梯"><svg viewBox="0 0 24 24"><path d="M4 20L20 4M7 4H20V17"/></svg>上行</button>
+<button id="beltDown" title="乘坐本层最近的下行扶梯"><svg viewBox="0 0 24 24"><path d="M4 4L20 20M7 20H20V7"/></svg>下行</button>
+<button id="beltPause" title="暂停或启动全部扶梯">暂停</button>
+</div>
+<div id="mapBox" class="walkOnly panel"><canvas id="walkMap" width="600" height="456" title="点击图中的空地移动到该处" aria-label="漫游位置和朝向，点击空地可定位"></canvas><span>点击小地图定位</span></div>
+<div id="walkMsg" class="walkOnly" role="status" hidden></div>
+<div id="levels" class="panel" role="group" aria-label="单独显示楼层">
+<button data-level="-1" aria-pressed="true">全部<svg viewBox="0 0 24 24"><path d="M2 7L12 2l10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></button>
+<div class="sep"></div>
+<button data-level="6">RF<em>+20.00</em></button>
+<button data-level="5">4F<em>+16.80</em></button>
+<button data-level="4">3F<em>+11.40</em></button>
+<button data-level="3">2F<em>+6.00</em></button>
+<button data-level="2">1F<em>±0.00</em></button>
+<div class="sep"></div>
+<button data-level="1">B1<em>−5.00</em></button>
+<button data-level="0">B2<em>−8.50</em></button>
+</div>
+<div id="tools" class="panel" role="group" aria-label="相机">
+<button class="icon" id="plus" title="放大" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+<button class="icon" id="minus" title="缩小" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<div class="sep"></div>
+<button id="top" title="俯视当前楼层或场地"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM8 3v10h13M8 8h6v5M8 17h3"/></svg><span>俯视</span></button>
+<button id="iso" title="返回平行投影的轴测视角"><svg viewBox="0 0 24 24"><use href="#cube"/></svg><span>轴测</span></button>
+<button id="perspective" aria-controls="fovPanel" aria-pressed="false" aria-label="透视投影" title="切换到透视投影"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3l20 5v8L2 21ZM8 4.5v15m8-13v11M2 12h20"/></svg><span>透视</span></button>
+<button id="reset" title="重置当前视图"><svg viewBox="0 0 24 24"><path d="M4 9A8.6 8.6 0 1 1 4 16M4 3v6h6"/></svg><span>复位</span></button>
+</div>
+<div id="layers" class="panel" role="group" aria-label="可见图层">
+<button id="site" aria-pressed="true" title="场地、绿化和地铁示意"><i></i>场地</button>
+<button id="nearTrees" aria-pressed="true" title="显示或隐藏遮挡入口和西梯的近景树木"><i></i>近景树</button>
+<button id="skin" aria-pressed="true" title="外墙、玻璃和幕墙龙骨"><i></i>围护</button>
+<button id="beltSwitch" aria-pressed="true" title="启动或暂停扶梯。进入漫游可乘坐。"><i></i>扶梯运行</button>
+<button id="roof" aria-pressed="true" title="主楼与西侧玻璃厅的屋面"><i></i>屋盖</button>
+</div>
+<div id="sliderbox" class="panel" hidden><label for="param" id="paramlabel">剖切位置</label><input type="range" id="param"><output for="param" id="paramvalue"></output></div>
+<div id="fovPanel" class="panel" hidden>
+ <label for="fov">视野角</label>
+ <input id="fov" type="range" min="10" max="90" value="48" step="1" aria-label="垂直视野角" title="向左拉近，向右拓宽视野。方向键每次调 1°">
+ <output id="fovValue" for="fov">48°</output>
+</div>
+<div id="nodes01s" class="panel" role="group" aria-label="局部视图" hidden>
+  <button id="park01s" title="B2 车位和车行流线" aria-pressed="false">B2 车库</button>
+  <button id="ramp01s" title="旋转下至 B2" aria-pressed="false">旋转坡道</button>
+  <button id="west01s"  title="西厅楼扶梯对位" aria-pressed="false">西厅梯组</button>
+  <button id="core01s" title="4–5 / E–F 轴核心筒" aria-pressed="false">核心筒</button>
+  <button id="ribView" title="漫游至西厅三层，查看梁柱节点">看钢肋</button>
+ </div>
+<div id="notice" class="panel" hidden>B55、B56 无障碍位<button id="review">定位</button></div>
+<div id="picked" class="panel" hidden><div><b id="pickedname"></b><code id="code"></code></div><button aria-label="关闭构件信息" id="deselect"><svg viewBox="0 0 24 24"><use href="#close"/></svg></button></div>
+<div id="scale"><div><span>0</span><span id="scalen"></span></div><i></i></div>
+<svg id="axis" viewBox="-24 -31 48 60" aria-label="图纸北向"><g id="needle"><path d="M0-14L-5 10 0 6 5 10z"/><path d="M0-14L-5 10 0 6z" fill="currentColor"/></g><text id="north" x="0" y="-19">N</text></svg>
+</main>
+<footer><div id="caption" aria-live="polite"><b id="viewname">东南鸟瞰</b><span id="message">A3 等截面直梁　·　R3 贴边飘带</span></div>
+<div class="walkOnly" id="walkUsage"><span><kbd>W A S D</kbd>行走</span><span><kbd>空格</kbd>跳跃</span><span><kbd>Shift</kbd>快走</span><span><kbd>M</kbd>鼠标跟随</span><span><kbd>Esc</kbd><span id="escAction">退出漫游</span></span></div>
+<div id="usage"><span>拖动旋转</span><span>右键平移</span><span>滚轮缩放</span><span>单击构件查看编号</span></div></footer>
+</div>
+<div id="sheetBar" hidden>
+ <div class="left">
+  <button id="closeSheets" aria-keyshortcuts="Escape" title="返回进入批注前的三维视角"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>返回模型</button>
+  <div class="title"><b>双清汇</b><span id="sheetStatus" aria-live="polite"></span></div>
+ </div>
+ <div class="switch" role="group" aria-label="图纸显示方式">
+  <button id="fullSheets" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M10 3v9H3m7-4h5m-1 8h7"/></svg>图纸批注</button>
+  <button id="compareSheets" aria-pressed="false" title="按图号联动楼层与剖切位置"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 4v16m5-11h3m-3 4h3M5 15l2-6 2 6"/></svg>三维对照</button>
+ </div>
+</div>
+<div id="deskPane" hidden><iframe id="sheetFrame" title="双清汇 · 各层平面与剖面批注"></iframe></div>
+
+<script id="sheetPayload" type="application/json">@@SHEETS@@</script>
+<dialog id="info"><button class="close" aria-label="关闭说明"><svg viewBox="0 0 24 24"><use href="#close"/></svg></button>
+<h2>双清汇 SHUANGQINGHUI · 模型说明</h2>
+<p>公开版保留建筑及近场。点「总图」俯视主体与连桥。</p>
+<p>西厅采用 A3 等截面直梁，主梁端部对齐柱轴，顺屋面坡度放置。点「看钢肋」进入三层西厅，核对梁柱交接处。P07 查看顶层花园和东北核心筒内部，P08 查看屋面顶盖，P09 查看三层连桥总平面。R3 飘带从连桥转入露台，沿建筑外缘绕过南、东、北入口。P03 至 P09 已同步飘带，剖面与详图沿用原版。结构及坡道净空仍待校核。</p>
+<p>原版线路顺序复核 © OpenStreetMap contributors · ODbL · https://www.openstreetmap.org/copyright。公开版未包含线路。</p>
+<p>西厅从首层向北下至 −2.500 m 平台，向西折返后向南直达 B2，途中不进 B1。B1 消防控制室移至西北，东北卫生间合并。北侧直坡接入南侧旋转坡道。</p><p>点「B2 车库」「旋转坡道」或「西厅梯组」核对相应节点，点「图纸批注」查看 16 张图纸。展开图通过对应的局部三维视图对照。</p>
+<h3>平面与剖面</h3>
+ <p>点“图纸批注”查看当前层的平面图，在图纸目录选择其他楼层或剖面。窄屏使用图号下拉框。点“三维对照”并排查看，选择楼层或图号时两边联动，选剖面会在对应位置切开模型。手机竖屏上下排列。</p>
+ <p>对照时点“定位”，再点图纸上的楼梯、门厅等位置，模型会放大到该处。点模型的“复位”恢复当前图纸的全景。</p>
+ <p>可用红笔圈画和文字批注，按 Ctrl+Z 撤销。批注暂存于本浏览器，分享或迁移前请逐张导出 SVG。批注不会改变三维模型。“返回模型”恢复打开前的相机和楼层。漫游时会先释放鼠标。</p>
+ <h3>怎么看</h3>
+<p>“南广场”使用透视。“南广场”和“西侧换乘”默认隐藏会遮挡入口的近景树，点“近景树”可恢复。漫游时显示入口近景树。人物、海报和店铺文字为页面示意，字标、展板和橱窗均为三维构件。</p>
+<p>点“围护”可一起开关飘带和幕墙。分层查看时，飘带按楼层切分。屋顶视图可查看完整走向。</p>
+<p>点楼层可单独查看，配合“俯视”核对平面。“中庭剖切”可沿南北移动剖面。“楼层分解”可调层间距。拖动旋转，右键或双指平移，滚轮或双指缩放。双击复位。</p>
+<p>点“透视”切换投影。按钮亮起时为透视，再点一次恢复平行投影。拖动右上角的“视野角”可在 10° 到 90° 之间调整垂直视野。向左拉近细节，向右看更宽的范围。拖动后滚轮缩放会保留所选角度，点“复位”恢复当前视图的默认取景。透视下不显示比例尺。</p>
+<p>单层视图保留从下层到达的梯段。点“轴测”恢复平行投影的轴测视角。</p>
+<p>单击构件显示模型编号。点击“存图”导出当前视角。</p>
+<h3>第一人称漫游</h3>
+<p>在单层视图点“漫游”可进入该层，其他视图从首层门厅出发。眼高 1.62 米。拖动画面环顾，用 W、A、S、D 或左下摇杆行走，按住 Shift 快走。方向键可前进、后退和转身。按空格或点“跳跃”起跳，落地后可再跳。</p>
+<p>用“移速”切换 1×、2×、5×、10×，也可以按数字键 1、2、5、0。移速同时作用于键盘和摇杆，扶梯速度独立。</p>
+<p>进入漫游后，单击画面、按 M 或点“鼠标跟随”即可免按键转头。“已锁定”表示鼠标可以无限转动。若显示“窗口跟随”，请先把鼠标移到画面中间，再向左右移约五分之一画宽即可持续转身，回中停止。按 Esc 或 M 恢复鼠标，再按 Esc 退出漫游。</p>
+<p>若内置浏览器未授予锁定，可用 Chrome 打开本机模型，再单击画面。</p>
+<p>点楼层或顶部起点可换位置，点右下小地图的空地可直接到达。橙色箭头指向前方。沿西侧楼梯向前走可到三层连桥。选“东南口”可从广场经单道弧形自动门直接进入首层。对应图纸为 P03。一、二层的自动玻璃门从两侧靠近都会打开，离开后自动关闭。固定窗和幕墙不能穿过，遇到无法通过的地方可用地图重新定位。</p>
+<p>选“中庭扶梯”可到达中庭东侧的梯口，B1 至 4F 各层均可到达。点“上行”或“下行”可乘坐本层最近的相应扶梯，松开方向键即可随梯移动。也可自行走上踏板，乘梯时可环顾，抵达后继续步行。点“暂停”可停下所有扶梯。</p>
+<p>西厅半层平台需步行换梯，或再点一次「下行」前往 B2。扶梯模拟速度为 0.55 米/秒。</p>
+<p>在鼠标自由状态下按 Esc 或点“退出漫游”返回原视图。</p>
+<h3>模型范围</h3>
+<p>西厅新梯段和核心筒已按本轮图纸调整。墙柱取自原模型轮廓，已按楼板与开口调整。板厚、立面分格、其他楼梯和扶梯、雨棚、景观及车站均按方案示意。</p>
+<p>B2 新版 P01 共 61 位，含 B53、B55 两个无障碍位。三维保留 01AI 的 62 位方案，南侧站厅隔墙和无障碍区请看新版平面。东半幅下坡入库，向东接单行车道，西半幅上坡。西北支路交替通行。玻璃厅板边约 1.89 m、平台及北缘墙下约 1.61–1.64 m、扶梯底约 1.79 m，均存在净高问题。3/B、4/B 上部支承、逐位泊入、机房门位与疏散待复核。本模型仅用于方案讨论。</p>
+<small>模型用于方案讨论。三维剖面可辅助检查空间关系，尺寸及构造以复核后的图纸为准。<br>离线浏览　·　Sculta 0.4.6　/　Three.js r160</small>
+</dialog>
+<script id="data" type="application/octet-stream">@@GLB@@</script>
+<script id="ribbonCaps" type="application/json">@@RIBBON@@</script>
+<!--
+@@LICENSE@@
+-->
+<script type="module">
+import * as THREE from "data:text/javascript;base64,@@THREE@@";
+@@APP@@
+</script>
+</body>
+</html>

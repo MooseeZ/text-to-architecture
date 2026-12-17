@@ -15,6 +15,10 @@ The original project code and the bundled Commuter Plaza example are distributed
 - The [published npm archive](https://registry.npmjs.org/three/-/three-0.160.1.tgz) includes the original source, license and browser build. SHA-512 Base64 digest `Bgl2wPJypDOZ1stAxwfWAcJ0WQf7QzlptsxkjYiURPz+n5k4RBDLsq+6f9Y75TYxn6aHLcWz+JNmwTOXWrQTBQ==`.
 - `vendor/three/build/three.module.min.js` is the unmodified minified ES module. Both offline HTML builds embed that module and its license.
 
+## Shuangqinghui
+
+The [design study](shuangqinghui/) is distributed with this project under GPL-3.0-or-later. The viewer includes Three.js and its MIT notice. The public demo omits the extended district, power lines and towers. The original context study used © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL) as a reference for line order. The atrium example uses the same Sculta distribution as the studio.
+
 ## Rebuilding the release
 
 [Application source at v0.1.0](https://github.com/MooseeZ/text-to-architecture/tree/v0.1.0) · [download the complete project source](https://github.com/MooseeZ/text-to-architecture/archive/refs/tags/v0.1.0.zip).

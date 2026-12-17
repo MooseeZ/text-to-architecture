@@ -1,0 +1,11 @@
+{
+  "name": "shuangqinghui-atrium-study",
+  "private": true,"license": "GPL-3.0-or-later",
+  "type": "module",
+  "engines": {"node": ">=18"},
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --check"
+  },
+  "dependencies": {"sculta-3d": "0.4.6"}
+}

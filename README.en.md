@@ -6,6 +6,14 @@ Generate a building from a Chinese design instruction or edit an existing scheme
 
 ![Preview of a facade and entrance canopy change](docs/preview.png)
 
+## Shuangqinghui · An interactive design review
+
+[Project and source](shuangqinghui/) · [Rhino profile extraction](shuangqinghui/ingest/) · [Sculta escalator study](shuangqinghui/sculta/) · [Build the offline viewer](shuangqinghui/viewer/)
+
+This continuation of Commuter Plaza pairs an explorable model with 16 drawings. Switch levels, cut through the atrium, ride an escalator, locate a point from a plan and export an annotated SVG. The viewer and the parameter studio run independently.
+
+![Level 3 model and floor plan](shuangqinghui/docs/compare.jpg)
+
 ## Try it
 
 Open `studio.html` in a recent version of Chrome or Edge. The studio runs offline. Its current interface and built-in grammar are in Chinese. The default example changes the finish of 124 stone panels and extends the south canopy, affecting eight more components.

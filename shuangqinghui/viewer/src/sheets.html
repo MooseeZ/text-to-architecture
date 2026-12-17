@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>双清汇 · 01AK 顶层花园与屋顶平面</title>
+<style>
+@@CSS@@
+</style>
+<aside><header><svg width="42" height="42" viewBox="0 0 42 42"><rect width="42" height="42" rx="8" fill="#086A65"/><path d="M9 30V15L26 9V25L33 23V12M9 24L20 20V31L33 27" fill="none" stroke="white" stroke-width="2.2" stroke-linejoin="round"/></svg><div><strong>图纸目录</strong><small>01AK · 9 张平面 · 5 张剖面 · 2 张详图</small></div></header><nav></nav><footer>顶层花园　+20.000 m<br>东北核心筒　+22.800 m<br>南侧机房　+21.000 m<br><span id="save">请导出批注图以便分享。</span></footer></aside>
+<main><section><h1></h1><select aria-label="选择图纸"></select>
+<div class="tools">
+<button id="pan" title="拖动画面"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg>平移</button>
+<button id="locate" hidden title="点选图纸上的位置，在三维模型中放大查看"><svg viewBox="0 0 24 24"><path d="M19.4 9.5C19.4 15 12 22 12 22S4.6 15 4.6 9.5a7.4 7.4 0 1 1 14.8 0Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>定位</button>
+<button id="pen" title="拖动圈画"><svg viewBox="0 0 24 24"><path d="M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4"/></svg>红笔</button>
+<button id="type" title="点选文字位置"><svg viewBox="0 0 24 24"><path d="M4 7V4h16v3M12 4v16M8 20h8"/></svg>文字</button><i></i>
+<button id="undo" title="撤销 Ctrl+Z" aria-label="撤销"><svg viewBox="0 0 24 24"><path d="M9 5L3 11l6 6M3 11h11q7 0 7 8"/></svg></button>
+<button id="redo" title="重做 Ctrl+Y" aria-label="重做"><svg viewBox="0 0 24 24"><path d="M15 5l6 6-6 6M21 11H10q-7 0-7 8"/></svg></button><i></i>
+<button id="export" title="导出当前图纸的完整 SVG，保留可见图层和批注"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>导出 SVG</button></div></section>
+<div id="compare" role="group" aria-label="B2 车位信息" hidden>
+<strong id="bays" style="font-size:13px;color:#10655e"></strong>
+<span class="compareHelp">B53、B55 共用通道，坡段高差待核。车库三维沿用 01AI。</span>
+<button id="accessZoom" title="查看无障碍车位、坡道与站厅隔墙">无障碍区</button>
+<button id="focus" title="只看 B2 车库范围">聚焦车库</button>
+</div>
+<div id="roofPanel" hidden>
+<div id="roofSwitch" role="group" aria-label="顶层与屋顶"><button id="topPlan" data-rf="P07">P07　顶层</button><button id="roofPlan" data-rf="P08">P08　屋顶</button></div>
+<span id="roofNote"></span>
+<div id="roofFocus"><button id="lookRoof">花园全景</button><button id="lookCore">东北核心筒</button><button id="lookRoom">南侧机房</button></div>
+</div>
+<div id="edition" hidden style="text-align:center;font-size:12px;color:#84451F;background:#FAF3E9;padding:4px">剖面沿用原版。顶层和屋顶见 P07、P08，连桥总平面见 P09。</div><div id="stage"></div>
+<div class="display"><div class="group"><label><input id="grid" type="checkbox" checked>轴网</label><label><input id="notes" type="checkbox" checked>标注</label><label id="gardenKey" hidden><input type="checkbox" id="landscape" checked>花园</label><label hidden id="r3Key" style="color:#9F4C20"><input type="checkbox" id="r3" checked>R3 飘带</label><label id="parkingKey" hidden><input id="parking" type="checkbox" checked>车位</label><label id="trafficKey" hidden><input id="traffic" type="checkbox" checked>动线</label><label id="overKey" title="关闭后可查看西厅梯组下方的车道"><input id="over" type="checkbox" checked>上方梯组</label></div><span id="hint">滚轮缩放　·　中键拖动平移　·　Esc 回到平移</span>
+<div class="group"><button id="out" title="缩小">−</button><span id="ratio"></span><button id="plus" title="放大">＋</button><i></i><button id="fit">适合窗口</button></div></div>
+</main>
+<form hidden><input id="content" maxlength="100" placeholder="输入修改意见" autocomplete="off" required><button id="confirm">确定</button><button id="cancel" type="button">取消</button></form>
+@@TEMPLATES@@
+<script>
+@@APP@@
+</script></html>
