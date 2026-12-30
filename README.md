@@ -18,9 +18,11 @@
 
 **终期成果**　[影片 MP4](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.0/shuangqinghui.mp4) · [四张 A0 合册 PDF](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.0/shuangqinghui-A0.pdf) · [在线展板](https://mooseez.github.io/text-to-architecture/review/#boards)
 
-**交互模型**　[逛商铺](https://mooseez.github.io/text-to-architecture/viewer/#shops) · [放大查看 A0](https://mooseez.github.io/text-to-architecture/viewer/#boards) · [在线漫游](https://mooseez.github.io/text-to-architecture/viewer/#hero) · [轻量静态视图](https://mooseez.github.io/text-to-architecture/viewer/?static#hero) · [下载离线版](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.1/shuangqinghui-offline.zip)
+**交互模型**　[卫生间漫游](https://mooseez.github.io/text-to-architecture/viewer/#restroom) · [逛商铺](https://mooseez.github.io/text-to-architecture/viewer/#shops) · [放大查看 A0](https://mooseez.github.io/text-to-architecture/viewer/#boards) · [在线漫游](https://mooseez.github.io/text-to-architecture/viewer/#hero) · [轻量静态视图](https://mooseez.github.io/text-to-architecture/viewer/?static#hero) · [下载离线版](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.2/shuangqinghui-offline.zip)
 
-01BJ 沿中庭布置了从 Blender 终期室内工程提取的 72 家商铺。点「逛商铺」从二层环廊开始，在漫游栏切换 B1 至 4F 的橱窗、货架与商品。点「展板」放大查看四张 A0，关闭即可回到刚才的视角。
+01BK 按终期平面补齐 B1 至 4F 的男女卫生间和无障碍兼家庭卫生间。点「卫生间」进入盥洗前室，可切换楼层及视点，靠近隔间门或家庭卫生间移门时自动开启。
+
+沿中庭布置了从 Blender 终期室内工程提取的 72 家商铺。点「逛商铺」从二层环廊开始，在漫游栏切换 B1 至 4F 的橱窗、货架与商品。点「展板」放大查看四张 A0，关闭即可回到刚才的视角。
 
 在线版免登录。离线版解压后直接打开 `index.html`，可断网使用。建议用新版 Chrome 或 Edge。三维交互需要 WebGL，静态模式也能看视图和图纸。模型内的 16 张图纸用于阶段性设计对照，终期表达以影片和四张 A0 为准。批注保存在当前浏览器，需分享时可导出 SVG。
 
