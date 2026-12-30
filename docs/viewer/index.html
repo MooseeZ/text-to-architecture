@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="data:,"><title>双清汇 SHUANGQINGHUI · 01BO · 三维模型</title>
+<link rel="icon" href="data:,"><title>双清汇 SHUANGQINGHUI · 01BP · 三维模型</title>
 <style>
 *{box-sizing:border-box}
 :root{--paper:#f1f2ee;--ink:#203532;--quiet:#5a7069;--line:#d8dfd9;--active:#19584e;--amber:#cc6a37;--pale:#e0ede7;--glass:rgba(255,255,252,.96);--sh:0 3px 15px #1d383410,0 1px 2px #1d38340c}
@@ -617,13 +617,15 @@ const sqhBoot=(()=>{
 <div id="page" aria-busy="true">
 <header>
 <div class="brand"><svg viewBox="0 0 470 480" style="stroke:none" aria-hidden="true"><path d="M0 40C265 40 175 323 450 323L400 382C148 382 185 107 0 107Z" fill="#183e43"/><path d="M20 393C220 379 210 12 447 12L391 88C250 93 224 450 20 450Z" fill="#b4763e"/></svg>
-<div><h1>双清汇 <small>SHUANGQINGHUI</small></h1><span>01BO　/　三维模型</span></div></div>
+<div><h1>双清汇 <small>SHUANGQINGHUI</small></h1><span>01BP　/　三维模型</span></div></div>
 <nav aria-label="视图">
 <button data-mode="hero" aria-pressed="true">主楼</button><button data-mode="south">南广场</button><button title="北向上，俯视街区" data-mode="full">总图</button><button title="从西向东看完整街区" data-mode="site">全场鸟瞰</button><button data-mode="west">西侧换乘</button><button data-mode="cut">中庭剖切</button><button data-mode="exp">楼层分解</button>
 </nav>
 <nav id="walkStops" class="walkOnly" aria-label="漫游起点">
+<button data-stop="bpAisle">主车道</button><button data-stop="bpHall">北电梯厅</button><button data-stop="bpSouth">南电梯厅</button>
 <button id="walkCycle">骑自行车</button><button id="walkMotor">驾驶汽车</button>
-<button data-stop="shop2">二层逛店</button><button data-stop="wcFemale">女卫盥洗</button><button data-stop="wcMale">男卫</button><button data-stop="wcScreens">男卫隔屏</button><button data-stop="wcFamily">无障碍·家庭</button><button data-stop="wcStalls">女卫隔间</button><button data-stop="m15walk">换乘通道</button><button data-stop="m15hall">15 号线站厅</button><button data-stop="m15platform">15 号线站台</button><button data-stop="m15south">俸伯方向</button><button data-stop="shopB1">地下商业</button><button data-stop="shop1">首层商铺</button><button data-stop="shopWest3">西厅南口</button><button data-stop="shop3">三层橱窗</button><button data-stop="shop4">四层商铺</button><button data-stop="biRobot">机器人</button><button data-stop="biArt">双旋钢带</button><button data-stop="biOpen">OpenAI</button><button data-stop="biNorth">三层北口</button><button data-stop="biSouth">三层南口</button><button data-stop="biWest">二层西梯</button><button data-stop="biMirror">镜面仰视</button><button data-stop="bgCorner">二层圆角</button><button data-stop="bgCap">退台弧顶</button><button data-stop="bgGlass">商业玻璃</button><button data-stop="bgEnd">二层南口</button><button data-stop="bgNorth">二层北口</button><button data-stop="bgTerrace">三层退台</button><button data-stop="bfRing" title="二层灯槽">二层灯槽</button><button data-stop="bfUp" title="B1 仰视">B1 仰视</button><button data-stop="bfEntry" title="首层弧灯">首层弧灯</button><button data-stop="bfEdge" title="三层吊顶">三层吊顶</button><button data-stop="bfSide" title="四层灯槽">四层灯槽</button><button data-stop="bfLift" title="候梯厅">候梯厅</button><button data-stop="bfTrack" title="轨道灯">轨道灯</button><button data-stop="bdSky" title="从四层中庭环廊仰看天窗">仰看天窗</button><button id="walkSkyOut" title="退出漫游，俯瞰天窗">天窗外观</button><button data-stop="skylight" title="在屋顶花园近看侧窗">侧窗漫游</button><button id="walkSkyCut" title="退出漫游，打开中庭局部剖切">天窗剖切</button><button data-stop="bcAtr" title="四层环廊仰看采光顶与梁底">四层梁底</button><button data-stop="bcStep" title="东北楼梯通往 +22.200 m 屋顶花园">上屋面</button><button data-stop="f4mall" title="四层中庭栏杆旁">四层环廊</button><button data-stop="f4lift" title="四层东北电梯厅">东北电梯厅</button><button data-stop="f4south" title="四层南电梯厅">南电梯厅</button><button data-stop="garden" title="顶层平行花带">花园</button><button data-stop="ba1">梯下开口</button><button data-stop="ba2">半层平台</button><button data-stop="ba3">俯看开口</button><button data-stop="azAtr">中庭梁底</button><button data-stop="azGarage">车库梁底</button><button data-stop="f3mall" title="三层中庭栏杆旁">三层环廊</button><button data-stop="f3terrace" title="从三层退台走向室内">西侧退台</button><button data-stop="f2mall" title="二层中庭西北侧">二层环廊</button><button data-stop="b1mall" title="地下一层中庭西南侧">B1 下厅</button><button data-stop="mall" title="首层中庭南侧">首层环廊</button><button data-stop="transfer" title="从三层长廊到两侧站台">三层分流</button><button data-stop="station" title="沿西站台向北看">西站台</button><button data-stop="eastPlatform" title="从东站台看上行楼梯">东站台</button><button data-stop="track" title="抬高机位查看钢轨">看轨道</button><button data-stop="bikes">北车棚</button><button data-stop="bikeEast">东车棚</button><button data-stop="drive">地库口</button><button data-stop="northPark" title="铁路林廊北延段">北段</button><button data-stop="park" title="铁路林廊 · 面向西厅">林廊</button><button data-stop="ribs" title="三层望南 · 西厅主梁与钢柱">钢肋</button><button data-stop="lobby">首层门厅</button><button data-stop="atrium" title="从当前楼层的中庭扶梯口出发">中庭扶梯</button><button data-stop="se">东南口</button><button data-stop="entry">南入口</button><button data-stop="stairs">西侧楼梯</button><button data-stop="bridge">三层连桥</button><button data-stop="hall" title="三层西厅，回看楼梯与玻璃角部">西厅</button>
+<button data-stop="shop2">二层逛店</button><button data-stop="wcFemale">女卫盥洗</button><button data-stop="wcMale">男卫</button><button data-stop="wcScreens">男卫隔屏</button><button data-stop="wcFamily">无障碍·家庭</button><button data-stop="wcStalls">女卫隔间</button><button data-stop="m15walk">换乘通道</button><button data-stop="m15hall">15 号线站厅</button><button data-stop="m15platform">15 号线站台</button><button data-stop="m15south">俸伯方向</button><button data-stop="shopB1">地下商业</button><button data-stop="shop1">首层商铺</button><button data-stop="shopWest2">二层环廊</button>
+<button data-stop="shopWest3">西厅南口</button><button data-stop="shop3">三层橱窗</button><button data-stop="shop4">四层商铺</button><button data-stop="biRobot">机器人</button><button data-stop="biArt">双旋钢带</button><button data-stop="biOpen">OpenAI</button><button data-stop="biNorth">三层北口</button><button data-stop="biSouth">三层南口</button><button data-stop="biWest">二层西梯</button><button data-stop="biMirror">镜面仰视</button><button data-stop="bgCorner">二层圆角</button><button data-stop="bgCap">退台弧顶</button><button data-stop="bgGlass">商业玻璃</button><button data-stop="bgEnd">二层南口</button><button data-stop="bgNorth">二层北口</button><button data-stop="bgTerrace">三层退台</button><button data-stop="bfRing" title="二层灯槽">二层灯槽</button><button data-stop="bfUp" title="B1 仰视">B1 仰视</button><button data-stop="bfEntry" title="首层弧灯">首层弧灯</button><button data-stop="bfEdge" title="三层吊顶">三层吊顶</button><button data-stop="bfSide" title="四层灯槽">四层灯槽</button><button data-stop="bfLift" title="候梯厅">候梯厅</button><button data-stop="bfTrack" title="轨道灯">轨道灯</button><button data-stop="bdSky" title="从四层中庭环廊仰看天窗">仰看天窗</button><button id="walkSkyOut" title="退出漫游，俯瞰天窗">天窗外观</button><button data-stop="skylight" title="在屋顶花园近看侧窗">侧窗漫游</button><button id="walkSkyCut" title="退出漫游，打开中庭局部剖切">天窗剖切</button><button data-stop="bcAtr" title="四层环廊仰看采光顶与梁底">四层梁底</button><button data-stop="bcStep" title="东北楼梯通往 +22.200 m 屋顶花园">上屋面</button><button data-stop="f4mall" title="四层中庭栏杆旁">四层环廊</button><button data-stop="f4lift" title="四层东北电梯厅">东北电梯厅</button><button data-stop="f4south" title="四层南电梯厅">南电梯厅</button><button data-stop="garden" title="顶层平行花带">花园</button><button data-stop="ba1">梯下开口</button><button data-stop="ba2">半层平台</button><button data-stop="ba3">俯看开口</button><button data-stop="azAtr">中庭梁底</button><button data-stop="azGarage">车库梁底</button><button data-stop="f3mall" title="三层中庭栏杆旁">三层环廊</button><button data-stop="f3terrace" title="从三层退台走向室内">西侧退台</button><button data-stop="f2mall" title="二层中庭西北侧">二层环廊</button><button data-stop="b1mall" title="地下一层中庭西南侧">B1 下厅</button><button data-stop="mall" title="首层中庭南侧">首层环廊</button><button data-stop="transfer" title="从三层长廊到两侧站台">三层分流</button><button data-stop="station" title="沿西站台向北看">西站台</button><button data-stop="eastPlatform" title="从东站台看上行楼梯">东站台</button><button data-stop="track" title="抬高机位查看钢轨">看轨道</button><button data-stop="bikes">北车棚</button><button data-stop="bikeEast">东车棚</button><button data-stop="drive">地库口</button><button data-stop="northPark" title="铁路林廊北延段">北段</button><button data-stop="park" title="铁路林廊 · 面向西厅">林廊</button><button data-stop="ribs" title="三层望南 · 西厅主梁与钢柱">钢肋</button><button data-stop="lobby">首层门厅</button><button data-stop="atrium" title="从当前楼层的中庭扶梯口出发">中庭扶梯</button><button data-stop="se">东南口</button><button data-stop="entry">南入口</button><button data-stop="stairs">西侧楼梯</button><button data-stop="bridge">三层连桥</button><button data-stop="hall" title="三层西厅，回看楼梯与玻璃角部">西厅</button>
 </nav>
 <div class="hbtns">
 <label id="ceilingBox" title="吊顶及灯具"><input id="ceilingToggle" type="checkbox" checked aria-label="吊顶与灯具">吊顶</label>
@@ -637,7 +639,11 @@ const sqhBoot=(()=>{
 <main id="stage">
 <canvas id="screen" tabindex="0" aria-label="双清汇 SHUANGQINGHUI 三维模型"></canvas>
 <img id="fallback" hidden alt="双清汇 SHUANGQINGHUI 模型预览">
-<div id="still" class="panel" hidden><button id="stillShops">商铺</button><button id="stillWest3">西厅南口</button><button id="stillScreens">男卫隔屏</button><button id="stillWC">卫生间</button><button id="stillM15">15号线</button><button id="stillLink">通道</button><button id="still_gallery">悬吊展廊</button><button id="still_biRobot">机器人</button><button id="still_biArt">双旋钢带</button><button id="still_biOpen">OpenAI</button><button id="still_biNorth">三层北口</button><button id="still_biSouth">三层南口</button><button id="still_biWest">二层西梯</button><button id="still_biMirror">镜面仰视</button><button id="stillBG">西厅全景</button><button id="stillRound">二层圆角</button><button id="stillCap">退台弧顶</button><button id="stillUltra">商业玻璃</button><button id="stillNear">近看玻璃</button><button id="stillBF">吊顶照明</button><button id="stillBD1">仰看天窗</button><button id="stillBD2">天窗外观</button><button id="stillBD3">侧窗漫游</button><button id="stillBD4">天窗剖切</button><button id="stillBC1">四层梁底</button><button id="stillBC2">上屋面</button><button id="stillBA1">梯下开口</button><button id="stillBA2">半层平台</button><button id="stillBA3">俯看开口</button><button id="stillAZ">中庭剖切</button><button id="stillAZWalk">中庭梁底</button><button id="stillAZGarage">车库梁底</button><button id="stillAwMall">四层环廊</button><button id="stillAwLift">东北电梯厅</button><button id="stillAwSouth">南电梯厅</button><button id="stillAwSurface">四层铺装</button><button id="stillAwWalk">四层人视</button><button id="stillAwWalkLift">东北厅人视</button><button id="stillAwWalkSouth">南厅人视</button><button id="stillAvMall">三层环廊</button><button id="stillAvTerrace">西侧退台</button><button id="stillAvSurface">三层铺装</button><button id="stillAvWalk">三层人视</button><button id="stillAvDeck">退台人视</button><button id="stillAuMall">二层环廊</button><button id="stillAuSurface">二层铺装</button><button id="stillAuWalk">二层人视</button><button id="stillAtMall">B1 下厅</button><button id="stillAtSurface">B1 铺装</button><button id="stillAtWalk">B1 人视</button><button id="stillMall">首层环廊</button><button id="stillSurface">铺装近景</button><button id="stillWalkMall">环廊人视</button><button id="stillParkN">林廊北延</button><button id="stillParkEye">北段人视</button><button id="stillEastWalk">东侧过街</button><button id="stillSouthWalk">沿街步道</button><button id="stillGrade">坡道俯视</button><button id="stillDrive">地库接入</button><button id="stillBikes">非机动车棚</button><button id="stillStation">13 号线</button><button id="stillTransfer">三层分流</button><button id="stillInside">进站台</button><button id="stillNorth">北车棚</button><button id="stillBikeEast">东车棚</button><button id="stillTrack">看轨道</button><button id="stillEast">东站台</button><button id="stillPark">铁路林廊</button><button id="stillPlaza">场地俯视</button><button id="stillGarden">屋顶花园</button><button id="stillCars">B2 车库</button><button id="stillRib" >钢肋</button><button id="stillFocus">看塔位</button><button id="stillPlan">塔位俯视</button><button id="stillHV" aria-pressed="true">高压线与杆塔</button></div>
+<div id="still" class="panel" hidden><button id="stillShops">商铺</button><button id="stillBP0">二层环廊</button>
+<button id="stillBP1">主车道</button>
+<button id="stillBP2">北电梯厅</button>
+<button id="stillBP3">南电梯厅</button>
+<button id="stillWest3">西厅南口</button><button id="stillScreens">男卫隔屏</button><button id="stillWC">卫生间</button><button id="stillM15">15号线</button><button id="stillLink">通道</button><button id="still_gallery">悬吊展廊</button><button id="still_biRobot">机器人</button><button id="still_biArt">双旋钢带</button><button id="still_biOpen">OpenAI</button><button id="still_biNorth">三层北口</button><button id="still_biSouth">三层南口</button><button id="still_biWest">二层西梯</button><button id="still_biMirror">镜面仰视</button><button id="stillBG">西厅全景</button><button id="stillRound">二层圆角</button><button id="stillCap">退台弧顶</button><button id="stillUltra">商业玻璃</button><button id="stillNear">近看玻璃</button><button id="stillBF">吊顶照明</button><button id="stillBD1">仰看天窗</button><button id="stillBD2">天窗外观</button><button id="stillBD3">侧窗漫游</button><button id="stillBD4">天窗剖切</button><button id="stillBC1">四层梁底</button><button id="stillBC2">上屋面</button><button id="stillBA1">梯下开口</button><button id="stillBA2">半层平台</button><button id="stillBA3">俯看开口</button><button id="stillAZ">中庭剖切</button><button id="stillAZWalk">中庭梁底</button><button id="stillAZGarage">车库梁底</button><button id="stillAwMall">四层环廊</button><button id="stillAwLift">东北电梯厅</button><button id="stillAwSouth">南电梯厅</button><button id="stillAwSurface">四层铺装</button><button id="stillAwWalk">四层人视</button><button id="stillAwWalkLift">东北厅人视</button><button id="stillAwWalkSouth">南厅人视</button><button id="stillAvMall">三层环廊</button><button id="stillAvTerrace">西侧退台</button><button id="stillAvSurface">三层铺装</button><button id="stillAvWalk">三层人视</button><button id="stillAvDeck">退台人视</button><button id="stillAuMall">二层环廊</button><button id="stillAuSurface">二层铺装</button><button id="stillAuWalk">二层人视</button><button id="stillAtMall">B1 下厅</button><button id="stillAtSurface">B1 铺装</button><button id="stillAtWalk">B1 人视</button><button id="stillMall">首层环廊</button><button id="stillSurface">铺装近景</button><button id="stillWalkMall">环廊人视</button><button id="stillParkN">林廊北延</button><button id="stillParkEye">北段人视</button><button id="stillEastWalk">东侧过街</button><button id="stillSouthWalk">沿街步道</button><button id="stillGrade">坡道俯视</button><button id="stillDrive">地库接入</button><button id="stillBikes">非机动车棚</button><button id="stillStation">13 号线</button><button id="stillTransfer">三层分流</button><button id="stillInside">进站台</button><button id="stillNorth">北车棚</button><button id="stillBikeEast">东车棚</button><button id="stillTrack">看轨道</button><button id="stillEast">东站台</button><button id="stillPark">铁路林廊</button><button id="stillPlaza">场地俯视</button><button id="stillGarden">屋顶花园</button><button id="stillCars">B2 车库</button><button id="stillRib" >钢肋</button><button id="stillFocus">看塔位</button><button id="stillPlan">塔位俯视</button><button id="stillHV" aria-pressed="true">高压线与杆塔</button></div>
 <div id="noGL" hidden>当前浏览器未启用 WebGL，现显示模型静态视图。</div>
 <style>
 #rideHud{position:absolute;inset:0;z-index:8;pointer-events:none;font:500 14px/1.25 system-ui,"Microsoft YaHei",sans-serif;color:#193e3c;user-select:none;-webkit-user-select:none}
@@ -667,6 +673,7 @@ const sqhBoot=(()=>{
 #ridePedals{position:absolute;right:32px;bottom:25px;display:flex;align-items:flex-end;gap:14px}
 #rideHud .pedal{display:flex;flex-direction:column;width:80px;height:109px;justify-content:space-between;touch-action:none;box-shadow:0 4px 16px #172f3830,inset 0 -5px 0 #0002;border-radius:17px;padding:13px 6px;transition:transform .1s}
 #rideHud .pedal:before{content:"";width:68%;height:12px;opacity:.65;background:repeating-linear-gradient(0deg,currentColor 0 2px,transparent 2px 5px)}
+@media(pointer:coarse){#rideHud .pedal kbd{display:none}}
 #rideHud #rideBrake{background:#fffffbef;color:#933e28}
 #rideHud #rideGas{height:138px}
 #rideHud .pedal.pressed{transform:translateY(3px) scale(.96);box-shadow:inset 0 4px 10px #0003}
@@ -711,7 +718,7 @@ const sqhBoot=(()=>{
   <button id="rideLeave" aria-keyshortcuts="F"><span>下车</span> <kbd>F</kbd></button>
  </div>
  <div id="rideDrive" hidden>
-  <button id="rideWheel" role="slider" aria-label="按住方向盘转向，松开回正" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" title="按住方向盘旋转 · ← → 转向">
+  <button id="rideWheel" role="slider" aria-label="按住方向盘转向，松开回正" aria-keyshortcuts="A D ArrowLeft ArrowRight" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" title="A 向左打轮，D 向右打轮。也可拖动方向盘或按左右方向键。">
    <svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="67" stroke="#153e3f" stroke-width="15"/>
     <path d="M15 63Q80 78 145 63L144 81Q90 83 91 144H69Q70 83 16 81Z" fill="#163d3f"/>
     <path d="M17 70L58 76 M143 70L102 76 M80 102V142" stroke="#87a5a1" stroke-width="4"/>
@@ -720,7 +727,7 @@ const sqhBoot=(()=>{
     <path d="M80 6v14" stroke="#e8ac6a" stroke-width="6"/>
    </svg>
   </button>
-  <div id="ridePedals"><button class="pedal" id="rideBrake" aria-keyshortcuts="A">刹车 <kbd>A</kbd></button><button class="pedal" id="rideGas" aria-keyshortcuts="D">油门 <kbd>D</kbd></button></div>
+  <div id="ridePedals"><button class="pedal" id="rideBrake" aria-keyshortcuts="S">刹车 <kbd>S</kbd></button><button class="pedal" id="rideGas" aria-keyshortcuts="W">油门 <kbd>W</kbd></button></div>
  </div>
 </div>
 <div id="stick" class="walkOnly" title="拖动摇杆行走，松开停止" aria-label="移动摇杆">
@@ -787,6 +794,8 @@ const sqhBoot=(()=>{
  <output id="fovValue" for="fov">48°</output>
 </div>
 <div id="nodes01s" class="panel" role="group" aria-label="局部视图" hidden>
+<button id="bpWestView">二层环廊</button>
+<button id="bpAisleView">主车道</button><button id="bpHallView">北电梯厅</button><button id="bpSouthView">南电梯厅</button>
 <button id="tryCycle">骑自行车</button><button id="tryMotor">驾驶汽车</button>
   <button id="shopsView" title="在当前商业楼层漫游，默认从二层中庭开始">逛商铺</button><button id="m15View" title="清华东路西口 · 15 号线站台">15 号线</button><button id="wcView" title="按当前商业楼层进入卫生间，默认二层">卫生间</button><button id="biView">悬吊展廊</button><button id="biMirror">镜面仰视</button><button id="biRobot">机器人</button><button id="biArt">双旋钢带</button><button id="biOpen">OpenAI</button><button id="biNorth">三层北口</button><button id="biSouth">三层南口</button><button id="biWest">二层西梯</button><button id="bgView" title="从西厅看玻璃、圆角与弧顶">西厅全景</button><button id="bhCorner">二层圆角</button><button id="bhCap">退台弧顶</button><button id="bhGlass">商业玻璃</button><button id="bgDetail" title="进入二层，沿玻璃看敞开端">近看玻璃</button><button id="bfStart" title="漫游至二层环廊，点顶栏切换昼夜">吊顶照明</button><button id="skyLink" title="从四层中庭环廊仰看天窗">仰看天窗</button><button id="skyView" title="从屋顶花园上方看天窗">天窗外观</button><button id="skySide" title="在屋顶花园近看侧窗">侧窗漫游</button><button id="skyCut" title="天窗与四层中庭剖切">天窗剖切</button><button id="bcAtrLink" title="四层环廊仰看采光顶与梁底">四层梁底</button><button id="bcStepLink" title="四层东北楼梯">上屋面</button><button id="ba1Link" title="从首层看梯下开口">梯下开口</button><button id="ba2Link" title="从半层平台看上方洞口">半层平台</button><button id="beamCut" title="查看中庭与各层板下梁剖切">中庭梁网</button><button id="beamWalk" title="从三层仰看中庭梁底">梁底漫游</button><button id="awMall" title="四层中庭环廊与商铺">四层环廊</button><button id="awLift" title="四层东北电梯厅南口">东北电梯厅</button><button id="awSouth" title="四层南侧电梯厅与环廊">南电梯厅</button><button id="awSurface" title="四层水磨石与地砖交界">四层铺装</button><button id="avMall" title="三层环廊、中庭与六处商铺">三层环廊</button><button id="avTerrace" title="4 轴幕墙南北开口与西侧退台">西侧退台</button><button id="avSurface" title="三层水磨石与地砖交界">三层铺装</button><button id="auMall" title="二层环廊、弧形中庭与商铺">二层环廊</button><button id="auSurface" title="二层水磨石与地砖交界">二层铺装</button><button id="atMall" title="地下一层中庭下厅与商业区">B1 下厅</button><button id="atSurface" title="地下一层两种铺地的弧形交接">B1 铺装</button><button id="asMall" title="首层环廊与七个商铺区域">首层环廊</button><button id="asSurface" title="水磨石与地砖交界">铺装近景</button><button id="arPark" title="从 13 号线东侧向北到达路口">林廊北延</button>
   <button id="aqEast" title="王庄路过街，落点在塔脚以南">东侧过街</button>
@@ -833,7 +842,9 @@ const sqhBoot=(()=>{
 <dialog id="info"><button class="close" aria-label="关闭说明"><svg viewBox="0 0 24 24"><use href="#close"/></svg></button>
 <h2>双清汇 SHUANGQINGHUI · 模型说明</h2>
 <p>打开「车辆」可到北侧自行车棚或 B2 主驾车门旁。靠近自行车或车门，点「骑乘」或按 F。自行车用摇杆或 WASD，松手停稳后点「停车」。</p>
-<p>汽车从最近的车门入座，左前门是主驾。按 R 或点「发动」启动。按住方向盘旋转，松开回正，也可按 ← →。按住 D 加油，按住 A 刹车。停稳可切换前进或倒车，点「下车」或按 F 离开。退出漫游后车辆归位。</p>
+<p>汽车从最近的车门入座，左前门是主驾。按 R 或点「发动」启动。停稳后按 F 或点「下车」离开。退出漫游后车辆归位。</p>
+<p>电脑用 W 加油前进，A 左转，D 右转。前进时按住 S 刹车，刹停后继续按住会保持停车。松开再按 S 倒车。静止时可直接按 S 倒车。倒车时按 W 刹车，停稳后松开再按 W 前进。W 和 S 同时按下只刹车。</p>
+<p>触屏可拖动方向盘，松开回正。按住油门沿当前方向行驶，按住刹车减速。停稳后点「切换倒车」或「切换前进」换挡。</p>
 <p>顶栏显示当前时段。点击「白天 / 夜间」或按 N，可在原机位切换。勾选「吊顶」显示 B1 至四层的平顶、灯槽、设备带和灯具，取消可看梁网。单层平面和楼层分解自动隐藏顶面。</p>
 <p>「悬吊展廊」查看二层转角西梯、南北接梯和三个展台。点展位或「镜面仰视」进入漫游，沿楼梯可从二层走到三层。图册沿用 01BH 底图。</p><p>「西厅全景」看二层的三处圆角与三层的退台弧顶。点「二层圆角」「退台弧顶」或「商业玻璃」进入对应位置漫游。商业玻璃墙沿用通高超白玻璃，西厅外围幕墙和玻璃屋盖保留。</p><p>「吊顶照明」进入二层环廊，顶部可选中庭下厅、入口弧灯、环廊、候梯厅和轨道灯机位。采用双筒灯和暖白灯槽，空铺保留基础顶面和轨道灯。照明为视觉模拟，未作照度计算。</p><p>「仰看天窗」从四层中庭看玻璃顶和四面侧窗。「天窗外观」从屋顶花园上方看天窗，点「侧窗漫游」近看窗边。「天窗剖切」可拖动切面检查中庭净空。顶层平面 P07 对照时隐藏天窗上盖，屋顶平面 P08 显示整体。屋面 +22.200 m，檐口 +23.730 m，屋脊 +23.900 m。</p><p>四层楼面 +16.800 m，至屋面层高 5.40 m，主梁下净高约 4.50 m。「四层梁底」看中庭与采光顶。「上屋面」从东北核心筒经两跑楼梯上至 +22.200 m，出电梯厅向西到屋顶花园。东北核心筒和水箱间顶 +25.000 m，南侧机房顶 +23.200 m，建筑限高计算口径待核。</p><p>「梯下开口」从首层看退后的板边。切到「半层平台」进入 −2.50 m 折返平台，可沿平台向西走，在「俯看开口」查看栏杆内侧。洞边梁及栏杆固定方式待复核。</p><p>「中庭梁网」可拖动滑块剖切主楼。「梁底漫游」从三层仰看中庭，漫游栏还可切到车库。各层梁与原柱同材质，点选可查看构件编号。楼层按上方楼板归属，例如三层抬头看到的是四层梁。</p>
 <p>本模型用于建筑方案推敲。平台局部以板内梁表示，首层转换、扶梯支承和基础未验算。原有地库北坡道及部分楼梯平台净高待核。</p>
@@ -914,7 +925,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 <script>sqhBoot.set(4)</script>
 <script>
 const categories={"Gallery":"西厅悬吊展廊","Ceiling":"商业吊顶与照明","BeamGrid":"楼板下梁","DriveCover":"北侧地库入口雨棚","Car":"停放车辆","RoofCap":"核心筒与水箱间顶盖","Garden":"屋顶花园","District":"周边街区","Grove":"周边乔木","HV":"高压线与杆塔","A3Frame":"西厅 A3 钢肋与幕墙","A3Roof":"西厅 A3 屋面","Number":"车位编号","Access":"无障碍标线","Traffic":"车行导向","Marking":"停车带及定位线","Entry":"东南口 · 圆弧主入口","Shop":"首层店招与橱窗","Facade":"东区弧形外墙","Slot":"跨层玻璃幕墙","Portal":"入口门框","Hub":"西厅玻璃幕墙","Ribs":"西厅收边","SkyHall":"西厅采光顶","Link":"连桥玻璃围护","LinkRoof":"连桥屋面","Ribbon":"连续飘带","FootBand":"换乘楼梯下缘","Brand":"双清汇字标","Display":"立面展板","Slab": "楼板及洞口", "Wall": "内墙", "Column": "柱网", "Core": "交通核与井道", "FireStair": "楼梯间", "Lift": "电梯门", "Front": "石材围护", "Glazing": "幕墙玻璃", "Frame": "幕墙龙骨", "Cornice": "檐口与收边", "Door": "出入口", "Canopy": "东侧雨棚", "Atrium": "中庭围栏", "Escalator": "扶梯", "West": "西侧固定梯段", "Landing": "换乘平台", "Sidewall": "西侧随梯侧墙", "Seat": "梯侧承托带", "Bridge": "13号线连桥", "Support": "连桥支柱", "Market": "集市平台", "Winter": "西侧玻璃厅", "Railing": "栏板与扶手", "Roof": "屋面", "Skylight": "中庭高侧窗采光顶", "Parapet": "女儿墙", "Garage": "车道与坡道", "Parking": "停车位", "Review": "待核 · 东侧疏散梯门前车位", "Passage": "15号线接驳通道", "Ground": "场地铺装", "Planting": "绿化池", "Tree": "乔木", "Street": "街道", "Station": "13号线站台", "Track": "高架轨道", "Entrance": "车库坡道边缘", "Deck": "休憩设施", "Plaza": "广场铺地", "Beam": "梁与托架", "Context": "沿街体量示意"};
-const photos={"west3":"stills/west3.jpg","screens":"stills/screens.jpg","transfer15":"stills/transfer15.jpg","platform15":"stills/platform15.jpg","restroom":"stills/restroom.jpg","shops":"stills/shops.jpg","core-01s":"stills/e6efacc6955b30.jpg","cut":"stills/f559fecff0e7d5.jpg","exp":"stills/db2f409e7a06b5.jpg","full":"stills/43a28f07c1ffe2.jpg","fullOff":"stills/20053516f49235.jpg","hall-ae":"stills/12d5afc80921ab.jpg","hero":"stills/8b19f3ab8f0993.jpg","heroOff":"stills/40eca31bdbba42.jpg","park-01ad":"stills/bfd5a142b0f7a5.jpg","park-01ae":"stills/bfd5a142b0f7a5.jpg","power":"stills/5bf678115776b3.jpg","powerOff":"stills/a6807249a4deec.jpg","powerPlan":"stills/fc3ac2916cba52.jpg","powerPlanOff":"stills/516a2529c25243.jpg","ramp-01ad":"stills/0a9347408b5352.jpg","ramp-01ae":"stills/0a9347408b5352.jpg","ribs":"stills/ec0dc3360c2724.jpg","site":"stills/ff6e96738a3dff.jpg","siteOff":"stills/46cf6fe992b2b9.jpg","south":"stills/cf89ed4d941004.jpg","southOff":"stills/e92634ace39060.jpg","west":"stills/32eeb7ba14b50a.jpg","west-01ad":"stills/688cb4448a783e.jpg","west-01ae":"stills/688cb4448a783e.jpg","westOff":"stills/859a4b89c62498.jpg","garden":"stills/2beaa952043cd2.jpg","gardenOff":"stills/e01102f9cf22b1.jpg","roof":"stills/66b9864e9709a4.jpg","plaza":"stills/512fc92285ba8b.jpg","plazaOff":"stills/fc48c33d36a54d.jpg","cars-close":"stills/2b93594a3555b0.jpg","cars":"stills/9cd279801360cc.jpg","park":"stills/475a1704f506a8.jpg","parkOff":"stills/7cebce4f569978.jpg","walk-garden":"stills/151f4177446644.jpg","walk-park":"stills/adf20ed247eb7e.jpg","bikes":"stills/cc0b80336a32a0.jpg","bikesOff":"stills/ea5770ea0b17f3.jpg","drive":"stills/114a29db41560e.jpg","driveOff":"stills/08343fbb42e12c.jpg","station":"stills/aa08f926ba0f80.jpg","stationOff":"stills/0e01511c881c86.jpg","walk-bike-east":"stills/efb106ed97180f.jpg","walk-bikes":"stills/384ae40a322e0c.jpg","walk-drive":"stills/4353af493dfeaf.jpg","walk-east":"stills/6236fe4603cab5.jpg","walk-station":"stills/e5b8634116734a.jpg","walk-track":"stills/cb9c1efaa7b516.jpg","walk-transfer":"stills/9c711ca85ace89.jpg","eastWalk":"stills/d4e6b5bf871197.jpg","eastWalkOff":"stills/f3fcff2d7051e5.jpg","grade":"stills/c2649bb3c3ec15.jpg","gradeOff":"stills/e7451196777e89.jpg","southWalk":"stills/153624389374ed.jpg","southWalkOff":"stills/7759e2da2298b9.jpg","walk-eastWalk":"stills/3e38567232e852.jpg","walk-grade":"stills/dfd898a0ec4348.jpg","walk-southWalk":"stills/8e63a83371f125.jpg","northPark":"stills/4d054b39eb9b2b.jpg","northParkOff":"stills/4d054b39eb9b2b.jpg","walk-northPark":"stills/8b2a633de607e8.jpg","mall":"stills/8ec74fe367e306.jpg","surface":"stills/ccde6103ead903.jpg","walk-mall":"stills/631b9f609f31bd.jpg","b1mall":"stills/2d48df3a0992a4.jpg","b1surface":"stills/58a480e73412f5.jpg","walk-b1mall":"stills/5496aacc71fc67.jpg","f2mall":"stills/d8812dacb733d4.jpg","f2surface":"stills/ff9b6fef56cb4a.jpg","walk-f2mall":"stills/ae191ef3381f34.jpg","f3mall":"stills/d86aae83694d7b.jpg","f3surface":"stills/5363f4e618434a.jpg","f3terrace":"stills/421509a351373c.jpg","walk-f3mall":"stills/b997df99f30921.jpg","walk-f3terrace":"stills/b025439043a7d9.jpg","f4lift":"stills/f073c4acd58964.jpg","f4mall":"stills/673fdf7094c5e8.jpg","f4south":"stills/2ae425793cebdf.jpg","f4surface":"stills/d634dbfa1ae112.jpg","walk-f4lift":"stills/2fd6610642b710.jpg","walk-f4mall":"stills/4dbda0effe2451.jpg","walk-f4south":"stills/f0bcd3ed625815.jpg","beams":"stills/3656d4e01bce30.jpg","walk-b2beams":"stills/a5c011b93a259c.jpg","walk-beams":"stills/18a8f8ab7688c4.jpg","walk-landing":"stills/b42e83a200a565.jpg","walk-railing":"stills/5eff4e2fc7d65c.jpg","walk-void":"stills/0d69692567727b.jpg","walk-height":"stills/df8a4bdfccff7d.jpg","walk-up":"stills/38a726fe571d7e.jpg","sky-cut":"stills/8f4823f1d8eda1.jpg","skylight":"stills/67328bba3557ee.jpg","skylightOff":"stills/67328bba3557ee.jpg","walk-sky":"stills/70f41434a9a125.jpg","walk-window":"stills/8c5052f5476daa.jpg","lighting":"stills/5c993da9907be7.jpg","day":"stills/614980f49cf6ff.jpg","core-01sNight":"stills/6e9e5d894eeac8.jpg","cutNight":"stills/7482556a0d08cd.jpg","expNight":"stills/88f591db3995b7.jpg","fullNight":"stills/0ec9dab8a087ea.jpg","fullOffNight":"stills/16e3facdc5ab7d.jpg","hall-aeNight":"stills/d2e75ce67cba0e.jpg","heroNight":"stills/242f74f05d6366.jpg","heroOffNight":"stills/0f282c5b0b1d1b.jpg","park-01adNight":"stills/3c7e7fb5a43cb5.jpg","park-01aeNight":"stills/3c7e7fb5a43cb5.jpg","powerNight":"stills/7b308d5b669a78.jpg","powerOffNight":"stills/74d80fd5431c50.jpg","powerPlanNight":"stills/c54d05b341795d.jpg","powerPlanOffNight":"stills/b8019b381aeb26.jpg","ramp-01adNight":"stills/9e3ba780e55e58.jpg","ramp-01aeNight":"stills/9e3ba780e55e58.jpg","ribsNight":"stills/dce244289d9658.jpg","siteNight":"stills/c3abb3cd9d88e7.jpg","siteOffNight":"stills/dc37796ec27a10.jpg","southNight":"stills/b4140a7aac6060.jpg","southOffNight":"stills/2018f078c7b69a.jpg","westNight":"stills/3f299cd89b82d9.jpg","west-01adNight":"stills/0854cf2877f468.jpg","west-01aeNight":"stills/0854cf2877f468.jpg","westOffNight":"stills/a256dc660670d9.jpg","gardenNight":"stills/69069b913049d2.jpg","gardenOffNight":"stills/a74aaf75f03175.jpg","roofNight":"stills/3d7d5cf78fe6ac.jpg","plazaNight":"stills/a33fd215e5b9eb.jpg","plazaOffNight":"stills/cf5b3b9dce3b66.jpg","cars-closeNight":"stills/4265250548ad30.jpg","carsNight":"stills/ae6016ae63b20a.jpg","parkNight":"stills/d292f7ffb3542c.jpg","parkOffNight":"stills/fc791a7e85ac9c.jpg","walk-gardenNight":"stills/d1888f13586d03.jpg","walk-parkNight":"stills/1e54b21123b770.jpg","bikesNight":"stills/2d06a64fe8e343.jpg","bikesOffNight":"stills/c66567b0d6cd9d.jpg","driveNight":"stills/73c3dfa3523aea.jpg","driveOffNight":"stills/73c3dfa3523aea.jpg","stationNight":"stills/2e8d2d07766592.jpg","stationOffNight":"stills/135dec616feab3.jpg","walk-bike-eastNight":"stills/41db33fbe357d2.jpg","walk-bikesNight":"stills/a6b6cba9648f42.jpg","walk-driveNight":"stills/3463e4e80e87e6.jpg","walk-eastNight":"stills/4e07f75b9678da.jpg","walk-stationNight":"stills/7861c663caf60d.jpg","walk-trackNight":"stills/f2e4900d451cfe.jpg","walk-transferNight":"stills/69b43171b8051f.jpg","eastWalkNight":"stills/7a5f08f35fa458.jpg","eastWalkOffNight":"stills/e4f352abaa76e8.jpg","gradeNight":"stills/83356cd9d88bc1.jpg","gradeOffNight":"stills/781eca424c3c90.jpg","southWalkNight":"stills/d8e64e467c310e.jpg","southWalkOffNight":"stills/d8e64e467c310e.jpg","walk-eastWalkNight":"stills/6b8d187842cb26.jpg","walk-gradeNight":"stills/433a86faef2edc.jpg","walk-southWalkNight":"stills/5e09bb7023d5d0.jpg","northParkNight":"stills/0e221bae3c2f77.jpg","northParkOffNight":"stills/0e221bae3c2f77.jpg","walk-northParkNight":"stills/d2e61fa936a172.jpg","mallNight":"stills/dabdb77c8ba534.jpg","surfaceNight":"stills/dcb11cd1dea0a8.jpg","walk-mallNight":"stills/69c82bb218ff6a.jpg","b1mallNight":"stills/e8ddaf56ee6a57.jpg","b1surfaceNight":"stills/2df70c3f797d67.jpg","walk-b1mallNight":"stills/1e24b572a56b0a.jpg","f2mallNight":"stills/e734192f362d98.jpg","f2surfaceNight":"stills/bd53beb227db96.jpg","walk-f2mallNight":"stills/2ce5136a1c9624.jpg","f3mallNight":"stills/7c96cc1f9fd8b6.jpg","f3surfaceNight":"stills/84db1214ccfc8e.jpg","f3terraceNight":"stills/b856d25af28a40.jpg","walk-f3mallNight":"stills/7a4f9e7c7f20d0.jpg","walk-f3terraceNight":"stills/25de8ad717355c.jpg","f4liftNight":"stills/ae25e9407d2e3c.jpg","f4mallNight":"stills/cbc4b7c06dd682.jpg","f4southNight":"stills/965975e952f3e9.jpg","f4surfaceNight":"stills/01b5bf45ea2b91.jpg","walk-f4liftNight":"stills/2794a7c9dd4daa.jpg","walk-f4mallNight":"stills/35446a1de41dde.jpg","walk-f4southNight":"stills/db2d79602aacea.jpg","beamsNight":"stills/634cd631cadfa3.jpg","walk-b2beamsNight":"stills/3125fc53a91656.jpg","walk-beamsNight":"stills/8eb555f0e902cf.jpg","walk-landingNight":"stills/bf70b854e392d5.jpg","walk-railingNight":"stills/6f1cfcb987a131.jpg","walk-voidNight":"stills/5c2698ddede1b6.jpg","walk-heightNight":"stills/e1f72aad5118a4.jpg","walk-upNight":"stills/d1f72a504846fa.jpg","sky-cutNight":"stills/1ef87378a1c819.jpg","skylightNight":"stills/f83287ae031647.jpg","skylightOffNight":"stills/f83287ae031647.jpg","walk-skyNight":"stills/002334b530628b.jpg","walk-windowNight":"stills/a65f3034fe306b.jpg","glazing":"stills/d2c47d3d009ec8.jpg","glazingNight":"stills/72dd2013f9d102.jpg","glass-close":"stills/156c761393c7bf.jpg","glass-closeNight":"stills/3ea29ebcf2b8a5.jpg","round":"stills/0295bf2658a3b8.jpg","roundNight":"stills/e96984dc0e506d.jpg","terrace-cap":"stills/e64ceffe9bdc18.jpg","terrace-capNight":"stills/84b18b24eee75d.jpg","low-iron":"stills/23a3452db09cee.jpg","low-ironNight":"stills/e688ee61cafe57.jpg","gallery":"stills/8fc78d46e67144.jpg","galleryNight":"stills/e0df84a2ca26de.jpg","biRobot":"stills/ca02b5c38dcc4b.jpg","biRobotNight":"stills/4cf4cea0b4803b.jpg","biArt":"stills/474c0259f6a91f.jpg","biArtNight":"stills/79713887363fac.jpg","biOpen":"stills/f9ce9c9c19294f.jpg","biOpenNight":"stills/2a2630681922e9.jpg","biNorth":"stills/316386934c2fe1.jpg","biNorthNight":"stills/aae5e9e9551b35.jpg","biSouth":"stills/e7c481cabce2ba.jpg","biSouthNight":"stills/9fde9ee8ebf53d.jpg","biWest":"stills/cb85316638e024.jpg","biWestNight":"stills/c1db31161dd60f.jpg","biMirror":"stills/c9912443929287.jpg","biMirrorNight":"stills/842d624c3a1a2a.jpg"};
+const photos={"garage-south":"stills/garage-south.jpg","garage-hall":"stills/garage-hall.jpg","garage":"stills/garage.jpg","west2":"stills/west2.jpg","west3":"stills/west3.jpg","screens":"stills/screens.jpg","transfer15":"stills/transfer15.jpg","platform15":"stills/platform15.jpg","restroom":"stills/restroom.jpg","shops":"stills/shops.jpg","core-01s":"stills/e6efacc6955b30.jpg","cut":"stills/f559fecff0e7d5.jpg","exp":"stills/db2f409e7a06b5.jpg","full":"stills/43a28f07c1ffe2.jpg","fullOff":"stills/20053516f49235.jpg","hall-ae":"stills/12d5afc80921ab.jpg","hero":"stills/8b19f3ab8f0993.jpg","heroOff":"stills/40eca31bdbba42.jpg","park-01ad":"stills/bfd5a142b0f7a5.jpg","park-01ae":"stills/bfd5a142b0f7a5.jpg","power":"stills/5bf678115776b3.jpg","powerOff":"stills/a6807249a4deec.jpg","powerPlan":"stills/fc3ac2916cba52.jpg","powerPlanOff":"stills/516a2529c25243.jpg","ramp-01ad":"stills/0a9347408b5352.jpg","ramp-01ae":"stills/0a9347408b5352.jpg","ribs":"stills/ec0dc3360c2724.jpg","site":"stills/ff6e96738a3dff.jpg","siteOff":"stills/46cf6fe992b2b9.jpg","south":"stills/cf89ed4d941004.jpg","southOff":"stills/e92634ace39060.jpg","west":"stills/32eeb7ba14b50a.jpg","west-01ad":"stills/688cb4448a783e.jpg","west-01ae":"stills/688cb4448a783e.jpg","westOff":"stills/859a4b89c62498.jpg","garden":"stills/2beaa952043cd2.jpg","gardenOff":"stills/e01102f9cf22b1.jpg","roof":"stills/66b9864e9709a4.jpg","plaza":"stills/512fc92285ba8b.jpg","plazaOff":"stills/fc48c33d36a54d.jpg","cars-close":"stills/2b93594a3555b0.jpg","cars":"stills/9cd279801360cc.jpg","park":"stills/475a1704f506a8.jpg","parkOff":"stills/7cebce4f569978.jpg","walk-garden":"stills/151f4177446644.jpg","walk-park":"stills/adf20ed247eb7e.jpg","bikes":"stills/cc0b80336a32a0.jpg","bikesOff":"stills/ea5770ea0b17f3.jpg","drive":"stills/114a29db41560e.jpg","driveOff":"stills/08343fbb42e12c.jpg","station":"stills/aa08f926ba0f80.jpg","stationOff":"stills/0e01511c881c86.jpg","walk-bike-east":"stills/efb106ed97180f.jpg","walk-bikes":"stills/384ae40a322e0c.jpg","walk-drive":"stills/4353af493dfeaf.jpg","walk-east":"stills/6236fe4603cab5.jpg","walk-station":"stills/e5b8634116734a.jpg","walk-track":"stills/cb9c1efaa7b516.jpg","walk-transfer":"stills/9c711ca85ace89.jpg","eastWalk":"stills/d4e6b5bf871197.jpg","eastWalkOff":"stills/f3fcff2d7051e5.jpg","grade":"stills/c2649bb3c3ec15.jpg","gradeOff":"stills/e7451196777e89.jpg","southWalk":"stills/153624389374ed.jpg","southWalkOff":"stills/7759e2da2298b9.jpg","walk-eastWalk":"stills/3e38567232e852.jpg","walk-grade":"stills/dfd898a0ec4348.jpg","walk-southWalk":"stills/8e63a83371f125.jpg","northPark":"stills/4d054b39eb9b2b.jpg","northParkOff":"stills/4d054b39eb9b2b.jpg","walk-northPark":"stills/8b2a633de607e8.jpg","mall":"stills/8ec74fe367e306.jpg","surface":"stills/ccde6103ead903.jpg","walk-mall":"stills/631b9f609f31bd.jpg","b1mall":"stills/2d48df3a0992a4.jpg","b1surface":"stills/58a480e73412f5.jpg","walk-b1mall":"stills/5496aacc71fc67.jpg","f2mall":"stills/d8812dacb733d4.jpg","f2surface":"stills/ff9b6fef56cb4a.jpg","walk-f2mall":"stills/ae191ef3381f34.jpg","f3mall":"stills/d86aae83694d7b.jpg","f3surface":"stills/5363f4e618434a.jpg","f3terrace":"stills/421509a351373c.jpg","walk-f3mall":"stills/b997df99f30921.jpg","walk-f3terrace":"stills/b025439043a7d9.jpg","f4lift":"stills/f073c4acd58964.jpg","f4mall":"stills/673fdf7094c5e8.jpg","f4south":"stills/2ae425793cebdf.jpg","f4surface":"stills/d634dbfa1ae112.jpg","walk-f4lift":"stills/2fd6610642b710.jpg","walk-f4mall":"stills/4dbda0effe2451.jpg","walk-f4south":"stills/f0bcd3ed625815.jpg","beams":"stills/3656d4e01bce30.jpg","walk-b2beams":"stills/a5c011b93a259c.jpg","walk-beams":"stills/18a8f8ab7688c4.jpg","walk-landing":"stills/b42e83a200a565.jpg","walk-railing":"stills/5eff4e2fc7d65c.jpg","walk-void":"stills/0d69692567727b.jpg","walk-height":"stills/df8a4bdfccff7d.jpg","walk-up":"stills/38a726fe571d7e.jpg","sky-cut":"stills/8f4823f1d8eda1.jpg","skylight":"stills/67328bba3557ee.jpg","skylightOff":"stills/67328bba3557ee.jpg","walk-sky":"stills/70f41434a9a125.jpg","walk-window":"stills/8c5052f5476daa.jpg","lighting":"stills/5c993da9907be7.jpg","day":"stills/614980f49cf6ff.jpg","core-01sNight":"stills/6e9e5d894eeac8.jpg","cutNight":"stills/7482556a0d08cd.jpg","expNight":"stills/88f591db3995b7.jpg","fullNight":"stills/0ec9dab8a087ea.jpg","fullOffNight":"stills/16e3facdc5ab7d.jpg","hall-aeNight":"stills/d2e75ce67cba0e.jpg","heroNight":"stills/242f74f05d6366.jpg","heroOffNight":"stills/0f282c5b0b1d1b.jpg","park-01adNight":"stills/3c7e7fb5a43cb5.jpg","park-01aeNight":"stills/3c7e7fb5a43cb5.jpg","powerNight":"stills/7b308d5b669a78.jpg","powerOffNight":"stills/74d80fd5431c50.jpg","powerPlanNight":"stills/c54d05b341795d.jpg","powerPlanOffNight":"stills/b8019b381aeb26.jpg","ramp-01adNight":"stills/9e3ba780e55e58.jpg","ramp-01aeNight":"stills/9e3ba780e55e58.jpg","ribsNight":"stills/dce244289d9658.jpg","siteNight":"stills/c3abb3cd9d88e7.jpg","siteOffNight":"stills/dc37796ec27a10.jpg","southNight":"stills/b4140a7aac6060.jpg","southOffNight":"stills/2018f078c7b69a.jpg","westNight":"stills/3f299cd89b82d9.jpg","west-01adNight":"stills/0854cf2877f468.jpg","west-01aeNight":"stills/0854cf2877f468.jpg","westOffNight":"stills/a256dc660670d9.jpg","gardenNight":"stills/69069b913049d2.jpg","gardenOffNight":"stills/a74aaf75f03175.jpg","roofNight":"stills/3d7d5cf78fe6ac.jpg","plazaNight":"stills/a33fd215e5b9eb.jpg","plazaOffNight":"stills/cf5b3b9dce3b66.jpg","cars-closeNight":"stills/4265250548ad30.jpg","carsNight":"stills/ae6016ae63b20a.jpg","parkNight":"stills/d292f7ffb3542c.jpg","parkOffNight":"stills/fc791a7e85ac9c.jpg","walk-gardenNight":"stills/d1888f13586d03.jpg","walk-parkNight":"stills/1e54b21123b770.jpg","bikesNight":"stills/2d06a64fe8e343.jpg","bikesOffNight":"stills/c66567b0d6cd9d.jpg","driveNight":"stills/73c3dfa3523aea.jpg","driveOffNight":"stills/73c3dfa3523aea.jpg","stationNight":"stills/2e8d2d07766592.jpg","stationOffNight":"stills/135dec616feab3.jpg","walk-bike-eastNight":"stills/41db33fbe357d2.jpg","walk-bikesNight":"stills/a6b6cba9648f42.jpg","walk-driveNight":"stills/3463e4e80e87e6.jpg","walk-eastNight":"stills/4e07f75b9678da.jpg","walk-stationNight":"stills/7861c663caf60d.jpg","walk-trackNight":"stills/f2e4900d451cfe.jpg","walk-transferNight":"stills/69b43171b8051f.jpg","eastWalkNight":"stills/7a5f08f35fa458.jpg","eastWalkOffNight":"stills/e4f352abaa76e8.jpg","gradeNight":"stills/83356cd9d88bc1.jpg","gradeOffNight":"stills/781eca424c3c90.jpg","southWalkNight":"stills/d8e64e467c310e.jpg","southWalkOffNight":"stills/d8e64e467c310e.jpg","walk-eastWalkNight":"stills/6b8d187842cb26.jpg","walk-gradeNight":"stills/433a86faef2edc.jpg","walk-southWalkNight":"stills/5e09bb7023d5d0.jpg","northParkNight":"stills/0e221bae3c2f77.jpg","northParkOffNight":"stills/0e221bae3c2f77.jpg","walk-northParkNight":"stills/d2e61fa936a172.jpg","mallNight":"stills/dabdb77c8ba534.jpg","surfaceNight":"stills/dcb11cd1dea0a8.jpg","walk-mallNight":"stills/69c82bb218ff6a.jpg","b1mallNight":"stills/e8ddaf56ee6a57.jpg","b1surfaceNight":"stills/2df70c3f797d67.jpg","walk-b1mallNight":"stills/1e24b572a56b0a.jpg","f2mallNight":"stills/e734192f362d98.jpg","f2surfaceNight":"stills/bd53beb227db96.jpg","walk-f2mallNight":"stills/2ce5136a1c9624.jpg","f3mallNight":"stills/7c96cc1f9fd8b6.jpg","f3surfaceNight":"stills/84db1214ccfc8e.jpg","f3terraceNight":"stills/b856d25af28a40.jpg","walk-f3mallNight":"stills/7a4f9e7c7f20d0.jpg","walk-f3terraceNight":"stills/25de8ad717355c.jpg","f4liftNight":"stills/ae25e9407d2e3c.jpg","f4mallNight":"stills/cbc4b7c06dd682.jpg","f4southNight":"stills/965975e952f3e9.jpg","f4surfaceNight":"stills/01b5bf45ea2b91.jpg","walk-f4liftNight":"stills/2794a7c9dd4daa.jpg","walk-f4mallNight":"stills/35446a1de41dde.jpg","walk-f4southNight":"stills/db2d79602aacea.jpg","beamsNight":"stills/634cd631cadfa3.jpg","walk-b2beamsNight":"stills/3125fc53a91656.jpg","walk-beamsNight":"stills/8eb555f0e902cf.jpg","walk-landingNight":"stills/bf70b854e392d5.jpg","walk-railingNight":"stills/6f1cfcb987a131.jpg","walk-voidNight":"stills/5c2698ddede1b6.jpg","walk-heightNight":"stills/e1f72aad5118a4.jpg","walk-upNight":"stills/d1f72a504846fa.jpg","sky-cutNight":"stills/1ef87378a1c819.jpg","skylightNight":"stills/f83287ae031647.jpg","skylightOffNight":"stills/f83287ae031647.jpg","walk-skyNight":"stills/002334b530628b.jpg","walk-windowNight":"stills/a65f3034fe306b.jpg","glazing":"stills/d2c47d3d009ec8.jpg","glazingNight":"stills/72dd2013f9d102.jpg","glass-close":"stills/156c761393c7bf.jpg","glass-closeNight":"stills/3ea29ebcf2b8a5.jpg","round":"stills/0295bf2658a3b8.jpg","roundNight":"stills/e96984dc0e506d.jpg","terrace-cap":"stills/e64ceffe9bdc18.jpg","terrace-capNight":"stills/84b18b24eee75d.jpg","low-iron":"stills/23a3452db09cee.jpg","low-ironNight":"stills/e688ee61cafe57.jpg","gallery":"stills/8fc78d46e67144.jpg","galleryNight":"stills/e0df84a2ca26de.jpg","biRobot":"stills/ca02b5c38dcc4b.jpg","biRobotNight":"stills/4cf4cea0b4803b.jpg","biArt":"stills/474c0259f6a91f.jpg","biArtNight":"stills/79713887363fac.jpg","biOpen":"stills/f9ce9c9c19294f.jpg","biOpenNight":"stills/2a2630681922e9.jpg","biNorth":"stills/316386934c2fe1.jpg","biNorthNight":"stills/aae5e9e9551b35.jpg","biSouth":"stills/e7c481cabce2ba.jpg","biSouthNight":"stills/9fde9ee8ebf53d.jpg","biWest":"stills/cb85316638e024.jpg","biWestNight":"stills/c1db31161dd60f.jpg","biMirror":"stills/c9912443929287.jpg","biMirrorNight":"stills/842d624c3a1a2a.jpg"};
 'use strict';
 const $=id=>document.getElementById(id);
 const listen=(el,ev,fn,options)=>el.addEventListener(ev,fn,options);
@@ -925,7 +936,7 @@ const short=['B2','B1','1F','2F','3F','4F','RF','场地','地铁'];
 const floorCodes=['B2','B1','F1','F2','F3','F4','RF','Site','Metro'];
 const names=['地库与 15 号线接口','地下大厅','城市门厅','集市平台','换乘连桥','四层商业区','屋顶花园与采光顶'];
 const grades=['−8.50','−5.00','±0.00','+6.00','+11.40','+16.80','+22.20'];
-const info={west3:['3F · 西厅南口','环廊 · 静态视图'],screens:['B1 · 男卫隔屏','长虹玻璃 · 静态视图'],platform15:['15 号线 · 站台','接站方案 · 静态视图'],transfer15:['B2 · 换乘通道','接站方案 · 静态视图'],restroom:['2F · 女卫盥洗前室','卫生间 · 静态视图'],shops:['2F · 环廊逛店','终期商铺 · 静态视图'],gallery:["西厅悬吊展廊", "二层西梯与三层双入口　·　三座展台形成环线"],biRobot:["01 · 具身机器人", "西厅悬吊展廊　·　+9.930 m"],biArt:["02 · 中央主展", "西厅悬吊展廊　·　+11.130 m"],biOpen:["03 · OpenAI 展台", "西厅悬吊展廊　·　+12.330 m"],biNorth:["3F · 北口上行", "西厅悬吊展廊　·　+11.430 m"],biSouth:["3F · 南口回望", "西厅悬吊展廊　·　+11.430 m"],biWest:["2F · 转角西梯", "西厅悬吊展廊　·　+6.030 m"],biMirror:["2F · 镜面仰视", "西厅悬吊展廊　·　+6.030 m"],glazing:['西厅 · 通高玻璃','二层平台圆角　·　三层退台弧顶 +15.300 m'],'round':['二层 · 挑空圆角','弧形玻璃栏杆'],'terrace-cap':['三层 · 退台弧顶','底标高 +15.300 m'],'low-iron':['商业玻璃','四层西侧'],'glass-close':['2F · 西厅南口','通高玻璃与敞开端'],lighting:['2F · 中庭灯槽','夜间　·　公区吊顶 3.90 m　·　3500 K'],day:['2F · 中庭灯槽','白天　·　公区吊顶 3.90 m'],'walk-sky':['4F · 仰看天窗','四面高侧窗　·　玻璃顶最高 +23.900 m'],'walk-window':['RF · 侧窗漫游','屋顶花园 +22.200 m　·　四面连续侧窗'],skylight:['中庭 · 天窗外观','檐口 +23.730 m　·　屋脊 +23.900 m'],'sky-cut':['中庭 · 天窗剖切','四层 +16.800 m　·　屋顶花园 +22.200 m　·　屋脊 +23.900 m'],'walk-height':['4F · 四层梁底','层高 5.40 m　·　主梁下约 4.50 m'],'walk-up':['4F · 上屋面','东北楼梯　·　通往 +22.200 m 屋顶花园'],'walk-railing':['梯下开口','首层 · 西厅开口'],'walk-landing':['半层平台','−2.500 折返平台'],'walk-void':['俯看开口','1F · 玻璃栏杆'],beams:['中庭剖切','四层 +16.800 m　·　屋顶花园 +22.200 m'], 'walk-beams':['3F · 中庭梁底','中庭边梁与扶梯'], 'walk-b2beams':['B2 · 车库梁底','地下车库'],f4mall:['4F · 四层环廊','+16.800 m　·　中庭环廊连接东北与南侧电梯厅'],f4lift:['4F · 东北电梯厅','南侧开口通向环廊'],f4south:['4F · 南电梯厅','向北接入中庭环廊'],f4surface:['4F · 铺装近景','浅灰水磨石与暖白地砖'],'walk-f4mall':['4F · 四层环廊','沿环廊看中庭与扶梯'],'walk-f4lift':['4F · 东北电梯厅','从环廊向北看电梯厅'],'walk-f4south':['4F · 南电梯厅','从环廊向南看电梯厅'],f3mall:['3F · 三层环廊','+11.400 m　·　中庭环廊与西侧退台'],f3terrace:['3F · 西侧退台','4 轴幕墙南北开口　·　保留中段'],f3surface:['3F · 铺装近景','浅灰水磨石与暖白地砖'],'walk-f3mall':['3F · 三层环廊','从环廊俯看中庭与扶梯'],'walk-f3terrace':['3F · 西侧退台','从退台向内看南北开口'],f2mall:['2F · 二层环廊','+6.000 m　·　水磨石环廊与暖白地砖商铺'],f2surface:['2F · 铺装近景','水磨石与地砖的交接处'],'walk-f2mall':['2F · 二层环廊','沿中庭栏杆漫游'],b1mall:['B1 · 中庭下厅','−5.000 m　·　下厅与公共通道为水磨石，商铺为暖白地砖'],b1surface:['B1 · 铺装近景','水磨石与地砖交接处'],'walk-b1mall':['B1 · 中庭下厅','地下一层沿中庭漫游'],mall:['首层环廊','公共交通区 · 浅灰水磨石　　商铺 · 暖白地砖'],surface:['铺装近景','水磨石与地砖沿弧线交接'],'walk-mall':['首层环廊','沿中庭漫游'],northPark:['铁路林廊北延','13 号线东侧　·　骑行道、慢跑道与铁路步道'],'walk-northPark':['林廊北段','铁路林廊北延　·　主步道'],eastWalk:['东侧过街','王庄路　·　南移 13.70 m，横穿双向车道'],southWalk:['沿街步道','清华东路北侧　·　人行道宽 3.50 m'],grade:['坡道俯视','浅色为平路，向南渐深下至 B1　·　可打开屋盖'],drive:['地库接入','起坡线至玻璃厅　·　入口雨棚与双向车道'],bikes:['非机动车棚','北侧两处　·　东侧两处　·　线路净距待核'],station:['13 号线高架站','三层分流　·　两梯下至二层站台'],'walk-bikes':['非机动车棚','车架与棚下空间'],'walk-drive':['地库口','半透明雨棚　·　西进东出'],'walk-transfer':['13 号线 · 三层分流','向南下至东站台，跨轨后下至西站台'],'walk-station':['13 号线 · 站台','沿西站台向北看'],'walk-bike-east':['东侧车棚','沿取车通道向北看'],'walk-track':['13 号线 · 看轨道','机位高于站台 2.20 m'],'walk-east':['13 号线 · 东站台','二层站台　·　向上接三层长廊'],'walk-park':['林廊步道','朝向连桥与西厅'],'walk-garden':['屋顶花园','平行花带与灌木'],park:['铁路林廊','京张铁路遗址公园　·　西厅步行广场'],'cars-close':['B2 · 停车库','车位近景'],cars:['B2 · 停车库','37 辆车　·　停置率 59.7%'], plaza:['场地俯视','铁路林廊　·　步行广场　·　屋顶花园'],garden:['屋顶花园','+22.200 m　·　15 组平行花带　·　3 处木平台'],roof:['屋顶花园','屋面与采光顶'],
+const info={'west2':['2F · 西厅环廊','静态视图'],'garage':['B2 · 主车道','静态视图'],'garage-hall':['B2 · 北电梯厅','静态视图'],'garage-south':['B2 · 南电梯厅','静态视图'],west3:['3F · 西厅南口','环廊 · 静态视图'],screens:['B1 · 男卫隔屏','长虹玻璃 · 静态视图'],platform15:['15 号线 · 站台','接站方案 · 静态视图'],transfer15:['B2 · 换乘通道','接站方案 · 静态视图'],restroom:['2F · 女卫盥洗前室','卫生间 · 静态视图'],shops:['2F · 环廊逛店','终期商铺 · 静态视图'],gallery:["西厅悬吊展廊", "二层西梯与三层双入口　·　三座展台形成环线"],biRobot:["01 · 具身机器人", "西厅悬吊展廊　·　+9.930 m"],biArt:["02 · 中央主展", "西厅悬吊展廊　·　+11.130 m"],biOpen:["03 · OpenAI 展台", "西厅悬吊展廊　·　+12.330 m"],biNorth:["3F · 北口上行", "西厅悬吊展廊　·　+11.430 m"],biSouth:["3F · 南口回望", "西厅悬吊展廊　·　+11.430 m"],biWest:["2F · 转角西梯", "西厅悬吊展廊　·　+6.030 m"],biMirror:["2F · 镜面仰视", "西厅悬吊展廊　·　+6.030 m"],glazing:['西厅 · 通高玻璃','二层平台圆角　·　三层退台弧顶 +15.300 m'],'round':['二层 · 挑空圆角','弧形玻璃栏杆'],'terrace-cap':['三层 · 退台弧顶','底标高 +15.300 m'],'low-iron':['商业玻璃','四层西侧'],'glass-close':['2F · 西厅南口','通高玻璃与敞开端'],lighting:['2F · 中庭灯槽','夜间　·　公区吊顶 3.90 m　·　3500 K'],day:['2F · 中庭灯槽','白天　·　公区吊顶 3.90 m'],'walk-sky':['4F · 仰看天窗','四面高侧窗　·　玻璃顶最高 +23.900 m'],'walk-window':['RF · 侧窗漫游','屋顶花园 +22.200 m　·　四面连续侧窗'],skylight:['中庭 · 天窗外观','檐口 +23.730 m　·　屋脊 +23.900 m'],'sky-cut':['中庭 · 天窗剖切','四层 +16.800 m　·　屋顶花园 +22.200 m　·　屋脊 +23.900 m'],'walk-height':['4F · 四层梁底','层高 5.40 m　·　主梁下约 4.50 m'],'walk-up':['4F · 上屋面','东北楼梯　·　通往 +22.200 m 屋顶花园'],'walk-railing':['梯下开口','首层 · 西厅开口'],'walk-landing':['半层平台','−2.500 折返平台'],'walk-void':['俯看开口','1F · 玻璃栏杆'],beams:['中庭剖切','四层 +16.800 m　·　屋顶花园 +22.200 m'], 'walk-beams':['3F · 中庭梁底','中庭边梁与扶梯'], 'walk-b2beams':['B2 · 车库梁底','地下车库'],f4mall:['4F · 四层环廊','+16.800 m　·　中庭环廊连接东北与南侧电梯厅'],f4lift:['4F · 东北电梯厅','南侧开口通向环廊'],f4south:['4F · 南电梯厅','向北接入中庭环廊'],f4surface:['4F · 铺装近景','浅灰水磨石与暖白地砖'],'walk-f4mall':['4F · 四层环廊','沿环廊看中庭与扶梯'],'walk-f4lift':['4F · 东北电梯厅','从环廊向北看电梯厅'],'walk-f4south':['4F · 南电梯厅','从环廊向南看电梯厅'],f3mall:['3F · 三层环廊','+11.400 m　·　中庭环廊与西侧退台'],f3terrace:['3F · 西侧退台','4 轴幕墙南北开口　·　保留中段'],f3surface:['3F · 铺装近景','浅灰水磨石与暖白地砖'],'walk-f3mall':['3F · 三层环廊','从环廊俯看中庭与扶梯'],'walk-f3terrace':['3F · 西侧退台','从退台向内看南北开口'],f2mall:['2F · 二层环廊','+6.000 m　·　水磨石环廊与暖白地砖商铺'],f2surface:['2F · 铺装近景','水磨石与地砖的交接处'],'walk-f2mall':['2F · 二层环廊','沿中庭栏杆漫游'],b1mall:['B1 · 中庭下厅','−5.000 m　·　下厅与公共通道为水磨石，商铺为暖白地砖'],b1surface:['B1 · 铺装近景','水磨石与地砖交接处'],'walk-b1mall':['B1 · 中庭下厅','地下一层沿中庭漫游'],mall:['首层环廊','公共交通区 · 浅灰水磨石　　商铺 · 暖白地砖'],surface:['铺装近景','水磨石与地砖沿弧线交接'],'walk-mall':['首层环廊','沿中庭漫游'],northPark:['铁路林廊北延','13 号线东侧　·　骑行道、慢跑道与铁路步道'],'walk-northPark':['林廊北段','铁路林廊北延　·　主步道'],eastWalk:['东侧过街','王庄路　·　南移 13.70 m，横穿双向车道'],southWalk:['沿街步道','清华东路北侧　·　人行道宽 3.50 m'],grade:['坡道俯视','浅色为平路，向南渐深下至 B1　·　可打开屋盖'],drive:['地库接入','起坡线至玻璃厅　·　入口雨棚与双向车道'],bikes:['非机动车棚','北侧两处　·　东侧两处　·　线路净距待核'],station:['13 号线高架站','三层分流　·　两梯下至二层站台'],'walk-bikes':['非机动车棚','车架与棚下空间'],'walk-drive':['地库口','半透明雨棚　·　西进东出'],'walk-transfer':['13 号线 · 三层分流','向南下至东站台，跨轨后下至西站台'],'walk-station':['13 号线 · 站台','沿西站台向北看'],'walk-bike-east':['东侧车棚','沿取车通道向北看'],'walk-track':['13 号线 · 看轨道','机位高于站台 2.20 m'],'walk-east':['13 号线 · 东站台','二层站台　·　向上接三层长廊'],'walk-park':['林廊步道','朝向连桥与西厅'],'walk-garden':['屋顶花园','平行花带与灌木'],park:['铁路林廊','京张铁路遗址公园　·　西厅步行广场'],'cars-close':['B2 · 停车库','车位近景'],cars:['B2 · 停车库','37 辆车　·　停置率 59.7%'], plaza:['场地俯视','铁路林廊　·　步行广场　·　屋顶花园'],garden:['屋顶花园','+22.200 m　·　15 组平行花带　·　3 处木平台'],roof:['屋顶花园','屋面与采光顶'],
  ribs:['三层望南 · 钢肋','西厅主梁与钢柱'],
  'hall-ae':['西厅 · 三层','A3 等截面直梁'],
  'west-01ae':['西厅梯组','半层折返'],
@@ -1080,11 +1091,11 @@ async function fallback(reason){
    if(focus)$('viewname').textContent=mode==='power'?'场地杆塔':'塔位俯视';
    $('message').textContent=focus?'静态视图 · 塔高及导线为估算':['gallery','biRobot','biArt','biOpen','biNorth','biSouth','biWest','biMirror','round','terrace-cap','low-iron','glazing','glass-close','lighting','day','walk-sky','walk-window','sky-cut','skylight','walk-height','walk-up','beams','garden'].includes(mode)?info[mode][1]:'静态模型视图';
    $('stillHV').hidden=!hv;active($('stillHV'),showing);
-   for(const [id,key] of [['stillShops','shops'],['stillWest3','west3'],['stillScreens','screens'],['stillWC','restroom'],['stillM15','platform15'],['stillLink','transfer15'],['still_gallery','gallery'],['still_biRobot','biRobot'],['still_biArt','biArt'],['still_biOpen','biOpen'],['still_biNorth','biNorth'],['still_biSouth','biSouth'],['still_biWest','biWest'],['still_biMirror','biMirror'],['stillRound','round'],['stillCap','terrace-cap'],['stillUltra','low-iron'],['stillBG','glazing'],['stillNear','glass-close'],['stillBF','lighting'],['stillBD1','walk-sky'],['stillBD2','skylight'],['stillBD3','walk-window'],['stillBD4','sky-cut'],['stillBC1','walk-height'],['stillBC2','walk-up'],['stillBA1','walk-railing'],['stillBA2','walk-landing'],['stillBA3','walk-void'],['stillAZ','beams'],['stillAZWalk','walk-beams'],['stillAZGarage','walk-b2beams'],['stillAwMall','f4mall'],['stillAwLift','f4lift'],['stillAwSouth','f4south'],['stillAwSurface','f4surface'],['stillAwWalk','walk-f4mall'],['stillAwWalkLift','walk-f4lift'],['stillAwWalkSouth','walk-f4south'],['stillAvMall','f3mall'],['stillAvTerrace','f3terrace'],['stillAvSurface','f3surface'],['stillAvWalk','walk-f3mall'],['stillAvDeck','walk-f3terrace'],['stillAuMall','f2mall'],['stillAuSurface','f2surface'],['stillAuWalk','walk-f2mall'],['stillAtMall','b1mall'],['stillAtSurface','b1surface'],['stillAtWalk','walk-b1mall'],['stillMall','mall'],['stillSurface','surface'],['stillWalkMall','walk-mall'],['stillParkN','northPark'],['stillParkEye','walk-northPark'],['stillEastWalk','eastWalk'],['stillSouthWalk','southWalk'],['stillGrade','grade'],['stillDrive','drive'],['stillBikes','bikes'],['stillStation','station'],['stillTransfer','walk-transfer'],['stillInside','walk-station'],['stillNorth','walk-bikes'],['stillBikeEast','walk-bike-east'],['stillTrack','walk-track'],['stillEast','walk-east'],['stillPark','park'],['stillPlaza','plaza'],['stillGarden','garden']])active($(id),mode===key||key==='drive'&&mode==='walk-drive'||['park','garden'].includes(key)&&mode==='walk-'+key);
+   for(const [id,key] of [['stillShops','shops'],['stillBP0','west2'],['stillBP1','garage'],['stillBP2','garage-hall'],['stillBP3','garage-south'],['stillWest3','west3'],['stillScreens','screens'],['stillWC','restroom'],['stillM15','platform15'],['stillLink','transfer15'],['still_gallery','gallery'],['still_biRobot','biRobot'],['still_biArt','biArt'],['still_biOpen','biOpen'],['still_biNorth','biNorth'],['still_biSouth','biSouth'],['still_biWest','biWest'],['still_biMirror','biMirror'],['stillRound','round'],['stillCap','terrace-cap'],['stillUltra','low-iron'],['stillBG','glazing'],['stillNear','glass-close'],['stillBF','lighting'],['stillBD1','walk-sky'],['stillBD2','skylight'],['stillBD3','walk-window'],['stillBD4','sky-cut'],['stillBC1','walk-height'],['stillBC2','walk-up'],['stillBA1','walk-railing'],['stillBA2','walk-landing'],['stillBA3','walk-void'],['stillAZ','beams'],['stillAZWalk','walk-beams'],['stillAZGarage','walk-b2beams'],['stillAwMall','f4mall'],['stillAwLift','f4lift'],['stillAwSouth','f4south'],['stillAwSurface','f4surface'],['stillAwWalk','walk-f4mall'],['stillAwWalkLift','walk-f4lift'],['stillAwWalkSouth','walk-f4south'],['stillAvMall','f3mall'],['stillAvTerrace','f3terrace'],['stillAvSurface','f3surface'],['stillAvWalk','walk-f3mall'],['stillAvDeck','walk-f3terrace'],['stillAuMall','f2mall'],['stillAuSurface','f2surface'],['stillAuWalk','walk-f2mall'],['stillAtMall','b1mall'],['stillAtSurface','b1surface'],['stillAtWalk','walk-b1mall'],['stillMall','mall'],['stillSurface','surface'],['stillWalkMall','walk-mall'],['stillParkN','northPark'],['stillParkEye','walk-northPark'],['stillEastWalk','eastWalk'],['stillSouthWalk','southWalk'],['stillGrade','grade'],['stillDrive','drive'],['stillBikes','bikes'],['stillStation','station'],['stillTransfer','walk-transfer'],['stillInside','walk-station'],['stillNorth','walk-bikes'],['stillBikeEast','walk-bike-east'],['stillTrack','walk-track'],['stillEast','walk-east'],['stillPark','park'],['stillPlaza','plaza'],['stillGarden','garden']])active($(id),mode===key||key==='drive'&&mode==='walk-drive'||['park','garden'].includes(key)&&mode==='walk-'+key);
    active($('stillBF'),['lighting','day'].includes(mode));active($('stillCars'),mode==='cars');
    active($('stillRib'),mode==='ribs');active($('stillFocus'),mode==='power');active($('stillPlan'),mode==='powerPlan');
  };
- for(const [id,key] of [['stillShops','shops'],['stillWest3','west3'],['stillScreens','screens'],['stillWC','restroom'],['stillM15','platform15'],['stillLink','transfer15'],['still_gallery','gallery'],['still_biRobot','biRobot'],['still_biArt','biArt'],['still_biOpen','biOpen'],['still_biNorth','biNorth'],['still_biSouth','biSouth'],['still_biWest','biWest'],['still_biMirror','biMirror'],['stillRound','round'],['stillCap','terrace-cap'],['stillUltra','low-iron'],['stillBG','glazing'],['stillNear','glass-close'],['stillBF','lighting'],['stillBD1','walk-sky'],['stillBD2','skylight'],['stillBD3','walk-window'],['stillBD4','sky-cut'],['stillBC1','walk-height'],['stillBC2','walk-up'],['stillBA1','walk-railing'],['stillBA2','walk-landing'],['stillBA3','walk-void'],['stillAZ','beams'],['stillAZWalk','walk-beams'],['stillAZGarage','walk-b2beams'],['stillAwMall','f4mall'],['stillAwLift','f4lift'],['stillAwSouth','f4south'],['stillAwSurface','f4surface'],['stillAwWalk','walk-f4mall'],['stillAwWalkLift','walk-f4lift'],['stillAwWalkSouth','walk-f4south'],['stillAvMall','f3mall'],['stillAvTerrace','f3terrace'],['stillAvSurface','f3surface'],['stillAvWalk','walk-f3mall'],['stillAvDeck','walk-f3terrace'],['stillAuMall','f2mall'],['stillAuSurface','f2surface'],['stillAuWalk','walk-f2mall'],['stillAtMall','b1mall'],['stillAtSurface','b1surface'],['stillAtWalk','walk-b1mall'],['stillMall','mall'],['stillSurface','surface'],['stillWalkMall','walk-mall'],['stillParkN','northPark'],['stillParkEye','walk-northPark'],['stillEastWalk','eastWalk'],['stillSouthWalk','southWalk'],['stillGrade','grade'],['stillDrive','drive'],['stillBikes','bikes'],['stillStation','station'],['stillTransfer','walk-transfer'],['stillInside','walk-station'],['stillNorth','walk-bikes'],['stillBikeEast','walk-bike-east'],['stillTrack','walk-track'],['stillEast','walk-east'],['stillPark','park'],['stillPlaza','plaza'],['stillGarden','garden']])once($(id),()=>open(key));
+ for(const [id,key] of [['stillShops','shops'],['stillBP0','west2'],['stillBP1','garage'],['stillBP2','garage-hall'],['stillBP3','garage-south'],['stillWest3','west3'],['stillScreens','screens'],['stillWC','restroom'],['stillM15','platform15'],['stillLink','transfer15'],['still_gallery','gallery'],['still_biRobot','biRobot'],['still_biArt','biArt'],['still_biOpen','biOpen'],['still_biNorth','biNorth'],['still_biSouth','biSouth'],['still_biWest','biWest'],['still_biMirror','biMirror'],['stillRound','round'],['stillCap','terrace-cap'],['stillUltra','low-iron'],['stillBG','glazing'],['stillNear','glass-close'],['stillBF','lighting'],['stillBD1','walk-sky'],['stillBD2','skylight'],['stillBD3','walk-window'],['stillBD4','sky-cut'],['stillBC1','walk-height'],['stillBC2','walk-up'],['stillBA1','walk-railing'],['stillBA2','walk-landing'],['stillBA3','walk-void'],['stillAZ','beams'],['stillAZWalk','walk-beams'],['stillAZGarage','walk-b2beams'],['stillAwMall','f4mall'],['stillAwLift','f4lift'],['stillAwSouth','f4south'],['stillAwSurface','f4surface'],['stillAwWalk','walk-f4mall'],['stillAwWalkLift','walk-f4lift'],['stillAwWalkSouth','walk-f4south'],['stillAvMall','f3mall'],['stillAvTerrace','f3terrace'],['stillAvSurface','f3surface'],['stillAvWalk','walk-f3mall'],['stillAvDeck','walk-f3terrace'],['stillAuMall','f2mall'],['stillAuSurface','f2surface'],['stillAuWalk','walk-f2mall'],['stillAtMall','b1mall'],['stillAtSurface','b1surface'],['stillAtWalk','walk-b1mall'],['stillMall','mall'],['stillSurface','surface'],['stillWalkMall','walk-mall'],['stillParkN','northPark'],['stillParkEye','walk-northPark'],['stillEastWalk','eastWalk'],['stillSouthWalk','southWalk'],['stillGrade','grade'],['stillDrive','drive'],['stillBikes','bikes'],['stillStation','station'],['stillTransfer','walk-transfer'],['stillInside','walk-station'],['stillNorth','walk-bikes'],['stillBikeEast','walk-bike-east'],['stillTrack','walk-track'],['stillEast','walk-east'],['stillPark','park'],['stillPlaza','plaza'],['stillGarden','garden']])once($(id),()=>open(key));
  once($('stillCars'),()=>open('cars'));
  once($('stillRib'),()=>open('ribs'));
  once($('stillFocus'),()=>{showing=true;open('power')});
@@ -1098,7 +1109,7 @@ async function fallback(reason){
  once($('stillHV'),()=>{showing=!showing;open(position)});
  for(const b of modes)once(b,()=>open(b.dataset.mode));
  listen(window,'hashchange',()=>{const view=location.hash.slice(1);if(Object.hasOwn(info,view)&&photos[view])open(view);else if(!view||view==='night')open(view?'lighting':'gallery');else if(['power','powerPlan'].includes(view))open(view)});
- const entry=location.hash.slice(1).replace(/^hall15$/,'platform15').replace(/^mens$/,'restroom').replace(/^shops-.+$/,'shops');
+ const entry=location.hash.slice(1).replace(/^ride-car$/,'garage').replace(/^hall15$/,'platform15').replace(/^mens$/,'restroom').replace(/^shops-.+$/,'shops');
  open(entry==='walk-transfer'?entry:!entry?'gallery':entry==='night'?'lighting':/^park-01a[dmel]$/i.test(entry)?'cars':Object.hasOwn(info,entry)&&Object.hasOwn(photos,entry)||['power','powerPlan'].includes(entry)?entry:'hero');
  const photo=$('fallback');
  if(!photo.complete)await new Promise(resolve=>{
@@ -2079,12 +2090,26 @@ function refitWashroomNeighbour(shop){
  for(const b of shop.b){b[0]=remap(b[0]);b[1]=remap(b[1])}
  return remap;
 }
-// P05, bay 06. Face the south shop north, clear of the curved terrazzo path.
+// P04 and P05, bay 06. Face the south shop north, clear of the curved terrazzo path.
 // The windows, displays, merchandise and rear shelves translate as sets.
 function fitWestTerrace(shop){
- if(shop.f!==4||shop.name!=='CLAIR'||Math.abs(shop.pos[0]-33.45)>.01||
-    Math.abs(shop.pos[1]-21.365)>.01)return null;
- shop.pos[0]=29.4;shop.pos[1]=19.56;shop.a=Math.PI;
+ const second=shop.f===3;
+ // Keep the north display on tile, out of the aisle and clear of the column.
+ if(second&&shop.name==='NOVA'&&Math.abs(shop.pos[0]-36.33)<.01&&
+    Math.abs(shop.pos[1]-27.495)<.01){
+  shop.pos[0]=32.04;shop.pos[1]=26.95;shop.a=.306;
+  // Close the full-height side returns up to the existing window piers.
+  return (u,v,key)=>key==='body'&&Math.abs(u)>=3423&&v===1726?85:v;
+ }
+ // The adjacent west jamb follows the turn of the same terrazzo edge.
+ if(second&&shop.name==='BRUME'&&Math.abs(shop.pos[0]-40.21)<.01&&
+    Math.abs(shop.pos[1]-32.46)<.01){
+  shop.pos[0]=39.79;shop.pos[1]=32.62;shop.a=1.038;
+  return (u,v,key)=>key==='body'&&u<=-2934&&v===1726?85:v;
+ }
+ if(!(second&&shop.name==='IRIS'||shop.f===4&&shop.name==='CLAIR')||
+    Math.abs(shop.pos[0]-33.45)>.01||Math.abs(shop.pos[1]-21.365)>.01)return null;
+ shop.pos[0]=29.4;shop.pos[1]=second?19.41:19.56;shop.a=Math.PI;
  const rear=5480,island=1500;
  shop.depth=5200+rear;
  const d=v=>v<1400?v:v>=4400?v+rear:
@@ -5112,11 +5137,12 @@ function makeRideBike(T,spec){
  }));
  group.name='自行车 '+(spec.index+1);cycle.visible=rider.visible=false;
  // The single moving rider is only built for bikes that the visitor uses.
- let limbs=null;
+ let limbs=null,torso,helmet;
+ const pelvis=V(0,.954,.201),neck=V(0,1.443,-.048);
  function seated(){
    const hair=0x302820,skin=0xc49070,coat=0x446862,trim=0x243f3c,belt=0x493f34,
      canvas=0xbc7541,edge=0xe2a466,cloth=0x303e4e,cream=0xede5d7;
-   mesh(rider,pack('torso',(box,ball,tube)=>{
+   torso=mesh(rider,pack('torso',(box,ball,tube)=>{
      ball(cloth,0,.954,.201,.161,.102,.128);
      ball(coat,0,1.164,.099,.181,.266,.123,-.46);
      ball(coat,0,1.311,.035,.197,.115,.122,-.4);
@@ -5135,6 +5161,8 @@ function makeRideBike(T,spec){
        tube(belt,.012,[s*.083,1.389,.22],[s*.083,1.272,.317],[s*.083,1.237,.327]);
        box(steel,s*.083,1.258,.326,.025,.022,.012,-.458);
      }
+   }));
+   helmet=mesh(torso,pack('helmet',(box,ball,tube)=>{
      // Helmet, straps and nape.
      ball(skin,0,1.546,-.089,.093,.126,.106,.045);
      ball(skin,0,1.521,-.188,.018,.023,.018);
@@ -5182,15 +5210,20 @@ function makeRideBike(T,spec){
    const along=(first*first-last*last+l*l)/(2*l),height=Math.sqrt(Math.max(0,first*first-along*along));
    return V().copy(a).addScaledVector(d,along/l).addScaledVector(V(0,-d.z,d.y).normalize(),height*sign);
  }
- function animate(distance,speed,steer){
+ function animate(distance,speed,steer,tuck=0){
    cycle.visible=rider.visible;parked.visible=!rider.visible;
    if(!rider.visible)return;
    if(!limbs)limbs=seated();
+   torso.rotation.x=-.65*tuck;
+   torso.position.copy(pelvis).sub(pelvis.clone().applyQuaternion(torso.quaternion));
+   helmet.rotation.x=.22*tuck;
+   helmet.position.copy(neck).sub(neck.clone().applyQuaternion(helmet.quaternion));
    front.rotation.y=Math.max(-.65,Math.min(.65,steer));
    for(const wheel of wheels)wheel.rotation.x=(wheel.rotation.x-distance/radius)%tau;
    crank.rotation.x=(crank.rotation.x-distance/1.17)%tau;
    for(const l of limbs){
      const s=l.s,hand=V(s*.226,.722,.18).applyQuaternion(front.quaternion).add(front.position);
+     l.shoulder.set(s*.172,1.34,.034).applyQuaternion(torso.quaternion).add(torso.position);
      const elbow=bend(l.shoulder,hand,.296,.271,-1);
      align(l.upper,l.shoulder,elbow);align(l.fore,elbow,hand);
      l.elbow.position.copy(elbow);l.shoulderCap.position.copy(l.shoulder);l.hand.position.copy(hand);
@@ -5688,6 +5721,27 @@ function nearbyVehicle(dt){
   else paint()
  }else doorTick(offer?.openTime?Math.max(dt,(performance.now()-offer.openTime)/1000):dt,offer)
 }
+function driveTouch(){
+ return matchMedia('(pointer:coarse), (max-width:720px)').matches
+}
+function driveHint(r){
+ const reverse=r.gear===-1;
+ const gas=reverse?'S':'W',brake=reverse?'W':'S';
+ for(const [id,key] of [['Gas',gas],['Brake',brake]]){
+  const b=hud(id);
+  b.querySelector('kbd').textContent=key;
+  b.setAttribute('aria-keyshortcuts',key);
+  b.title=id==='Gas'?'按住油门或 '+key+(reverse?' 倒车':' 前进'):'按住刹车或 '+key+' 减速'
+ }
+ if(driveTouch())return (reverse?'倒车':'前进')+' · 拖动方向盘转向';
+ if(!r.speed&&keys.has('Key'+brake))return '已停稳 · 松开 '+brake+' 再按'+(reverse?'前进':'倒车');
+ if(!r.speed)return reverse?'倒车 · 按住 S 倒车，按 W 前进':'前进 · 按住 W 前进，按 S 倒车';
+ return (reverse?'倒车':'前进')+' · A / D 转向 · '+brake+' 刹车'
+}
+function driveMessage(r){
+ if(driveTouch())return '按住踏板行驶或刹车　·　停稳后可换挡或下车';
+ return (r.gear===-1?'S 倒车　·　W 刹停后松开再按前进':'W 油门　·　S 刹停后松开再按倒车')+'　·　A / D 转向　·　F 下车'
+}
 function rideControls(){
  const r=mounted,s=r?.mode,drive=s==='drive',bike=s==='bike',seat=s==='seat',canStop=!!r&&s!=='ignition'&&r.speed===0;
  $('page').classList.toggle('riding',!!r);$('page').classList.toggle('inCar',!!r&&!bike);
@@ -5703,9 +5757,9 @@ function rideControls(){
  hud('Mute').hidden=!(drive||s==='ignition');hud('Mute').textContent=soundOff?'开启声音':'静音';
  stick.title=bike?'拖动骑行，松开停车':'拖动摇杆行走，松开停止';
  if(r){
-  hud('Label').textContent=bike?'自行车 · 摇杆骑行，松开停车':seat?r.v.bay+' · '+seatNames[r.i]+(r.i?' · 仅主驾可发动':''):s==='ignition'?'正在发动…':r.gear===-1?'倒车 · 按住方向盘旋转':'前进 · 按住方向盘旋转';
+  hud('Label').textContent=bike?'自行车 · 摇杆骑行，松开停车':seat?r.v.bay+' · '+seatNames[r.i]+(r.i?' · 仅主驾可发动':''):s==='ignition'?'正在发动…':driveHint(r);
   $('viewname').textContent=bike?'自行车':r.v.bay+' · '+seatNames[r.i];
-  $('message').textContent=bike?'摇杆或 WASD 骑行　·　F 停车':seat?'第一人称　·　拖动环顾车内':drive?'D 油门　·　A 刹车　·　左右键或方向盘转向　·　F 下车':'发动机启动中';
+  $('message').textContent=bike?'摇杆或 WASD 骑行　·　F 停车':seat?'第一人称　·　拖动环顾车内':drive?driveMessage(r):'发动机启动中';
  }
 }
 function board(v,i){
@@ -5713,7 +5767,7 @@ function board(v,i){
  mounted={v,i,mode:v.bike?'bike':'seat',gear:1,speed:0,steer:0,reverse:false,blend:0,blendTime:0,
           entry:[person.x,person.z,person.y],lastStop:true};
  Object.assign(person,{x:v.x,z:v.z,y:v.y,eyeY:v.y,region:null,yaw:-v.yaw+(i>=2?(i===2?.29:-.29):0),pitch:i>=2?-.085:-.19});
- if(v.bike){v.rider.visible=true;v.animate(0,0,0)}
+ if(v.bike){v.rider.visible=true;v.animate(0,0,0,bikeTuck(v))}
  $('walkMsg').hidden=true;rideControls();canvas.focus({preventScroll:true});paint()
 }
 function startCar(){
@@ -5756,7 +5810,13 @@ function toggleRide(){
  releaseMouse();doorWait=offer;offer=null;rideControls();nearbyVehicle(0);paint()
 }
 click('rideBoard',toggleRide);click('rideStart',startCar);click('rideLeave',()=>{if(mounted)dismount()});
-click('rideGear',()=>{if(mounted?.mode==='drive'&&!mounted.speed){mounted.gear*=-1;rideControls();paint()}});
+click('rideGear',()=>{
+ if(mounted?.mode!=='drive'||mounted.speed)return;
+ if(keys.has('KeyS')||keys.has('KeyW')||inputDrive.gas!==null||inputDrive.brake!==null){
+  walkMessage('请先松开油门和刹车');return
+ }
+ mounted.gear*=-1;rideControls();paint()
+});
 click('rideMute',()=>{soundOff=!soundOff;if(soundOff)stopMotor();else if(mounted)ignition();rideControls()});
 function resetPedals(){
  inputDrive.gas=inputDrive.brake=inputDrive.wheelId=null;
@@ -5775,6 +5835,15 @@ function vehicleKey(e){
  e.preventDefault();
  if(mounted?.mode==='bike'||mounted?.mode==='drive'){
   if(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)){
+   // Only a fresh press at rest selects direction. While a key stays down
+   // the opposite gear remains a brake, even after speed has reached zero.
+   if(mounted.mode==='drive'&&(e.code==='KeyW'||e.code==='KeyS')){
+    if(e.repeat||keys.has(e.code))return true;
+    if(!mounted.speed&&!keys.has('KeyW')&&!keys.has('KeyS')&&inputDrive.gas===null&&inputDrive.brake===null){
+     const gear=e.code==='KeyS'?-1:1;
+     if(mounted.gear!==gear){mounted.gear=gear;rideControls()}
+    }
+   }
    keys.add(e.code);paint()
   }
  }
@@ -5818,8 +5887,22 @@ function overlapVehicles(a,b){
 }
 // Narrow-phase body test, transformed into the local vehicle frame on ramps.
 const hull=new T.Box3(),faceLocal=new T.Triangle(),carInverse=new T.Matrix4(),faceSeen=new Set();
+// Existing north ramp, world north = -Z. The upper slab edge is at 48.02 m,
+// the low landing and escalator soffits span N33.8 to N29.6. Lead-in and
+// recovery are distance-based, so stopping or reversing holds the pose.
+function onBikeRamp(p){
+ const n=-p.z;
+ return p.x>9&&p.x<16.2&&n>21&&n<58&&Math.abs(p.y-(-4.3425+(n-33.8)*(n>31?.15:.096)))<.42;
+}
+function bikeSpan(n,lo,hi){
+ const t=range(1-Math.max(lo-n,n-hi,0)/3.5,0,1);
+ return t*t*(3-2*t)
+}
+function bikeTuck(p){
+ return onBikeRamp(p)?bikeSpan(-p.z,28.4,35.1):0
+}
 function safePose(p){
- const half=p.width*.5-(p.bike?.025:.066),long=p.length*.5-.04,ht=p.bike?1.83:p.height-.025;
+ const half=p.width*.5-(p.bike?.025:.066),long=p.length*.5-.04,ht=p.bike?1.83-.29*bikeTuck(p)**2:p.height-.025;
  const [fx,fz]=worldAt(p,0,-long*.67),[bx,bz]=worldAt(p,0,long*.67);
  const forward=surface(fx,fz,p.y),rear=surface(bx,bz,p.y);
  if(forward==null||rear==null)return false;
@@ -5879,9 +5962,11 @@ function vehicleStep(dt){
   const target=demand*(demand<0?1.9:5.3);
   r.speed+=range(target-r.speed,-dt*6,dt*(target?3.1:6));
  }else{
-  gas=inputDrive.gas!==null||!!down('KeyD');brake=inputDrive.brake!==null||!!down('KeyA');
+  const reverse=r.gear===-1;
+  brake=inputDrive.brake!==null||!!down(reverse?'KeyW':'KeyS');
+  gas=!brake&&(inputDrive.gas!==null||!!down(reverse?'KeyS':'KeyW'));
   hud('Gas').classList.toggle('pressed',gas&&!brake);hud('Brake').classList.toggle('pressed',brake);
-  const desired=inputDrive.wheelId!==null?inputDrive.wheel:lr;
+  const desired=inputDrive.wheelId!==null?inputDrive.wheel:range(lr+down('KeyD')-down('KeyA'),-1,1);
   r.steer+=range(desired-r.steer,-dt*3.3,dt*3.3);
   hud('Wheel').firstElementChild.style.transform='rotate('+(152*r.steer)+'deg)';
   hud('Wheel').setAttribute('aria-valuenow',Math.round(r.steer*100));
@@ -5897,7 +5982,7 @@ function vehicleStep(dt){
  }
  if(!v.bike){
   v.wheels.forEach((wheel,i)=>{wheel.rotation.order='YXZ';wheel.rotation.x-=travelled/.305;wheel.rotation.y=i<2?-r.steer*.56:0})
- }else v.animate(travelled,r.speed,-r.steer*.57);
+ }else v.animate(travelled,r.speed,-r.steer*.57,bikeTuck(v));
  Object.assign(person,{x:v.x,z:v.z,y:v.y,eyeY:v.y,yaw:-v.yaw});
  const stopped=r.speed===0;
  if(stopped!==r.lastStop){r.lastStop=stopped;rideControls()}
@@ -5923,12 +6008,13 @@ function fadeShell(opacity){
 const chaseRay=new T.Ray(),chaseHit=new T.Vector3(),chaseProbe=new T.Object3D();
 function chaseLimit(target,goal){
  const dir=chaseRay.direction.subVectors(goal,target),len=dir.length();
+ const ymin=Math.min(target.y,goal.y),ymax=Math.max(target.y,goal.y);
  dir.normalize();chaseRay.origin.copy(target);
  let limit=len;
  faceSeen.clear();
  for(let d=0;d<len;d+=.19){
   for(const f of cells.get(cellId(grid(target.x+d*dir.x),grid(target.z+d*dir.z)))||[]){
-   if(f.top<target.y||f.bottom>goal.y||faceSeen.has(f))continue;
+   if(f.top<ymin||f.bottom>ymax||faceSeen.has(f))continue;
    faceSeen.add(f);const {a,b,c}=f.tri;
    if(chaseRay.intersectTriangle(a,b,c,false,chaseHit))limit=Math.min(limit,target.distanceTo(chaseHit)-.19)
   }
@@ -5946,7 +6032,13 @@ function vehicleCamera(){
  }else{
   const inside=v.y<-.45,dist=car?(inside?5.3:6.4):4.25;
   const target=new T.Vector3(v.x,v.y+(car?.94:1.03),v.z);
-  const high=inside?2.18:car?3.09:2.22;
+  let high=inside?2.18:car?3.09:2.22;
+  if(v.bike&&onBikeRamp(v)){
+   // Lower in advance of the camera as well as the rider, in either direction.
+   const tail=-v.z-dist*Math.cos(v.yaw),n=-v.z;
+   const under=(lo,hi)=>Math.max(bikeSpan(n,lo,hi),bikeSpan(tail,lo,hi));
+   high-=Math.max(.81*under(28.6,34.7),.56*under(46.7,48.9))
+  }
   const goal=new T.Vector3(0,high,dist).applyQuaternion(v.group.quaternion).add(v.group.position);
   const clearance=chaseLimit(target,goal);
   if(clearance<.57){
@@ -5975,9 +6067,562 @@ function vehicleCamera(){
  }
  human.updateProjectionMatrix();human.updateMatrixWorld(true);
 }
+// Lobby coordinates follow the five existing B2 passenger lift sills.
+// Each wall is drawn in its own elevation. Depth points out from the wall.
+function garagePortal(T,root){
+ const group=new T.Group(),ceiling=new T.Group(),solid=new Map(),over=new Map();
+ group.name='B2 · 商场电梯厅';ceiling.name='B2 · 电梯厅灯槽';group.ceiling=ceiling;
+ root.add(group);group.add(ceiling);
+ let seed=8831;
+ const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+ const tex=(w,h,draw)=>{
+  const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+  const g=canvas.getContext('2d');draw(g,w,h);
+  const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;return map
+ };
+ const fill=(g,w,h,colors,along=false)=>{
+  const grad=g.createLinearGradient(0,0,along?0:w,along?h:0);
+  colors.forEach(([t,c])=>grad.addColorStop(t,c));g.fillStyle=grad;g.fillRect(0,0,w,h)
+ };
+ const grain=(g,w,h,depth)=>{
+  const img=g.getImageData(0,0,w,h),a=img.data;
+  for(let i=0;i<a.length;i+=4){
+   const r=(rand()+rand()-1)*depth;
+   a[i]+=r;a[i+1]+=r;a[i+2]+=r
+  }
+  g.putImageData(img,0,0)
+ };
+ const stone=tex(512,768,(g,w,h)=>{
+  g.fillStyle='#e6dbce';g.fillRect(0,0,w,h);
+  for(let i=0;i<1600;i++){
+   const x=rand()*w,y=rand()*h;
+   g.fillStyle=rand()<.5?'#98745407':'#ffffed0c';
+   g.fillRect(x,y,rand()*11+1,rand()*165+3)
+  }
+  grain(g,w,h,8);
+  fill(g,w,h,[[0,'#48220f5e'],[.055,'#ebaf6a0a'],[.16,'#fff2dd2f'],[.51,'#fff9ed00'],[.88,'#2d100700'],[1,'#29120455']],true);
+  fill(g,w,h,[[0,'#361d1218'],[.14,'#4d260d02'],[.76,'#fff7d609'],[1,'#29180612']])
+ });
+ const bronze=tex(512,768,(g,w,h)=>{
+  fill(g,w,h,[[0,'#674233'],[.025,'#94644e'],[.12,'#a17057'],[.28,'#ad7a5e'],[.5,'#966850'],[.77,'#b07e60'],[.96,'#916149'],[1,'#513326']]);
+  for(let i=0;i<1300;i++){
+   g.fillStyle=rand()<.5?'#43241908':'#ffe6d20b';
+   g.fillRect(rand()*w,rand()*h-245,rand()*1.4,300+rand()*600)
+  }
+  fill(g,w,h,[[0,'#2a100200'],[.23,'#ffeabe52'],[.5,'#5f33141a'],[.72,'#30140532'],[.82,'#ffdfbb11'],[.96,'#2e130838'],[1,'#210b036c']],true);
+  grain(g,w,h,10)
+ });
+ const terrazzo=tex(512,512,(g,w,h)=>{
+  g.fillStyle='#dfd4c5';g.fillRect(0,0,w,h);grain(g,w,h,23);
+  for(let i=0;i<19000;i++){
+   g.fillStyle=['#795c4132','#ffebd652','#fffef778','#6e5a4547'][i%4];
+   g.fillRect(rand()*w,rand()*h,.5+rand(),.5+rand())
+  }
+  fill(g,w,h,[[0,'#160d0666'],[.07,'#17080018'],[.16,'#53281000'],[.92,'#53281000'],[1,'#160d0644']],true);
+  fill(g,w,h,[[0,'#32180155'],[.06,'#4e260c11'],[.14,'#fff6ea44'],[.28,'#45250000'],[.71,'#38160000'],[.87,'#fff7e4a6'],[.95,'#42241016'],[1,'#10090365']])
+ });
+ const wash=tex(256,256,(g,w,h)=>{
+  const c=g.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);
+  c.addColorStop(0,'#ffe6adfc');c.addColorStop(.12,'#ffe8c4ba');c.addColorStop(.39,'#ffd69954');c.addColorStop(1,'#ffc78200');
+  g.fillStyle=c;g.fillRect(0,0,w,h)
+ });
+ const directory=tex(768,768,(g,w,h)=>{
+  g.fillStyle='#4f3527';g.font='600 370px "Segoe UI",sans-serif';g.textAlign='center';g.fillText('B2',384,475);
+  g.font='500 58px "Microsoft YaHei",sans-serif';g.fillText('停  车  库',384,587);
+  g.font='500 32px Arial,sans-serif';g.fillText('P A R K I N G',384,648);
+  g.save();g.translate(329,71);g.scale(.23,.23);
+  g.fillStyle='#835b43';g.fill(new Path2D('M0 40C265 40 175 323 450 323L400 382C148 382 185 107 0 107Z'));
+  g.fillStyle='#b4763e';g.fill(new Path2D('M20 393C220 379 210 12 447 12L391 88C250 93 224 450 20 450Z'));
+  g.restore()
+ });
+ const caption=tex(1024,128,(g,w,h)=>{
+  g.strokeStyle=g.fillStyle='#fff7de';g.lineWidth=6;
+  g.strokeRect(116,37,78,75);
+  g.lineJoin='round';g.lineCap='round';
+  g.beginPath();g.moveTo(125,24);g.lineTo(139,10);g.lineTo(153,24);
+  g.moveTo(160,10);g.lineTo(174,24);g.lineTo(188,10);g.stroke();
+  for(const x of [138,171]){
+   g.beginPath();g.arc(x,56,6,0,Math.PI*2);g.fill();
+   g.fillRect(x-8,65,16,20);g.fillRect(x-6,82,12,17)
+  }
+  g.font='600 72px "Microsoft YaHei",sans-serif';g.fillText('商 场 电 梯',236,91);
+  g.font='500 44px "Segoe UI",sans-serif';g.fillText('ELEVATORS',665,83)
+ });
+ const indicator=tex(256,72,(g,w,h)=>{
+  g.fillStyle='#201916';g.fillRect(0,0,w,h);g.fillStyle='#ffedbe';g.font='bold 54px Arial,sans-serif';g.textAlign='center';
+  g.fillText('B2',157,55);g.beginPath();g.moveTo(45,49);g.lineTo(64,20);g.lineTo(83,49);g.fill()
+ });
+ const unit=new T.BoxGeometry(1,1,1).toNonIndexed(),flat=new T.PlaneGeometry(1,1).toNonIndexed(),p=new T.Vector3(),temp=new T.Color();
+ const emitter=(bins,geom,matrix,color,map,amount,alpha)=>{
+  const key=map||'matte';
+  if(!bins.has(key))bins.set(key,{pos:[],uv:[],col:[],map,alpha});
+  const b=bins.get(key),attr=geom.attributes;
+  temp.set(color);
+  for(let i=0;i<attr.position.count;i++){
+   p.fromBufferAttribute(attr.position,i).applyMatrix4(matrix);b.pos.push(p.x,p.y,p.z);
+   if(map)b.uv.push(attr.uv.getX(i),attr.uv.getY(i));
+   const k=amount*(geom===flat?1:[.69,.83,1.12,.62,1,.79][Math.floor(i/6)]||1);
+   b.col.push(temp.r*k,temp.g*k,temp.b*k)
+  }
+ };
+ const M=new T.Matrix4(),world=new T.Matrix4();
+ let bins=solid;
+ function face(x,n,heading=0){
+  world.makeRotationY(heading*Math.PI/180).setPosition(x,-8.50,-n)
+ }
+ function box(x,y,z,w,h,d,c,gain=1){
+  M.makeScale(w,h,d).setPosition(x,y,z).premultiply(world);
+  emitter(bins,unit,M,c,null,gain,false)
+ }
+ function decal(x,y,z,w,h,map,k=1,alpha=false){
+  M.makeScale(w,h,1).setPosition(x,y,z).premultiply(world);
+  emitter(bins,flat,M,0xffffff,map,k,alpha)
+ }
+ function horizontal(x,z,y,w,d,map,gain=1,alpha=false){
+  M.makeRotationX(-Math.PI/2).scale(p.set(w,d,1)).setPosition(x,y,z).premultiply(world);
+  emitter(bins,flat,M,0xffffff,map,gain,alpha)
+ }
+ function panels(a,b,H=2.68,k=1,n=Math.ceil((b-a)/1.14)){
+  const step=(b-a)/n;
+  box((a+b)/2,H/2,0,b-a,H,.026,0xa7917f,k);
+  box((a+b)/2,.044,.018,b-a,.088,.03,0x483b32);
+  for(let i=0;i<n;i++){
+   const x=a+(i+.5)*step;
+   decal(x,H/2+.044,.018,step-.005,H-.088,stone,k*(.984+.034*rand()));
+   box(x,.82,.02,step-.004,.004,.002,0xac9b89,k)
+  }
+ }
+ function flutes(a,b,H=2.68){
+  const n=Math.round((b-a)/.024);
+  box((a+b)/2,H/2,.028,b-a,H,.047,0x41261c);
+  for(let i=0;i<n;i++){
+   const x=a+(b-a)*(i+.5)/n;
+   box(x,H*.5,.059,.013,H-.014,.021,0x895b43,.82+rand()*.28);
+   box(x-.006,H*.5,.070,.002,H-.025,.002,0xcc9569)
+  }
+ }
+ function lamp(x){
+  decal(x,1.51,.022,.72,1.62,wash,.96,true);
+  box(x,1.51,.048,.087,.395,.038,0xb58858);
+  box(x,1.51,.078,.041,.306,.024,0xfff9db);
+  for(const t of [-1,1]){
+   box(x,1.51+t*.171,.084,.061,.038,.037,0xc89760);
+   box(x,1.51+t*.191,.087,.049,.005,.038,0xffedce)
+  }
+ }
+ function lift(x){
+  const H=2.675;
+  for(const side of [-1,1]){
+   const m=x+side*.723;
+   flutes(m-.098,m+.098,H);
+   box(x+side*.616,1.2,.063,.026,2.4,.045,0xd6aa7e);
+   box(x+side*.600,1.19,.052,.012,2.38,.018,0x211b18);
+   box(x+side*.313,1.195,.037,.620,2.362,.022,0x49362b);
+   decal(x+side*.300,1.192,.050,.586,2.333,bronze,side===1?.96:1);
+   box(x+side*.010,1.188,.054,.004,2.335,.008,0x36271e);
+   box(x+side*.594,1.188,.056,.004,2.335,.009,0xe3bd92)
+  }
+  box(x,.033,.064,1.24,.018,.164,0x988d80);
+  box(x,2.518,.028,1.264,.315,.052,0x916851);
+  decal(x,2.519,.056,1.236,.302,bronze);
+  box(x,2.368,.065,1.25,.028,.05,0xc49b72);
+  box(x,2.348,.072,1.204,.009,.013,0xffedca);
+  decal(x,2.516,.059,.254,.071,indicator);
+  box(x+.905,1.188,.045,.076,.333,.029,0x674d39);
+  box(x+.905,1.188,.062,.067,.319,.01,0xc5a377);
+  for(const g of [-1,1]){box(x+.905,1.19+g*.044,.072,.042,.042,.014,0x836343);box(x+.905,1.19+g*.044,.081,.022,.015,.006,0xffefcd)}
+ }
+ function entry(width,depth=.314){
+  // Narrow edge returns leave the actual approach free.
+  for(const s of [-1,1]){
+   box(s*(width/2+.004),1.262,.044-depth*.5,.044,2.524,depth,0x9c6f53);
+   box(s*(width/2+.012),1.261,.047,.053,2.522,.021,0xbe9667);
+   box(s*(width/2+.043),1.262,.047,.008,2.522,.022,0xffe8bd)
+  }
+  box(0,2.417,-.09,width+.204,.392,.272,0x624732);
+  box(0,2.668,-.226,width+.11,.132,.338,0x715844);
+  box(0,2.417,.049,width+.204,.384,.014,0x76553e);
+  box(0,2.23,.06,width+.186,.008,.021,0xd0a577);
+  box(0,.027,-.016,width,.008,.136,0x786855);
+  decal(0,2.335,.059,1.56,.186,caption,1,true)
+ }
+ function lobby(w,d){
+  horizontal(0,0,.018,w,d,terrazzo);
+  bins=over;
+  box(0,2.736,0,w,.094,d,0xddc6ad,1.22);
+  for(const s of [-1,1]){
+   box((w/2-.152)*s,2.686,0,.074,.009,d,0x815f43);
+   box((w/2-.152)*s,2.68,0,.041,.009,d,0xffedd3);
+   const f=(w/2-.562)*s;
+   box(f,2.685,0,.046,.014,d,0x4a3327);
+   for(let i=0;i<Math.floor(d/1.1);i++)box(f,2.677,(i+.5)*d/Math.floor(d/1.1)-d/2,.024,.008,.56,0xfff6e4)
+  }
+  bins=solid
+ }
+ // North, open to the car park on the south and to the stair on the east.
+ face(60.2215,50.071);entry(2.243,.68);
+ face(0,50.067);panels(58.485,59.09,2.59,.96,1);panels(61.346,64.085,2.59,.94,2);
+ flutes(58.921,59.085,2.59);flutes(61.356,61.536,2.59);
+ lamp(61.89);lamp(58.691);
+ decal(63.308,1.48,.027,1.166,1.166,directory,1,true);
+ face(61.292,53.0);lobby(5.125,5.753);
+ box(-2.52,2.634,0,.114,.118,5.66,0xd9c5b1);
+ face(0,55.852);panels(58.73,63.88,2.684,1.03,5);
+ lift(59.985);lift(62.64);lamp(61.31);
+ face(58.742,0,90);panels(50.705,55.867,2.682,.89,5);
+ face(63.854,0,-90);panels(-55.873,-51.775,2.682,.88,4);lamp(-53.648);
+ face(0,50.333,180);panels(-63.872,-61.357,2.60,.84,3);
+ // A recessed planter softens the north lift approach. A procedural branch
+ // skeleton, compound leaves and a low toe light are batched with the panels.
+ face(58.77,53.97,90);
+ box(0,.072,.205,1.68,.11,.376,0x624b36);
+ box(0,.094,.218,1.717,.021,.392,0xffe5a4);
+ box(0,.245,.208,1.8,.287,.422,0xb09980);
+ decal(0,.25,.424,1.797,.281,stone,.81);
+ box(0,.397,.21,1.81,.022,.433,0xe7dbcb);
+ box(0,.411,.21,1.72,.011,.35,0x594635);
+ horizontal(0,.62,.023,2.18,1.15,wash,.93,true);
+ decal(0,.97,.005,1.98,2.10,wash,.92,true);
+ const stem=new T.CylinderGeometry(.57,1,1,5).toNonIndexed();
+ const leaf=new T.OctahedronGeometry(1,0),up=new T.Vector3(0,1,0);
+ const V=(x,y,z)=>new T.Vector3(x,y,z);
+ function branch(a,b,r,tint=0x4e392b){
+  const axis=b.clone().sub(a),q=new T.Quaternion().setFromUnitVectors(up,axis.clone().normalize());
+  M.compose(a.clone().lerp(b,.5),q,V(r,axis.length(),r)).premultiply(world);
+  emitter(solid,stem,M,tint,null,.88+rand()*.19,false)
+ }
+ function foliage(a,b,w,c){
+  const axis=b.clone().sub(a),q=new T.Quaternion().setFromUnitVectors(up,axis.clone().normalize());
+  M.compose(a.clone().lerp(b,.5),q,V(w,axis.length()*.625,w*.51)).premultiply(world);
+  emitter(solid,leaf,M,c,null,.8+rand()*.26,false)
+ }
+ const trunk=[V(-.04,.42,.22),V(.018,.72,.22),V(.046,1.06,.175),V(-.032,1.36,.22),V(-.105,1.72,.16),V(-.016,2.032,.214)];
+ for(let i=1;i<trunk.length;i++)branch(trunk[i-1],trunk[i],.032-.0047*i);
+ const green=[0x7a8441,0x5c692e,0x465430,0x344834,0x53643a,0x92a353];
+ for(const [j,x,y,z] of [[1,.5,1.23,.32],[2,.31,1.42,.12],[2,-.48,1.48,.26],[3,-.29,1.74,.36],[3,.47,1.83,.3],[4,.17,2.023,.15],[4,-.53,2.00,.27],[5,-.24,2.26,.175],[5,.22,2.18,.285]]){
+  const a=trunk[j],end=V(x,y,z),elbow=a.clone().lerp(end,.58);elbow.y-=.087;
+  branch(a,elbow,.012);branch(elbow,end,.0074);
+  for(let i=0;i<6;i++){
+   const point=elbow.clone().lerp(end,rand());
+   const tip=end.clone().add(V((rand()-.5)*.29,rand()*.165,(rand()-.5)*.179));
+   branch(point,tip,.0043);
+   for(let k=0;k<12;k++){
+    const p=point.clone().lerp(tip,.3+.7*rand());
+    foliage(p,p.clone().add(V((rand()-.5)*.179,.071*rand()-.011,(rand()-.5)*.104)),.012+rand()*.01,green[(rand()*green.length)|0])
+   }
+  }
+ }
+ for(let i=0;i<24;i++){
+  const center=V(rand()*1.58-.79,.413,.132+rand()*.14);
+  for(let j=0;j<8;j++)foliage(center,center.clone().add(V(.21*(rand()-.5),.056+.193*rand(),.205*(rand()-.5))),.012,green[(rand()*green.length)|0])
+ }
+ for(const s of [-1,1]){
+  box(.64*s,.421,.22,.093,.042,.086,0xffecc1);
+  decal(.64*s,.753,.031,.53,1.27,wash,.89,true)
+ }
+ // South, three passenger lifts facing west, stair opening on the west wall.
+ face(38.074,17.137,180);entry(2.75);
+ face(38.074,12.613);lobby(2.67,8.96);
+ face(39.326,0,-90);panels(-17.09,-8.119,2.684,.99,9);
+ for(const d of [9.835,12.56,15.38])lift(-d);
+ for(const d of [11.18,13.97])lamp(-d);
+ face(36.727,0,90);panels(8.145,15.321,2.682,.93,7);panels(16.271,17.104,2.68,.92,1);
+ for(const d of [9.73,12.54,14.59])lamp(d);
+ for(const bins of [solid,over])for(const b of bins.values()){
+  const geo=new T.BufferGeometry();
+  geo.setAttribute('position',new T.Float32BufferAttribute(b.pos,3));
+  geo.setAttribute('color',new T.Float32BufferAttribute(b.col,3));
+  if(b.map)geo.setAttribute('uv',new T.Float32BufferAttribute(b.uv,2));
+  const mat=new T.MeshBasicMaterial({map:b.map||null,vertexColors:true,transparent:!!b.alpha,depthWrite:!b.alpha,toneMapped:false});
+  const mesh=new T.Mesh(geo,mat);mesh.renderOrder=b.alpha?4:0;
+  (bins===solid?group:ceiling).add(mesh)
+ }
+ return group
+}
+// 01BP · Garage fit-out. The original bays, circulation arrows and vehicle
+// positions are authoritative. All dimensions below use east, north and height above B2.
+let garageBP;
+function syncGarageBP(){
+ const inView=walking?person.y< -5.6&&person.z< -3&&person.x>12:state.level===0&&state.mode!=='exp';
+ if(!inView&&!garageBP)return;
+ garageBP??=buildGarageBP();
+ garageBP.sync(inView,walking&&showTopBF&&hasTopBF());
+}
+function buildGarageBP(){
+ const root=new T.Group(),top=new T.Group(),low=new T.Group(),h0=-8.5;
+ root.name='B2 · 停车场';top.name='B2 · 格栅与导视';low.name='B2 · 车道及车位';
+ scene.add(root);root.add(low,top);
+ const halls=garagePortal(T,root);
+ const cube=new T.BoxGeometry(),disc=new T.CylinderGeometry(.5,.5,1,14);
+ const batch=()=>({v:[],c:[],i:[]}),above=batch(),below=batch();
+ function box(x,n,h,dx,dn,dh,col,b=above,cylinder=false){
+  const geom=cylinder?disc:cube,ps=geom.attributes.position.array,ns=geom.attributes.normal.array,start=b.v.length/3;
+  const rgb=new T.Color(col);
+  for(let j=0;j<ps.length;j+=3){
+   const s=ns[j+1]<-.5?1:ns[j+1]>.5?.95:ns[j]<-.5?.67:ns[j]>.5?.76:ns[j+2]>.5?.59:.68;
+   b.v.push(x+ps[j]*dx,h0+h+ps[j+1]*dh,-n+ps[j+2]*dn);
+   b.c.push(s*rgb.r,s*rgb.g,s*rgb.b)
+  }
+  for(const i of geom.index.array)b.i.push(i+start)
+ }
+ function finish(b,parent){
+  const geo=new T.BufferGeometry();
+  geo.setAttribute('position',new T.Float32BufferAttribute(b.v,3));
+  geo.setAttribute('color',new T.Float32BufferAttribute(b.c,3));
+  geo.setIndex(b.i);
+  parent.add(new T.Mesh(geo,new T.MeshBasicMaterial({vertexColors:true})))
+ }
+ const wood=[0xbb8659,0xbf9067,0xb48259,0xbe8859,0xc19469,0xb17d53];
+ function run(vertical,x0,x1,n0,n1){
+  const d=vertical?n1-n0:x1-x0,w=vertical?x1-x0:n1-n0;
+  function slat(u,v,h,a,b,c,col,round=false){
+   box((x0+x1)/2+(vertical?u:v),(n0+n1)/2+(vertical?v:u),h,vertical?a:b,vertical?b:a,c,col,above,round)
+  }
+  slat(0,0,2.59,w,d,.018,0x382d29);
+  const count=Math.round(d/.145);
+  for(let i=0;i<count;i++){
+   const v=-d/2+(i+.5)*d/count;
+   slat(0,v,2.545,w-.36,.056,.082,wood[(i*37+Math.floor(i/7)*3)%wood.length]);
+   for(const s of [-1,1])slat(s*(w/2-.30),v,2.502,.22,.055,.007,0xd7a16d)
+  }
+  for(const s of [-1,1]){
+   slat(s*(w/2-.071),0,2.525,.142,d,.141,0xc9ac8e);
+   slat(s*(w/2-.011),0,2.526,.022,d,.148,0x937660);
+   slat(s*(w/2-.171),0,2.507,.058,d,.018,0xffc582);
+   slat(s*(w/2-.171),0,2.492,.034,d,.018,0xfff9e8)
+  }
+  const intervals=Math.floor(d/3.7);
+  for(let i=0;i<intervals;i++)for(const s of [-1,1]){
+   const v=d*((i+.5)/intervals-.5);
+   slat(.119*s,v,2.5,.136,.136,.014,0x71543e);
+   slat(.119*s,v,2.49,.094,.094,.01,0xe9b77c,true);
+   slat(.119*s,v,2.483,.075,.075,.008,0xfffcf4,true)
+  }
+ }
+ for(const p of [[45.4,50.03],[61.1,66.78],[34,37.7]])run(true,...p,22.35,44.85);
+ for(const p of [[25.55,70.07,17.2,22.35],[17.2,66.94,44.85,49.98],[17.25,24.73,49.98,53.06]])run(false,...p);
+ // Separate zebra crossings connect the two public lift portals to the aisle.
+ for(const [x,n,len] of [[60.22,44.91,5.01],[38.07,17.26,5.02]]){
+  for(let j=0;j<9;j++)box(x,n+len*(j+.5)/9,.033,2.34,.285,.009,0xf8f5f1,below)
+ }
+ function bounds(p){
+  let x0=Infinity,x1=-Infinity,n0=Infinity,n1=-Infinity;
+  for(let i=0;i<p.ps.length;i+=3){
+   const x=p.ps[i],n=-p.ps[i+2];x0=Math.min(x,x0);x1=Math.max(x,x1);n0=Math.min(n,n0);n1=Math.max(n,n1)
+  }
+  return [(x0+x1)/2,(n0+n1)/2,x1-x0,n1-n0]
+ }
+ const atlas=document.createElement('canvas');atlas.width=2048;atlas.height=2048;
+ const ctx=atlas.getContext('2d');ctx.textBaseline='middle';ctx.textAlign='center';
+ const label=(txt,x,y,size,color,weight=600)=>{
+  ctx.fillStyle=color;ctx.font=weight+' '+size+'px "Microsoft YaHei", "PingFang SC", sans-serif';ctx.fillText(txt,x,y)
+ };
+ // Angle 0 faces south. The signs share one texture and draw call.
+ const sv=[],su=[],si=[];
+ function face(x,n,h,w,d,angle,tx,ty,tw,th){
+  const dx=Math.cos(angle)*w/2,dn=-Math.sin(angle)*w/2,start=sv.length/3;
+  sv.push(x-dx,h0+h-d/2,-n-dn,x+dx,h0+h-d/2,-n+dn,x+dx,h0+h+d/2,-n+dn,x-dx,h0+h+d/2,-n-dn);
+  const a=(tx+1)/2048,b=(tx+tw-1)/2048,c=1-(ty+1)/2048,e=1-(ty+th-1)/2048;
+  su.push(a,e,b,e,b,c,a,c);si.push(start,start+1,start+2,start,start+2,start+3)
+ }
+ const half=Math.PI/2;
+ for(const b of groups)if(b.f===0&&b.cat==='Parking')for(const p of b.items){
+  const [x,n,dx,dn]=bounds(p),num=parseInt(p.name.split('_').pop(),10),vertical=dn>dx;
+  const dir=(num<16||num>=29&&num<=36||num>=45&&num<=52)?-1:1;
+  const length=vertical?dn:dx,parallel=length>5.65&&num!==55&&num!==56;
+  function bay(u,v,h,w,l,d,c,B=above){box(x+(vertical?u:v*dir),n+(vertical?v*dir:u),h,vertical?w:l,vertical?l:w,d,c,B)}
+  // Recessed white strip lights on short, dark suspension rods.
+  bay(0,.35,2.472,1.64,.071,.054,0x4a4440);
+  bay(0,.35,2.441,1.592,.05,.011,0xfffaf1);
+  for(const s of [-1,1]){
+   bay(s*.63,.35,2.809,.013,.013,.633,0x343034);
+   if(!parallel){
+    bay(s*.73,-length/2+.87,.073,.57,.148,.107,0x625a53,below);
+    bay(s*.73,-length/2+.87,.13,.46,.092,.01,0xd9cabb,below)
+   }
+  }
+  const tx=((num-1)%8)*256,ty=Math.floor((num-1)/8)*96;
+  ctx.fillStyle='#ebdcca';ctx.fillRect(tx,ty,256,96);
+  label('B'+String(num).padStart(2,'0'),tx+128,ty+41,57,'#483629');
+  label('P A R K I N G',tx+128,ty+79,14,'#826858');
+  const outward=parallel?(num<18?Math.PI:-half):vertical?(dir>0?Math.PI:0):dir*half;
+  const s=(parallel?1.2:length/2)-.06,cos=Math.cos(outward),sin=Math.sin(outward);
+  const u=x+sin*s,v=n-cos*s;
+  box(u,v,2.365,Math.abs(sin)>.5?.045:.49,Math.abs(sin)>.5?.49:.045,.19,0x987459);
+  box(u,v,2.756,.031,.025,.60,0x423833);
+  face(u+sin*.024,v-cos*.024,2.365,.474,.174,outward,tx,ty,256,96);
+ }
+ for(const b of groups)if(b.f===0&&b.cat==='Column')for(const p of b.items){
+  const [x,n,dx,dn]=bounds(p);
+  if(x<17||n<15||n>52||x>74||dx>.65||dn>.65)continue;
+  box(x,n,.073,dx+.014,dn+.014,.123,0x463b36,below);
+  for(const s of [-1,1]){
+   box(x+s*(dx/2+.003),n+s*(dn/2-.035),1.326,.011,.024,2.375,0xdbb580,below);
+   box(x+s*(dx/2+.011),n+s*(dn/2-.035),1.328,.008,.012,2.362,0xfff1c7,below)
+  }
+ }
+ let line=0;
+ function board(x,n,angle,a,b,c,d){
+  const u=line++*144+790;
+  ctx.fillStyle='#72513c';ctx.fillRect(0,u,1260,138);
+  ctx.strokeStyle='#d8bc94';ctx.lineWidth=3;ctx.strokeRect(4,u+4,1252,130);
+  label(a,251,u+53,64,'#fff7e9',500);label(b,251,u+106,26,'#f6dcb7',500);
+  label('B2',630,u+70,70,'#ffe7bf');
+  label(c,1009,u+53,64,'#fff7e9',500);label(d,1009,u+106,26,'#f6dcb7',500);
+  const turn=Math.abs(Math.sin(angle))>.5;
+  box(x,n,2.375,turn?.085:2.4,turn?2.4:.085,.266,0x8d6d50);
+  for(const s of [-1,1])box(x+(turn?0:s*.86),n+(turn?s*.86:0),2.529,.024,.024,.142,0x49342d);
+  face(x+.044*Math.sin(angle),n-.044*Math.cos(angle),2.375,2.398,.263,angle,0,u,1260,138)
+ }
+ for(const x of [47.71,63.94]){
+  board(x,26.35,0,'↑  出口','EXIT','北电梯厅  ↑','NORTH LIFTS');
+  board(x,42.86,0,'←  出口','EXIT',x<50?'北电梯厅  ↗':'↖  北电梯厅','NORTH LIFTS')
+ }
+ board(51,47.41,half,'↑  出口','EXIT','南电梯厅  ↖','SOUTH LIFTS');
+ board(35.87,36,Math.PI,'南电梯厅  ↖','SOUTH LIFTS','出口  ↑','EXIT');
+ board(31.68,19.73,-half,'↑  商场','MALL','南电梯厅  ↗','SOUTH LIFTS');
+ board(55.25,19.73,-half,'↖  出口','EXIT','北电梯厅  ↖','NORTH LIFTS');
+ const plate=new T.BufferGeometry(),map=new T.CanvasTexture(atlas);
+ plate.setAttribute('position',new T.Float32BufferAttribute(sv,3));plate.setAttribute('uv',new T.Float32BufferAttribute(su,2));plate.setIndex(si);
+ map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;
+ top.add(new T.Mesh(plate,new T.MeshBasicMaterial({map})));
+ finish(above,top);finish(below,low);cube.dispose();disc.dispose();
+ return garageFinishesBP(root,top,halls)
+}
+function garageFinishesBP(root,top,halls){
+ const finish=[],mask=[],target=new T.WebGLRenderTarget(448,256,{depthBuffer:true});
+ const view=new T.PerspectiveCamera(),reflectY=new T.Matrix4().makeScale(1,-1,1),flip=new T.Matrix4().makeScale(-1,1,1);
+ reflectY.elements[13]=-16.98;
+ const vp=new T.Matrix4(),ref={value:0};
+ const vertexShader=`varying vec3 wp;varying vec3 wn;
+ void main(){vec4 p=modelMatrix*vec4(position,1.);wp=p.xyz;wn=mat3(modelMatrix)*normal;
+ gl_Position=projectionMatrix*viewMatrix*p;}`;
+ function shader(kind){
+  return new T.ShaderMaterial({side:T.DoubleSide,uniforms:{mirror:{value:target.texture},vp:{value:vp},activeBP:ref},
+  defines:{ZONE:kind},vertexShader,fragmentShader:`
+   varying vec3 wp;varying vec3 wn;
+   uniform sampler2D mirror;
+   uniform mat4 vp;
+   uniform float activeBP;
+   float grain(vec2 p){
+     vec3 a=fract(vec3(p.xyx)*vec3(.1031,.11369,.13787));a+=dot(a,a.yzx+19.19);return fract((a.x+a.y)*a.z);
+   }
+   float joint(float x,float size,float thick){
+    float d=abs(fract(x/size+.5)-.5)*size,l=max(.001,fwidth(x));
+    return (1.-smoothstep(0.,thick+l,d))*min(1.,thick/l);
+   }
+   void main(){
+    vec2 p=wp.xz*vec2(1.,-1.);float h=wp.y+8.5;
+    vec2 axis=abs(mod(p+4.2,8.4)-4.2);
+    float occ=1.-smoothstep(.27,.86,max(axis.x,axis.y));
+    float noise=grain(floor(p*177.))-.5;
+    vec3 result=vec3(.56,.55,.52);
+    #if ZONE < 3
+     float dark=0.;
+     #if ZONE==1
+      dark=1.;
+     #endif
+     vec3 base=mix(vec3(.716,.681,.655),vec3(.328,.289,.27),dark);
+     float lobe=pow(max(0.,cos((p.x+p.y)*1.12)),5.);
+     base+=.015*lobe-.12*occ;
+     vec3 r=vec3(.43);
+     if(activeBP>.5){
+      vec4 q=vp*vec4(wp.x,-8.49,wp.z,1.);
+      vec2 uv=q.xy/q.w*.5+.5;
+      float farBlend=1.-smoothstep(.5,17.,distance(wp,cameraPosition));
+      vec2 spread=vec2(.003,.019)*(.44+farBlend);
+      uv+=vec2(grain(gl_FragCoord.xy)-.5,noise)*spread*.74;
+      r=texture2D(mirror,uv).rgb*.28;
+      r+=(texture2D(mirror,uv+spread).rgb+texture2D(mirror,uv-spread).rgb)*.14;
+      spread.x*=-1.;spread.y*=1.85;
+      r+=(texture2D(mirror,uv+spread).rgb+texture2D(mirror,uv-spread).rgb)*.10;
+      spread.y*=1.68;
+      r+=(texture2D(mirror,uv+spread).rgb+texture2D(mirror,uv-spread).rgb)*.12;
+      r=sqrt(max(r,vec3(0.)));
+      vec3 eye=normalize(cameraPosition-wp);
+      vec2 meet=p+vec2(-eye.x,eye.z)*2.49/max(.06,eye.y);
+      float gap=100.;
+      if(meet.y>22.35&&meet.y<44.85){
+       gap=min(abs(abs(meet.x-47.715)-2.144),min(abs(abs(meet.x-63.94)-2.669),abs(abs(meet.x-35.85)-1.679)));
+      }else if(meet.x>25.55&&meet.x<66.94){
+       gap=min(abs(abs(meet.y-19.775)-2.404),abs(abs(meet.y-47.415)-2.394));
+      }
+      float spec=exp(-gap*gap*5.)*.085+exp(-gap*gap*82.)*.058;
+      base+=spec*vec3(1.,.93,.81)*activeBP;
+      base=mix(base,r,(.115+.18*dark+.092*pow(max(0.,1.-abs(eye.y)),3.))*activeBP);
+     }
+     result=base+.061*noise+.021*(grain(floor(p*64.))-.5);
+     if(p.x<17.||p.y<8.1)result=vec3(.39,.43,.45);
+    #elif ZONE < 5
+     float a=abs(wn.x)>.6?p.y:p.x;
+     float vertical=joint(a,1.19,.005);
+     vec3 stone=vec3(.84,.79,.737);
+     float light=.92-.09*wn.x+.035*wn.z-.095*(1.-smoothstep(.07,.63,h))-.085*smoothstep(2.,2.58,h);
+     #if ZONE==4
+      stone=vec3(.893,.847,.795);
+      light+=.061*(1.-smoothstep(.26,.33,min(axis.x,axis.y)));
+      vertical=joint(a-0.209,8.4,.004);
+     #endif
+     float wash=pow(max(0.,cos(a*1.63)),5.)*.064;
+     float dotGrain=grain(floor(vec2(a,h)*202.))-.5;
+     result=stone*(light+wash+.034*dotGrain)-.23*vertical-.073*joint(h-.126,1.17,.003);
+     if(h<.123)result=vec3(.227,.195,.177);
+     if(h>2.59)result=vec3(.199,.18,.165);
+     if(p.x<16.98||p.y<8.08)result=vec3(.56,.58,.575);
+    #else
+     result=vec3(.164,.15,.145)*(.94-.26*wn.x-.17*wn.z+.12*wn.y)+.024*noise;
+     if(p.x<16.98||p.y<8.08)result=vec3(.557,.524,.473);
+    #endif
+    gl_FragColor=vec4(pow(max(result,vec3(0.)),vec3(2.2)),1.);
+    #include <colorspace_fragment>
+   }`})
+ }
+ for(const b of groups){
+  const {mesh,cat,f}=b,original=mesh.material,id=original.name;
+  const param=f===0?(cat==='Slab'?0:cat==='Traffic'&&id==='basalt'?1:cat==='Marking'&&id==='steel'?2:cat==='Wall'?3:cat==='Column'?4:-1):f===1&&(cat==='BeamGrid'||cat==='Slab'&&id==='concrete')?5:-1;
+  if(f===0&&(mesh.geometry.boundingBox.max.y< -8.43||cat==='Slab'||param===1||param===2))mask.push(mesh);
+  const white=f===0&&id==='stripe'&&['Parking','Traffic','Marking','Number'].includes(cat);
+  if(param<0&&!white)continue;
+  const custom=white?new T.MeshBasicMaterial({color:0xf6f4f2,side:T.DoubleSide}):shader(param);
+  custom.name=id;
+  finish.push({mesh,original,custom,edge:b.edge,over:param===5});
+ }
+ let last='',counter=0;
+ function sync(visible,capped){
+  root.visible=visible;top.visible=halls.ceiling.visible=capped;
+  ref.value=0;
+  for(const d of finish){
+   const on=visible&&(!d.over||capped);
+   d.mesh.material=on?d.custom:d.original;
+   if(d.edge)d.edge.visible=!on
+  }
+  if(!visible||!capped)last=''
+ }
+ function reflect(cam){
+  if(!top.visible||!cam.isPerspectiveCamera||cam.position.y< -8.35)return;
+  ref.value=1;cam.updateMatrixWorld(true);
+  const tag=cam.matrixWorld.elements.join(',')+':'+cam.projectionMatrix.elements[5]+':'+nightBF.value;
+  if(last===tag&&!mounted)return;
+  if(mounted&&last&&++counter%2)return;
+  const hidden=[],was=renderer.getRenderTarget();
+  try{
+   for(const mesh of mask)if(mesh.visible){mesh.visible=false;hidden.push(mesh)}
+   view.copy(cam,false);
+   view.matrix.multiplyMatrices(reflectY,cam.matrixWorld).multiply(flip);
+   view.matrix.decompose(view.position,view.quaternion,view.scale);
+   view.updateMatrixWorld(true);vp.multiplyMatrices(view.projectionMatrix,view.matrixWorldInverse);
+   renderer.setRenderTarget(target);renderer.render(scene,view);last=tag
+  }finally{
+   renderer.setRenderTarget(was);
+   for(const m of hidden)m.visible=true
+  }
+ }
+ return {root,sync,reflect}
+}
 // The opaque basement ceiling occludes the entire above-ground city. Avoid
 // submitting its draw calls while the driver is under that slab.
 function renderFleetView(){
+ syncGarageBP();
  if(!walking||person.y> -7.5||person.z> -7||person.x<31||person.x>76){
   renderer.render(scene,camera);return
  }
@@ -5986,9 +6631,13 @@ function renderFleetView(){
   if(b.mesh.visible&&b.mesh.geometry.boundingBox.min.y> -4.6){hidden.push(b.mesh);b.mesh.visible=false}
  }
  for(const s of tenants)if(s.root.visible){hidden.push(s.root);s.root.visible=false}
- try{renderer.render(scene,camera)}finally{for(const o of hidden)o.visible=true}
+ try{
+  if(garageBP?.root.visible)garageBP.reflect(camera);
+  renderer.render(scene,camera)
+ }finally{for(const o of hidden)o.visible=true}
 }
  function clearBody(x,z,y){
+  if(y< -7.8&&x>58.63&&x<59.45&&z< -52.83&&z> -55.12)return false;
   if(!metroClear(x,z,y)||!biClearBody(x,-z,y)||!shopClear(x,-z,y)||!wcClear(x,-z,y))return false;
   if(!vehicleSpace(x,z,y))return false;
   for(const f of cells.get(cellId(grid(x),grid(z)))||[]){
@@ -6112,7 +6761,10 @@ function renderFleetView(){
   if(nearBF&&nearBF.startsWith('m15')||person.y< -7.5&&person.z>25.48){
    $('viewname').textContent=nearBF?.startsWith('m15')?bfPoints[nearBF][0]:person.y< -13?'15 号线 · 站台':person.z>=51?'15 号线 · 站厅':'B2 · 换乘通道';
    $('message').textContent='双清汇接站方案　·　示意模型';
-  }else if(nearBF&&nearBF.startsWith('wc')){
+  }else if(nearBF?.startsWith('bp')){
+   $('viewname').textContent=bfPoints[current][0];
+   $('message').textContent=showTopBF?'地下停车场　·　62 个车位':'地下停车场　·　吊顶已隐藏';
+ }else if(nearBF&&nearBF.startsWith('wc')){
     $('viewname').textContent=short[f]+' · '+bfPoints[current][0];
     $('message').textContent='切换楼层查看同一位置　·　靠近自动开门';
   }else if(nearBF&&nearBF.startsWith('shop')){
@@ -6168,6 +6820,9 @@ function renderFleetView(){
 
 // Named views use the same XY axes as the project and the ceiling plans.
 const bfPoints={
+ bpAisle:['B2 · 主车道',[47.71,20.05,-8.5,0,-3]],
+ bpHall:['B2 · 北电梯厅',[60.15,45.48,-8.5,0,-3]],
+ bpSouth:['B2 · 南电梯厅',[38.05,21.99,-8.5,180,-3]],
  m15walk:['B2 · 换乘通道',[45.54,-13.83,-8.486,179,-3]],
  m15hall:['15 号线 · 站厅',[40.34,-64.26,-10.186,68,-5]],
  m15platform:['15 号线 · 清华东路西口',[69.42,-60.97,-15.6,-99,-2]],
@@ -6180,6 +6835,7 @@ const bfPoints={
  shopB1:['B1 · 地下商业',[44.11,26.45,-5,58.5,0]],
  shop1:['1F · 首层商铺',[43.3,31.4,0,208,1]],
  shop2:['2F · 环廊逛店',[58.25,46.87,6,223.64,0]],
+ shopWest2:['2F · 西厅环廊',[21.35,22.57,6,87,0]],
  shopWest3:['3F · 西厅南口',[34.48,22.06,11.4,-96,-2]],
  shop3:['3F · 三层橱窗',[50.2,42.85,11.4,292,1]],
  shop4:['4F · 四层商铺',[43.46,33.6,16.8,90,0]],
@@ -6221,6 +6877,8 @@ function visitBF(k){
  }
  return walking&&moveBF(k)
 }
+for(const id of ['bpAisle','bpHall','bpSouth'])click(id+'View',()=>visitBF(id));
+click('bpWestView',()=>visitBF('shopWest2'));
 function changeTimeBF(){syncTimeBF(!nightBF.value)}
 click('dayNight',changeTimeBF);
 listen($('ceilingToggle'),'change',e=>{
@@ -6323,7 +6981,12 @@ click('bfStart',()=>visitBF('bfRing'));
  });
  listen(stick,'pointermove',steer);
  for(const ev of ['pointerup','pointercancel','lostpointercapture'])listen(stick,ev,e=>{if(e.pointerId===axis.id)centerStick()});
- listen(window,'keyup',e=>keys.delete(e.code));
+ listen(window,'keyup',e=>{
+  const released=keys.delete(e.code);
+  if(released&&mounted?.mode==='drive'&&!mounted.speed&&(e.code==='KeyS'||e.code==='KeyW')){
+   rideControls();paint()
+  }
+ });
  listen(window,'blur',stopMotion);
  listen(document,'visibilitychange',stopMotion);
  click('help',stopMotion);
@@ -7048,7 +7711,7 @@ click('bfStart',()=>visitBF('bfRing'));
   renderer.setPixelRatio(Math.min(3072/w,3072/h,4));
   draw();
   const a=document.createElement('a');
-  a.download='双清汇 01BO-'+(nightBF.value?"夜间-":"白天-")+$('viewname').textContent.trim()+'.png';
+  a.download='双清汇 01BP-'+(nightBF.value?"夜间-":"白天-")+$('viewname').textContent.trim()+'.png';
   a.href=canvas.toDataURL('image/png');a.click();
   renderer.setPixelRatio(s);paint();
  });
@@ -7495,12 +8158,16 @@ click('beamCut',sectionAZ);click('beamWalk',()=>visitAZ('azAtr'));
 click('bcAtrLink',()=>visitAZ('bcAtr'));click('bcStepLink',()=>visitAZ('bcStep'));
 click('ba1Link',()=>visitAZ('ba1'));click('ba2Link',()=>visitAZ('ba2'));
 function localLink(){
+ if(!sheetDesk.open&&location.hash==='#garage')return visitBF('bpAisle');
+ if(!sheetDesk.open&&location.hash==='#garage-hall')return visitBF('bpHall');
+ if(!sheetDesk.open&&location.hash==='#garage-south')return visitBF('bpSouth');
  if(!sheetDesk.open&&['#ride-bike','#ride-car'].includes(location.hash))return rideVisit(location.hash==='#ride-bike');
  if(!sheetDesk.open&&location.hash==='#transfer15')return visitBF('m15walk');
  if(!sheetDesk.open&&location.hash==='#platform15')return visitBF('m15platform');
  if(!sheetDesk.open&&location.hash==='#hall15')return visitBF('m15hall');
  if(!sheetDesk.open&&location.hash==='#screens'){wcStopsAt(1);return visitBF('wcScreens')}
  if(!sheetDesk.open&&location.hash==='#mens'){wcStopsAt(3);return visitBF('wcMale')}
+ if(!sheetDesk.open&&location.hash==='#west2')return visitBF('shopWest2');
  if(!sheetDesk.open&&location.hash==='#west3')return visitBF('shopWest3');
  if(!sheetDesk.open&&location.hash==='#restroom')return visitWC();
  if(!sheetDesk.open&&/^#shops(?:-(B1|[1-4]))?$/i.test(location.hash))return visitBF('shop'+(location.hash.split('-')[1]||'2').toUpperCase());
@@ -8072,7 +8739,7 @@ window.SQH_DETAIL_URLS=[1,2,3,4].map(i=>'../review/detail/board-'+i+'.jpg');
       ['垂直交通','awLift awSouth','atrium f4lift f4south']
     ]],
     ['西厅',[
-      ['空间','bgView avTerrace','hall shopWest3 bgEnd bgNorth f3terrace bgTerrace'],
+      ['空间','bpWestView bgView avTerrace','hall shopWest2 shopWest3 bgEnd bgNorth f3terrace bgTerrace'],
       ['细部','bhCorner bhCap bhGlass bgDetail ribView','bgCorner bgCap bgGlass ribs'],
       ['梯组','west01s ba1Link ba2Link','stairs ba1 ba2 ba3']
     ]],
@@ -8100,6 +8767,7 @@ window.SQH_DETAIL_URLS=[1,2,3,4].map(i=>'../review/detail/board-'+i+'.jpg');
       ['设施','powerView','']
     ]],
     ['车辆',[
+      ['车库内景','bpAisleView bpHallView bpSouthView','bpAisle bpHall bpSouth'],
       ['骑乘体验','tryCycle tryMotor','walkCycle walkMotor'],
       ['非机动车','aoBikes','bikes bikeEast'],
       ['车库与坡道','park01s aoDrive aqRamp ramp01s','drive']
