@@ -1,6 +1,8 @@
 # 双清汇 · 从二草到交互式建筑评图
 
-[终期影片和四张 A0](https://mooseez.github.io/text-to-architecture/review/) · [打开 01BP 模型](https://mooseez.github.io/text-to-architecture/viewer/#hero) · [下载离线包](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.7/shuangqinghui-offline.zip) · [建筑设计 Skill](../skills/architecture-studio/)
+[终期影片和四张 A0](https://mooseez.github.io/text-to-architecture/review/) · [打开 01BQ 模型](https://mooseez.github.io/text-to-architecture/viewer/#hero) · [下载离线包](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.8/shuangqinghui-offline.zip) · [建筑设计 Skill](../skills/architecture-studio/)
+
+在「室内」展开「卫浴交互」，可体验 B1 到四层的三处细节。在[小便池](https://mooseez.github.io/text-to-architecture/viewer/#flush)前停留一秒会冲水一次。点击[水龙头](https://mooseez.github.io/text-to-architecture/viewer/#tap)出水，再次点击或等待六秒即可关水。进入厕位后，转身点[铜色门栓](https://mooseez.github.io/text-to-architecture/viewer/#latch)反锁，再点解锁。
 
 [二层西厅环廊](https://mooseez.github.io/text-to-architecture/viewer/#west2) 可以直达中庭。打开「车辆」可看 [B2 主车道](https://mooseez.github.io/text-to-architecture/viewer/#garage)、[北电梯厅](https://mooseez.github.io/text-to-architecture/viewer/#garage-hall)和[南电梯厅](https://mooseez.github.io/text-to-architecture/viewer/#garage-south)。北侧坡道采用低姿骑行演示，原有建筑净高没有改变。
 
