@@ -1,6 +1,8 @@
 # 双清汇 · 从二草到交互式建筑评图
 
-[终期影片和四张 A0](https://mooseez.github.io/text-to-architecture/review/) · [打开 01BN 模型](https://mooseez.github.io/text-to-architecture/viewer/#hero) · [下载离线包](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.5/shuangqinghui-offline.zip) · [建筑设计 Skill](../skills/architecture-studio/)
+[终期影片和四张 A0](https://mooseez.github.io/text-to-architecture/review/) · [打开 01BO 模型](https://mooseez.github.io/text-to-architecture/viewer/#hero) · [下载离线包](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.6/shuangqinghui-offline.zip) · [建筑设计 Skill](../skills/architecture-studio/)
+
+在模型与漫游两种视角下，展开「车辆」可定位到[北侧自行车棚](https://mooseez.github.io/text-to-architecture/viewer/#ride-bike)或[B2 驾驶位](https://mooseez.github.io/text-to-architecture/viewer/#ride-car)。靠近车辆后点「骑乘」或按 F。自行车用摇杆骑行，松开停稳后停车。汽车按车门入座，只有主驾可按 R 发动。按住方向盘旋转，或用左右方向键。D 加油，A 刹车，停稳后可换向或按 F 下车。退出漫游后恢复初始车位。
 
 从 [B2 南端两条通道](https://mooseez.github.io/text-to-architecture/viewer/#transfer15) 沿坡道进入站厅，再到 [15 号线站台](https://mooseez.github.io/text-to-architecture/viewer/#platform15)。课程方案将 B2、站厅和站台标高分别设为 −8.50、−10.20 和 −15.60 米，车站采用东西向线路、两座侧式站台。
 
