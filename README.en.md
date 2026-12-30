@@ -11,7 +11,9 @@
 The project that informed the skill links elevated Line 13 with underground Line 15 through a glazed hall shared by commuters, exhibitions and retail. Trace the [transfer route](https://mooseez.github.io/text-to-architecture/review/board-2.jpg), [compare the ground floor with the model](https://mooseez.github.io/text-to-architecture/viewer/#P03-3d) or [explore the suspended gallery](https://mooseez.github.io/text-to-architecture/viewer/#gallery).
 
 - Final review · [Film](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.0/shuangqinghui.mp4) · [Four A0 boards](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.0/shuangqinghui-A0.pdf)
-- Design study · [Interactive viewer](https://mooseez.github.io/text-to-architecture/viewer/#hero) · [Static views](https://mooseez.github.io/text-to-architecture/viewer/?static#hero) · [Offline ZIP](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.0/shuangqinghui-offline.zip)
+- Design study · [Explore the shops](https://mooseez.github.io/text-to-architecture/viewer/#shops) · [Zoom into the boards](https://mooseez.github.io/text-to-architecture/viewer/#boards) · [Interactive viewer](https://mooseez.github.io/text-to-architecture/viewer/#hero) · [Static views](https://mooseez.github.io/text-to-architecture/viewer/?static#hero) · [Offline ZIP](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.1/shuangqinghui-offline.zip)
+
+01BJ brings 72 storefronts and their displays from the final Blender scene into the viewer. Start at the Level 2 gallery and switch between B1 and Levels 1–4. Open 展板 to zoom into the four A0 boards without losing your place in the model.
 
 No sign-in required. Unzip and open `index.html` in a recent Chrome or Edge to work offline. Interactive 3D requires WebGL. The 16 in-viewer drawings are design studies. Refer to the film and boards for the final review. Markups stay in your browser and can be exported as SVG.
 

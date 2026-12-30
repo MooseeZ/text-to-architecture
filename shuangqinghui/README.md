@@ -1,8 +1,8 @@
 # 双清汇 · 从二草到交互式建筑评图
 
-[终期影片和四张 A0](https://mooseez.github.io/text-to-architecture/review/) · [打开 01BI 模型](https://mooseez.github.io/text-to-architecture/viewer/#hero) · [下载离线包](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.0/shuangqinghui-offline.zip) · [建筑设计 Skill](../skills/architecture-studio/)
+[终期影片和四张 A0](https://mooseez.github.io/text-to-architecture/review/) · [打开 01BJ 模型](https://mooseez.github.io/text-to-architecture/viewer/#hero) · [下载离线包](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.1/shuangqinghui-offline.zip) · [建筑设计 Skill](../skills/architecture-studio/)
 
-下文保留 01AK 阶段的复现材料。终期成果和西厅悬吊展廊版本见上方链接。
+下文保留 01AK 阶段的复现材料。最新看模版在 01BI 西厅悬吊展廊基础上增加了[室内商铺](https://mooseez.github.io/text-to-architecture/viewer/#shops)和[终期展板](https://mooseez.github.io/text-to-architecture/viewer/#boards)。
 
 [通勤广场原型](../case/) · [语言建模工作台](../README.md) · [图模网站](viewer/) · [文档与测试](#复现与测试)
 
