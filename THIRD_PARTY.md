@@ -17,7 +17,7 @@ The original project code and the bundled Commuter Plaza example are distributed
 
 ## Shuangqinghui
 
-The [design study](shuangqinghui/) is distributed with this project under GPL-3.0-or-later. The viewer includes Three.js and its MIT notice. The earlier 01AK example omits the extended district, power lines and towers. The 01BK viewer in `docs/viewer` and the offline release include the expanded site model. The film and A0 boards document the final review. Map credit © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The original context study used © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL) as a reference for line order. The atrium example uses the same Sculta distribution as the studio.
+The [design study](shuangqinghui/) is distributed with this project under GPL-3.0-or-later. The viewer includes Three.js and its MIT notice. The earlier 01AK example omits the extended district, power lines and towers. The 01BL viewer in `docs/viewer` and the offline release include the expanded site model. The film and A0 boards document the final review. Map credit © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The original context study used © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL) as a reference for line order. The atrium example uses the same Sculta distribution as the studio.
 
 ## Rebuilding the release
 

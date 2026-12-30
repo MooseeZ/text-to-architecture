@@ -18,9 +18,11 @@
 
 **终期成果**　[影片 MP4](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.0/shuangqinghui.mp4) · [四张 A0 合册 PDF](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.0/shuangqinghui-A0.pdf) · [在线展板](https://mooseez.github.io/text-to-architecture/review/#boards)
 
-**交互模型**　[卫生间漫游](https://mooseez.github.io/text-to-architecture/viewer/#restroom) · [逛商铺](https://mooseez.github.io/text-to-architecture/viewer/#shops) · [放大查看 A0](https://mooseez.github.io/text-to-architecture/viewer/#boards) · [在线漫游](https://mooseez.github.io/text-to-architecture/viewer/#hero) · [轻量静态视图](https://mooseez.github.io/text-to-architecture/viewer/?static#hero) · [下载离线版](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.2/shuangqinghui-offline.zip)
+**交互模型**　[B2 换乘通道](https://mooseez.github.io/text-to-architecture/viewer/#transfer15) · [15 号线站台](https://mooseez.github.io/text-to-architecture/viewer/#platform15) · [卫生间漫游](https://mooseez.github.io/text-to-architecture/viewer/#restroom) · [逛商铺](https://mooseez.github.io/text-to-architecture/viewer/#shops) · [放大查看 A0](https://mooseez.github.io/text-to-architecture/viewer/#boards) · [在线漫游](https://mooseez.github.io/text-to-architecture/viewer/#hero) · [轻量静态视图](https://mooseez.github.io/text-to-architecture/viewer/?static#hero) · [下载离线版](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.3/shuangqinghui-offline.zip)
 
-01BK 按终期平面补齐 B1 至 4F 的男女卫生间和无障碍兼家庭卫生间。点「卫生间」进入盥洗前室，可切换楼层及视点，靠近隔间门或家庭卫生间移门时自动开启。
+01BL 从 B2 南端的两条通道向南接坡道，进入 15 号线站厅，再下到东西向线路两侧的站台。车站和列车用于课程方案演示，标高为设计设定。
+
+B1 至 4F 的卫生间入口增加了发光导视和连续墙面。男卫盥洗区后的不透视移门与加深、加高的隔板共同遮挡走道视线。
 
 沿中庭布置了从 Blender 终期室内工程提取的 72 家商铺。点「逛商铺」从二层环廊开始，在漫游栏切换 B1 至 4F 的橱窗、货架与商品。点「展板」放大查看四张 A0，关闭即可回到刚才的视角。
 
