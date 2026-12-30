@@ -1,4 +1,34 @@
-# Text to Architecture
+# Text to Architecture · Architecture Studio
+
+[中文](README.md) · [Get the skill](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.0/architecture-studio.zip) · [Skill source](skills/architecture-studio/) · [Open the 3D model](https://mooseez.github.io/text-to-architecture/viewer/#hero) · [Watch the film and browse the boards](https://mooseez.github.io/text-to-architecture/review/)
+
+**architecture-studio** is a Codex skill for architectural design. Bring a brief, reference image or annotated sketch. Decide what changes and what stays. The agent checks the drawings, prepares alternatives, updates the approved work and records each revision.
+
+[![Shuangqinghui after rain · watch the film](docs/review/poster.jpg)](https://mooseez.github.io/text-to-architecture/review/)
+
+## Shuangqinghui · A transit interchange in Beijing
+
+The project that informed the skill links elevated Line 13 with underground Line 15 through a glazed hall shared by commuters, exhibitions and retail. Trace the [transfer route](https://mooseez.github.io/text-to-architecture/review/board-2.jpg), [compare the ground floor with the model](https://mooseez.github.io/text-to-architecture/viewer/#P03-3d) or [explore the suspended gallery](https://mooseez.github.io/text-to-architecture/viewer/#gallery).
+
+- Final review · [Film](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.0/shuangqinghui.mp4) · [Four A0 boards](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.0/shuangqinghui-A0.pdf)
+- Design study · [Interactive viewer](https://mooseez.github.io/text-to-architecture/viewer/#hero) · [Static views](https://mooseez.github.io/text-to-architecture/viewer/?static#hero) · [Offline ZIP](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.0/shuangqinghui-offline.zip)
+
+No sign-in required. Unzip and open `index.html` in a recent Chrome or Edge to work offline. Interactive 3D requires WebGL. The 16 in-viewer drawings are design studies. Refer to the film and boards for the final review. Markups stay in your browser and can be exported as SVG.
+
+## Try it with your own brief
+
+Extract the skill folder to `~/.codex/skills/architecture-studio/` so that [SKILL.md](skills/architecture-studio/SKILL.md) sits directly inside it. Open the project folder in Codex and start a new conversation.
+
+```text
+$architecture-studio Review my brief and site plan. List the area targets,
+height limits and conflicting requirements. Stop before modeling.
+```
+
+The instructions are in Chinese. They cover intake, site research, massing, building systems, design development, details, visualization and delivery. Join at any stage. [Version tracking](skills/architecture-studio/references/versions.md) uses the Python 3.10+ standard library. Modeling and rendering depend on available project tools. Rhino is optional. Technical designs require professional review.
+
+---
+
+## Earlier tools · Commuter Plaza
 
 [中文](README.md) · [Offline studio](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.1.0/studio.html) · [Section viewer](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.1.0/plaza-viewer.html) · [Download the Rhino 8 example](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.1.0/Commuter-Plaza.3dm)
 

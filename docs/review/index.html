@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="双清汇，北京清华东路西口的 TOD 商业综合体设计。观看方案影片，浏览四张 A0 展板，进入三维模型和楼层平面。">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:,">
+  <title>双清汇 · TOD 商业综合体设计</title>
+  <style>
+    :root { --ink: #16312e; --teal: #15594e; --mute: #536762; --line: #d9e0dc; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f8f9f6; color: var(--ink); font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    a { color: var(--teal); text-decoration: none; text-underline-offset: .28em; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible { outline: 3px solid #b8662d; outline-offset: 4px; }
+    header, main, footer { width: min(1200px, 91%); margin: 0 auto; }
+    header, .brand, nav, .intro, .row, .downloads, footer { display: flex; align-items: center; }
+    header, .intro, .row, footer { justify-content: space-between; gap: 1rem; }
+    header { padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .brand { gap: 10px; color: var(--ink); font-size: 15px; font-weight: 650; letter-spacing: .015em; }
+    nav, .downloads { gap: clamp(16px, 2.8vw, 36px); font-size: 15px; font-weight: 500; }
+    .button { background: var(--teal); color: white; border-radius: 999px; padding: 9px 20px; }
+    .button:hover { background: #103f39; text-decoration: none; }
+    .intro { padding: clamp(28px, 4vw, 55px) 0 26px; align-items: end; }
+    h1, h2, p, figure { margin: 0; }
+    h1, h2 { font-weight: 650; line-height: 1.15; }
+    h1 { font-size: clamp(42px, 5.4vw, 78px); letter-spacing: -.04em; }
+    h2 { font-size: clamp(26px, 3vw, 38px); }
+    .type { color: var(--teal); font-size: 13px; font-weight: 600; letter-spacing: .11em; margin-bottom: 9px; }
+    .story { max-width: 29em; color: var(--mute); text-wrap: pretty; }
+    video { display: block; width: 100%; height: auto; aspect-ratio: 2; background: #152624; border-radius: 6px; }
+    .film { color: var(--mute); font-size: 14px; padding: 12px 0; }
+    section { margin-top: clamp(42px, 6vw, 88px); }
+    .boards { display: grid; gap: 30px 22px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 28px; }
+    .boards a { color: var(--ink); font-size: 17px; font-weight: 600; }
+    .boards img { display: block; width: 100%; height: auto; aspect-ratio: 841 / 1189; object-fit: contain; background: #fff; border: 1px solid var(--line); margin-bottom: 12px; }
+    .boards a:hover img { border-color: var(--teal); }
+    .n { color: #ab602b; font-size: 14px; margin-right: 12px; font-variant-numeric: tabular-nums; }
+    .expand { float: right; color: var(--mute); font-weight: 400; font-size: 14px; }
+    footer { padding: 26px 0 44px; margin-top: 68px; border-top: 1px solid var(--line); color: var(--mute); font-size: 14px; flex-wrap: wrap; }
+    @media (max-width: 760px) {
+      header { gap: 6px; padding: 12px 0; }
+      .brand { font-size: 13px; gap: 5px; }
+      .brand svg { width: 26px; }
+      .long { display: none; }
+      .button { padding: 8px 13px; }
+      nav, .downloads, .row { font-size: 14px; }
+      .intro { flex-direction: column; align-items: start; gap: 14px; padding: 28px 0 20px; }
+      .story { font-size: 15px; max-width: none; }
+      .boards { grid-template-columns: 1fr; margin-top: 20px; }
+      .boards a { font-size: 16px; }
+      footer { margin-top: 44px; }
+      .downloads { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="https://github.com/MooseeZ/text-to-architecture" aria-label="在 GitHub 查看 Text to Architecture 项目">
+      <svg aria-hidden="true" width="36" height="30" viewBox="0 0 36 30" fill="none" stroke-width="4.3">
+        <path d="M1 3C18 3 17 25 35 25" stroke="#15594e"/>
+        <path d="M2 28C18 28 19 2 34 2" stroke="#bd7337"/>
+      </svg>
+      <span class="long">Text to Architecture</span>
+    </a>
+    <nav aria-label="查看方案">
+      <a href="#boards">展板</a>
+      <a href="../viewer/#P03">楼层平面</a>
+      <a class="button" href="../viewer/#hero">三维模型 ↗</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <p class="type">北京 · 海淀　/　TOD 商业综合体设计</p>
+        <h1>双清汇</h1>
+      </div>
+      <p class="story">在清华东路西口，沿着高架 13 号线通往地下 15 号线的换乘路径，穿过连桥、玻璃厅与悬吊展廊。</p>
+    </div>
+    <figure>
+      <video controls playsinline preload="none" width="2160" height="1080" poster="poster.jpg" aria-label="双清汇建筑方案影片">
+        <source src="film.mp4" type="video/mp4">
+        <a href="film.mp4">打开方案影片</a>
+      </video>
+      <figcaption class="row film">
+        <span>方案影片 · 04:03</span>
+        <a href="https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.0/shuangqinghui.mp4">下载高清影片 ↓</a>
+      </figcaption>
+    </figure>
+    <section id="boards" aria-labelledby="boards-title">
+      <div class="row">
+        <h2 id="boards-title">终期展板</h2>
+        <a href="https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.0/shuangqinghui-A0.pdf">下载 A0 合册 PDF ↓</a>
+      </div>
+      <div class="boards">
+        <a href="board-1.jpg">
+          <img loading="lazy" decoding="async" src="board-1.jpg" alt="场地分析、形态生成与沿街透视">
+          <span class="n">01</span>场地与形态<span class="expand">放大 ↗</span>
+        </a>
+        <a href="board-2.jpg">
+          <img loading="lazy" decoding="async" src="board-2.jpg" alt="高架站台与地下车站的换乘关系">
+          <span class="n">02</span>高架与地下之间<span class="expand">放大 ↗</span>
+        </a>
+        <a href="board-3.jpg">
+          <img loading="lazy" decoding="async" src="board-3.jpg" alt="入口广场与中庭空间">
+          <span class="n">03</span>从广场到中庭<span class="expand">放大 ↗</span>
+        </a>
+        <a href="board-4.jpg">
+          <img loading="lazy" decoding="async" src="board-4.jpg" alt="玻璃厅内的悬吊展廊和展览空间">
+          <span class="n">04</span>西厅悬吊展廊<span class="expand">放大 ↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>双清汇　/　SHUANGQINGHUI</span>
+    <div class="downloads">
+      <a href="../viewer/#gallery">进入西厅 ↗</a>
+      <a href="https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.0/shuangqinghui-offline.zip">下载离线看模包 ↓</a>
+      <a href="https://github.com/MooseeZ/text-to-architecture">GitHub ↗</a>
+    </div>
+  </footer>
+</body>
+</html>

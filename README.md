@@ -1,4 +1,51 @@
-# Text to Architecture · 语言控制建筑建模
+# Text to Architecture · 建筑设计工作室
+
+[English](README.en.md) · [下载 Skill](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.0/architecture-studio.zip) · [浏览 Skill 源码](skills/architecture-studio/) · [直接看模型](https://mooseez.github.io/text-to-architecture/viewer/#hero) · [看终期影片和四张展板](https://mooseez.github.io/text-to-architecture/review/)
+
+**architecture-studio** 是一套从建筑设计实践中整理出来的 Codex Skill。你提供任务书、参考图或一张手绘批注，决定改哪里、保留什么。AI 负责核对底图、提出方案、制作图模，在你确认后归档。
+
+[![双清汇雨后街景 · 点击观看终期影片](docs/review/poster.jpg)](https://mooseez.github.io/text-to-architecture/review/)
+
+## 双清汇 · 从换乘路径到悬吊展廊
+
+北京清华东路西口，如何把地上 13 号线和地下 15 号线连起来？这座商业综合体把通勤路径引入西侧玻璃厅，让换乘、展览与商业共享同一片通高空间。这个项目记录了 Skill 的工作方法从哪里来。
+
+| 设计问题 | 在案例中查看 |
+| --- | --- |
+| 两侧站台如何接入三层连桥，再向下换乘？ | [02 换乘轴测](https://mooseez.github.io/text-to-architecture/review/board-2.jpg) · [首层图模对照](https://mooseez.github.io/text-to-architecture/viewer/#P03-3d) |
+| 调整扶梯后，走道和中庭开口如何配合？ | [三层图模对照](https://mooseez.github.io/text-to-architecture/viewer/#P05-3d) · [03 建筑平面](https://mooseez.github.io/text-to-architecture/review/board-3.jpg) |
+| 如何在玻璃厅内增加一条看展的路径？ | [进入西厅](https://mooseez.github.io/text-to-architecture/viewer/#gallery) · [04 悬吊节点与剖面](https://mooseez.github.io/text-to-architecture/review/board-4.jpg) |
+
+**终期成果**　[影片 MP4](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.0/shuangqinghui.mp4) · [四张 A0 合册 PDF](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.0/shuangqinghui-A0.pdf) · [在线展板](https://mooseez.github.io/text-to-architecture/review/#boards)
+
+**交互模型**　[在线漫游](https://mooseez.github.io/text-to-architecture/viewer/#hero) · [轻量静态视图](https://mooseez.github.io/text-to-architecture/viewer/?static#hero) · [下载离线版](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.0/shuangqinghui-offline.zip)
+
+在线版免登录。离线版解压后直接打开 `index.html`，可断网使用。建议用新版 Chrome 或 Edge。三维交互需要 WebGL，静态模式也能看视图和图纸。模型内的 16 张图纸用于阶段性设计对照，终期表达以影片和四张 A0 为准。批注保存在当前浏览器，需分享时可导出 SVG。
+
+## 用自己的项目试一次
+
+1. 解压 [architecture-studio.zip](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.0/architecture-studio.zip)，将 `architecture-studio` 文件夹放到 `~/.codex/skills/` 下，确认其中有 [SKILL.md](skills/architecture-studio/SKILL.md)。
+2. 在 Codex 中打开项目目录，新建对话，带上任务书或一段描述。可以这样开始。
+
+```text
+$architecture-studio 读一下本项目的任务书和场地图。
+整理面积、限高和换乘要求，列出相互冲突的条件。先给我任务书解析，暂不建模。
+```
+
+已有项目也可以从一次批注开始。
+
+```text
+$architecture-studio 对照首层原图和我的红线批注，把东南角改成圆弧入口。
+先出局部平面对照，其他楼层、模型和展板都先保留。
+```
+
+[八个设计阶段](skills/architecture-studio/SKILL.md#按需查阅)涵盖项目建立、场地研究与策划、概念形体、建筑骨架、方案设计、专项深化、建筑表现和成果交付。按当前问题选用，确认后才进入下一步。[版本脚本](skills/architecture-studio/references/versions.md)使用 Python 3.10+ 标准库，支持工作稿、确认发布和回溯。
+
+Skill 提供流程和脚本。建模、渲染依赖项目中可用的工具，按需使用 Sculta、Blender 或已有的 CAD 工程，无需预装 Rhino。方案仍需相应专业人员复核。
+
+---
+
+## 早期工具 · 通勤广场参数化工作台
 
 [English](README.en.md) · [下载工作台](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.1.0/studio.html) · [通勤广场剖切查看器](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.1.0/plaza-viewer.html) · [Rhino 8 案例](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.1.0/Commuter-Plaza.3dm)
 

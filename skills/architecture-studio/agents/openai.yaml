@@ -1,0 +1,4 @@
+interface:
+  display_name: "建筑设计工作室"
+  short_description: "从任务书、参考图或手绘批注推进建筑设计，逐轮校核图模并保留可回退版本"
+  default_prompt: "用 $architecture-studio 根据我提供的建筑设计资料开始或接续项目，先交付当前阶段的成果和需要我决定的事项。"
