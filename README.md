@@ -18,13 +18,13 @@
 
 **终期成果**　[影片 MP4](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.0/shuangqinghui.mp4) · [四张 A0 合册 PDF](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.0/shuangqinghui-A0.pdf) · [在线展板](https://mooseez.github.io/text-to-architecture/review/#boards)
 
-**交互模型**　[B2 换乘通道](https://mooseez.github.io/text-to-architecture/viewer/#transfer15) · [15 号线站台](https://mooseez.github.io/text-to-architecture/viewer/#platform15) · [卫生间漫游](https://mooseez.github.io/text-to-architecture/viewer/#restroom) · [逛商铺](https://mooseez.github.io/text-to-architecture/viewer/#shops) · [放大查看 A0](https://mooseez.github.io/text-to-architecture/viewer/#boards) · [在线漫游](https://mooseez.github.io/text-to-architecture/viewer/#hero) · [轻量静态视图](https://mooseez.github.io/text-to-architecture/viewer/?static#hero) · [下载离线版](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.3/shuangqinghui-offline.zip)
+**交互模型**　[B2 换乘通道](https://mooseez.github.io/text-to-architecture/viewer/#transfer15) · [15 号线站台](https://mooseez.github.io/text-to-architecture/viewer/#platform15) · [卫生间漫游](https://mooseez.github.io/text-to-architecture/viewer/#restroom) · [逛商铺](https://mooseez.github.io/text-to-architecture/viewer/#shops) · [放大查看 A0](https://mooseez.github.io/text-to-architecture/viewer/#boards) · [在线漫游](https://mooseez.github.io/text-to-architecture/viewer/#hero) · [轻量静态视图](https://mooseez.github.io/text-to-architecture/viewer/?static#hero) · [下载离线版](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.4/shuangqinghui-offline.zip)
 
-01BL 从 B2 南端的两条通道向南接坡道，进入 15 号线站厅，再下到东西向线路两侧的站台。车站和列车用于课程方案演示，标高为设计设定。
+从 B2 南端的两条通道向南接坡道，进入 15 号线站厅，再下到东西向线路两侧的站台。车站和列车用于课程方案演示，标高为设计设定。
 
-B1 至 4F 的卫生间入口增加了发光导视和连续墙面。男卫盥洗区后的不透视移门与加深、加高的隔板共同遮挡走道视线。
+B1 至 4F 的卫生间入口增加了发光导视和连续墙面。01BM 保留了男卫盥洗区后的不透视移门，每层 8 个小便器之间设 7 块[壁挂式长虹玻璃隔屏](https://mooseez.github.io/text-to-architecture/viewer/#screens)。
 
-沿中庭布置了从 Blender 终期室内工程提取的 72 家商铺。点「逛商铺」从二层环廊开始，在漫游栏切换 B1 至 4F 的橱窗、货架与商品。点「展板」放大查看四张 A0，关闭即可回到刚才的视角。
+沿中庭布置了从 Blender 终期室内工程提取的 72 家商铺。[三层西厅南口](https://mooseez.github.io/text-to-architecture/viewer/#west3)的 CLAIR 包店已移回 06 号铺区，橱窗朝北，退台与中庭之间留出连续的水磨石通道。点「逛商铺」从二层环廊开始，在漫游栏切换 B1 至 4F 的橱窗、货架与商品。点「展板」放大查看四张 A0，关闭即可回到刚才的视角。
 
 在线版免登录。离线版解压后直接打开 `index.html`，可断网使用。建议用新版 Chrome 或 Edge。三维交互需要 WebGL，静态模式也能看视图和图纸。模型内的 16 张图纸用于阶段性设计对照，终期表达以影片和四张 A0 为准。批注保存在当前浏览器，需分享时可导出 SVG。
 

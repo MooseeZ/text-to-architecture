@@ -1,10 +1,10 @@
 # 双清汇 · 从二草到交互式建筑评图
 
-[终期影片和四张 A0](https://mooseez.github.io/text-to-architecture/review/) · [打开 01BL 模型](https://mooseez.github.io/text-to-architecture/viewer/#hero) · [下载离线包](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.3/shuangqinghui-offline.zip) · [建筑设计 Skill](../skills/architecture-studio/)
+[终期影片和四张 A0](https://mooseez.github.io/text-to-architecture/review/) · [打开 01BM 模型](https://mooseez.github.io/text-to-architecture/viewer/#hero) · [下载离线包](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.4/shuangqinghui-offline.zip) · [建筑设计 Skill](../skills/architecture-studio/)
 
 从 [B2 南端两条通道](https://mooseez.github.io/text-to-architecture/viewer/#transfer15) 沿坡道进入站厅，再到 [15 号线站台](https://mooseez.github.io/text-to-architecture/viewer/#platform15)。课程方案将 B2、站厅和站台标高分别设为 −8.50、−10.20 和 −15.60 米，车站采用东西向线路、两座侧式站台。
 
-01BL 还补齐了 B2 两处墙体并移除穿墙标线，改善了卫生间入口的导视、墙面收口和男卫遮挡。下文保留 01AK 阶段的复现材料。模型中可以继续查看[五层卫生间](https://mooseez.github.io/text-to-architecture/viewer/#restroom)、[室内商铺](https://mooseez.github.io/text-to-architecture/viewer/#shops)和[终期展板](https://mooseez.github.io/text-to-architecture/viewer/#boards)。
+此前已补齐了 B2 两处墙体并移除穿墙标线，改善了卫生间入口的导视、墙面收口和男卫遮挡。01BM 保留男卫入口移门，小便器之间改用[深色细框长虹玻璃隔屏](https://mooseez.github.io/text-to-architecture/viewer/#screens)。下文保留 01AK 阶段的复现材料。模型中可以继续查看[五层卫生间](https://mooseez.github.io/text-to-architecture/viewer/#restroom)、[室内商铺](https://mooseez.github.io/text-to-architecture/viewer/#shops)和[终期展板](https://mooseez.github.io/text-to-architecture/viewer/#boards)。
 
 [通勤广场原型](../case/) · [语言建模工作台](../README.md) · [图模网站](viewer/) · [文档与测试](#复现与测试)
 
