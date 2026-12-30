@@ -1,6 +1,6 @@
 # 双清汇 · 从二草到交互式建筑评图
 
-[终期影片和四张 A0](https://mooseez.github.io/text-to-architecture/review/) · [打开 01BM 模型](https://mooseez.github.io/text-to-architecture/viewer/#hero) · [下载离线包](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.4/shuangqinghui-offline.zip) · [建筑设计 Skill](../skills/architecture-studio/)
+[终期影片和四张 A0](https://mooseez.github.io/text-to-architecture/review/) · [打开 01BN 模型](https://mooseez.github.io/text-to-architecture/viewer/#hero) · [下载离线包](https://github.com/MooseeZ/text-to-architecture/releases/download/v0.2.5/shuangqinghui-offline.zip) · [建筑设计 Skill](../skills/architecture-studio/)
 
 从 [B2 南端两条通道](https://mooseez.github.io/text-to-architecture/viewer/#transfer15) 沿坡道进入站厅，再到 [15 号线站台](https://mooseez.github.io/text-to-architecture/viewer/#platform15)。课程方案将 B2、站厅和站台标高分别设为 −8.50、−10.20 和 −15.60 米，车站采用东西向线路、两座侧式站台。
 
